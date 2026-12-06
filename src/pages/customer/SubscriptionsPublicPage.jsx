@@ -10,6 +10,15 @@ import { formatCurrency, formatQuantity, formatDbError } from '../../utils/forma
 import { getTodayIST } from '../../utils/istDate';
 
 const QTY_OPTIONS = [0.25, 0.5, 1, 2];
+const WEEKDAYS = [
+  { value: 0, label: 'Sun' },
+  { value: 1, label: 'Mon' },
+  { value: 2, label: 'Tue' },
+  { value: 3, label: 'Wed' },
+  { value: 4, label: 'Thu' },
+  { value: 5, label: 'Fri' },
+  { value: 6, label: 'Sat' },
+];
 
 export function SubscriptionsPublicPage() {
   const { user, profile, isActive } = useAuth();
@@ -19,9 +28,12 @@ export function SubscriptionsPublicPage() {
   const submitLockRef = useRef(false);
 
   const [products, setProducts] = useState([]);
+  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [catalogError, setCatalogError] = useState('');
   const [selectedProductId, setSelectedProductId] = useState('');
   const [milkType, setMilkType] = useState('buffalo');
   const [frequency, setFrequency] = useState('daily');
+  const [weeklyDays, setWeeklyDays] = useState([1, 3, 5]);
   const [dailyQuantity, setDailyQuantity] = useState(1);
   const [customQty, setCustomQty] = useState('');
   const [shift, setShift] = useState('morning');
@@ -32,7 +44,9 @@ export function SubscriptionsPublicPage() {
   const [notes, setNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
+  const loadSubscriptionCatalog = () => {
+    setLoadingProducts(true);
+    setCatalogError('');
     getProducts({ onlyAvailable: true })
       .then((list) => {
         const subEligible = list.filter((p) => p.is_subscription_eligible && p.milk_type !== 'other');
@@ -42,7 +56,15 @@ export function SubscriptionsPublicPage() {
           setMilkType(subEligible[0].milk_type);
         }
       })
-      .catch(() => {});
+      .catch((err) => {
+        setCatalogError(formatDbError(err, 'Could not load subscription plans. Please try again.'));
+      })
+      .finally(() => setLoadingProducts(false));
+  };
+
+  useEffect(() => {
+    loadSubscriptionCatalog();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -109,6 +131,10 @@ export function SubscriptionsPublicPage() {
       toast.error('Subscription end date must be on or after the start date.');
       return;
     }
+    if (frequency === 'weekly' && weeklyDays.length === 0) {
+      toast.error('Please select at least one delivery day for a weekly subscription.');
+      return;
+    }
 
     submitLockRef.current = true;
     setSubmitting(true);
@@ -118,6 +144,7 @@ export function SubscriptionsPublicPage() {
         product_id: selectedProduct.id,
         milk_type: milkType,
         frequency,
+        weekly_days: frequency === 'weekly' ? weeklyDays : undefined,
         daily_quantity: effectiveQty,
         price_per_litre: unitPrice,
         delivery_shift: shift,
@@ -161,6 +188,19 @@ export function SubscriptionsPublicPage() {
         >
           <h2 className="font-display text-xl font-bold text-[#143D18]">Configure Your Plan</h2>
 
+          {catalogError && (
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-800 flex items-center justify-between gap-3">
+              <span>{catalogError}</span>
+              <button
+                type="button"
+                onClick={loadSubscriptionCatalog}
+                className="rounded-lg border border-red-300 bg-white px-3 py-1 font-bold text-red-700 cursor-pointer shrink-0"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-[#143D18] mb-1">Milk Type</label>
@@ -192,6 +232,39 @@ export function SubscriptionsPublicPage() {
               </select>
             </div>
           </div>
+
+          {frequency === 'weekly' && (
+            <div>
+              <label className="block text-xs font-semibold text-[#143D18] mb-2">
+                Select Weekly Delivery Days
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {WEEKDAYS.map((day) => {
+                  const selected = weeklyDays.includes(day.value);
+                  return (
+                    <button
+                      key={day.value}
+                      type="button"
+                      onClick={() =>
+                        setWeeklyDays((prev) =>
+                          prev.includes(day.value)
+                            ? prev.filter((d) => d !== day.value)
+                            : [...prev, day.value].sort((a, b) => a - b)
+                        )
+                      }
+                      className={`rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer ${
+                        selected
+                          ? 'bg-[#1B5E20] text-white'
+                          : 'bg-[#FAF6EE] text-[#143D18] border border-[#1B5E20]/15'
+                      }`}
+                    >
+                      {day.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div>
             <label className="block text-xs font-semibold text-[#143D18] mb-2">Quantity per Delivery</label>
@@ -297,7 +370,7 @@ export function SubscriptionsPublicPage() {
 
           <button
             type="submit"
-            disabled={submitting || (user && !selectedProduct)}
+            disabled={submitting || loadingProducts || (user && !selectedProduct)}
             className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1B5E20] py-3.5 text-sm font-bold text-white hover:bg-[#143D18] transition disabled:opacity-55 cursor-pointer"
           >
             {user ? (submitting ? 'Submitting Request...' : 'Start Milk Subscription') : 'Sign In to Subscribe'}

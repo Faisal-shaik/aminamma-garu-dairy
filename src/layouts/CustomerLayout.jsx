@@ -40,11 +40,25 @@ export function CustomerLayout() {
   const { settings } = useDairySettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
+  const [isOffline, setIsOffline] = useState(
+    typeof navigator !== 'undefined' ? !navigator.onLine : false
+  );
   const location = useLocation();
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const goOffline = () => setIsOffline(true);
+    const goOnline = () => setIsOffline(false);
+    window.addEventListener('offline', goOffline);
+    window.addEventListener('online', goOnline);
+    return () => {
+      window.removeEventListener('offline', goOffline);
+      window.removeEventListener('online', goOnline);
+    };
+  }, []);
 
   useEffect(() => {
     const handler = (e) => {
@@ -69,7 +83,21 @@ export function CustomerLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF6EE] pb-20 md:pb-0">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 rounded-xl bg-[#143D18] px-4 py-2 text-xs font-bold text-white"
+      >
+        Skip to main content
+      </a>
       <SetupBanner />
+      {isOffline && (
+        <div
+          role="status"
+          className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-center text-xs font-semibold text-amber-950 no-print"
+        >
+          You are currently offline. Live product availability, orders, and account updates require an internet connection.
+        </div>
+      )}
 
       {/* Desktop & Mobile Top Header */}
       <header className="sticky top-0 z-40 border-b border-[#1B5E20]/10 bg-[#FFFDF8]/95 backdrop-blur-md no-print">
@@ -79,7 +107,7 @@ export function CustomerLayout() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
             <NavLink to="/" end className={navLinkClass}>
               {t('nav.home')}
             </NavLink>
@@ -168,6 +196,7 @@ export function CustomerLayout() {
               onClick={() => setMobileMenuOpen((v) => !v)}
               className="md:hidden p-2 rounded-xl border border-[#1B5E20]/15 bg-white text-[#143D18]"
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -177,18 +206,34 @@ export function CustomerLayout() {
         {/* Mobile Drawer Menu */}
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-[#1B5E20]/10 bg-[#FFFDF8] px-4 py-3 space-y-1">
-            <Link to="/subscriptions" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]">
+            <Link
+              to="/subscriptions"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]"
+            >
               <CalendarSync className="h-4 w-4" />
               {t('nav.subscriptions')}
             </Link>
-            <Link to="/about" className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]">
+            <Link
+              to="/about"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]"
+            >
               {t('nav.about')}
             </Link>
-            <Link to="/track-order" className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]">
+            <Link
+              to="/track-order"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]"
+            >
               {t('nav.trackOrder')}
             </Link>
             {isAdmin && (
-              <Link to="/admin" className="flex items-center gap-2 rounded-xl bg-[#143D18] px-3 py-2.5 text-sm font-semibold text-[#F6C945]">
+              <Link
+                to="/admin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-xl bg-[#143D18] px-3 py-2.5 text-sm font-semibold text-[#F6C945]"
+              >
                 <ShieldCheck className="h-4 w-4" />
                 {t('nav.adminPortal')}
               </Link>
@@ -242,7 +287,7 @@ export function CustomerLayout() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <Outlet />
       </main>
 
@@ -385,6 +430,7 @@ export function CustomerLayout() {
 
         <NavLink
           to={user ? '/account' : '/login'}
+          end
           className={({ isActive }) =>
             `flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px] font-semibold ${
               isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'

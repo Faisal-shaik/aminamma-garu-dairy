@@ -14,6 +14,8 @@ export function AdminOrdersPage() {
   const { toast } = useToast();
   const [orders, setOrders] = useState([]);
   const [statusFilter, setStatusFilter] = useState('all');
+  const [dateFilter, setDateFilter] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
   const [cancelConfirm, setCancelConfirm] = useState(null);
@@ -21,7 +23,7 @@ export function AdminOrdersPage() {
   const loadOrders = async () => {
     setLoading(true);
     try {
-      setOrders(await getAdminOrders({ status: statusFilter }));
+      setOrders(await getAdminOrders({ status: statusFilter, date: dateFilter || undefined }));
     } catch (err) {
       toast.error(formatDbError(err, 'Could not load orders.'));
     } finally {
@@ -32,7 +34,17 @@ export function AdminOrdersPage() {
   useEffect(() => {
     loadOrders();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [statusFilter]);
+  }, [statusFilter, dateFilter]);
+
+  const filteredOrders = orders.filter((ord) => {
+    const q = searchTerm.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      String(ord.order_number || '').toLowerCase().includes(q) ||
+      String(ord.customer_name || '').toLowerCase().includes(q) ||
+      String(ord.mobile || '').toLowerCase().includes(q)
+    );
+  });
 
   const handleStatusChange = async (orderId, nextStatus, confirmed = false) => {
     if (updatingId) return;
@@ -62,28 +74,47 @@ export function AdminOrdersPage() {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {['all', ...STATUS_LIST].map((st) => (
-          <button
-            key={st}
-            type="button"
-            onClick={() => setStatusFilter(st)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize cursor-pointer ${
-              statusFilter === st ? 'bg-[#1B5E20] text-white' : 'bg-white border border-[#1B5E20]/15 text-[#143D18]'
-            }`}
-          >
-            {st.replace(/_/g, ' ')}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {['all', ...STATUS_LIST].map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStatusFilter(st)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize cursor-pointer ${
+                statusFilter === st ? 'bg-[#1B5E20] text-white' : 'bg-white border border-[#1B5E20]/15 text-[#143D18]'
+              }`}
+            >
+              {st.replace(/_/g, ' ')}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            aria-label="Search orders by number, name, or mobile"
+            placeholder="Search order #, name, mobile..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs"
+          />
+          <input
+            type="date"
+            aria-label="Filter by delivery date"
+            value={dateFilter}
+            onChange={(e) => setDateFilter(e.target.value)}
+            className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs"
+          />
+        </div>
       </div>
 
       {loading ? (
         <LoadingSpinner />
-      ) : orders.length === 0 ? (
+      ) : filteredOrders.length === 0 ? (
         <EmptyState icon={ShoppingCart} title="No orders found" description="Customer orders placed from the storefront appear here." />
       ) : (
         <div className="space-y-4">
-          {orders.map((ord) => (
+          {filteredOrders.map((ord) => (
             <div key={ord.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-1">
@@ -100,6 +131,9 @@ export function AdminOrdersPage() {
                     {ord.payment_method.toUpperCase()}
                   </p>
                   <p className="text-xs text-[#5A645A]">Address: {ord.delivery_address}</p>
+                  {ord.delivery_instructions && (
+                    <p className="text-xs text-[#2E7D32]">Instructions: {ord.delivery_instructions}</p>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -119,7 +153,7 @@ export function AdminOrdersPage() {
                       </option>
                     ))}
                   </select>
-                  {ord.mobile && (
+                  {ord.mobile && ord.mobile !== 'DELETED' && (
                     <a
                       href={buildWhatsAppUrl(
                         ord.mobile,

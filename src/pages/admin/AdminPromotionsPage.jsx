@@ -12,26 +12,28 @@ import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinn
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { formatDate, formatDbError } from '../../utils/formatters';
 
-const EMPTY_PROMO = {
-  id: null,
-  title: '',
-  title_te: '',
-  description: '',
-  description_te: '',
-  promo_code: '',
-  discount_type: 'info',
-  discount_value: '0',
-  banner_image_url: '',
-  start_date: getTodayIST(),
-  end_date: '',
-  is_active: true,
-};
+function createEmptyPromo() {
+  return {
+    id: null,
+    title: '',
+    title_te: '',
+    description: '',
+    description_te: '',
+    promo_code: '',
+    discount_type: 'info',
+    discount_value: '0',
+    banner_image_url: '',
+    start_date: getTodayIST(),
+    end_date: '',
+    is_active: true,
+  };
+}
 
 export function AdminPromotionsPage() {
   const { toast } = useToast();
   const [promos, setPromos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [form, setForm] = useState(EMPTY_PROMO);
+  const [form, setForm] = useState(createEmptyPromo);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -42,7 +44,7 @@ export function AdminPromotionsPage() {
     try {
       setPromos(await getPromotions(false));
     } catch (err) {
-      toast.error(err.message);
+      toast.error(formatDbError(err, 'Could not load promotions.'));
     } finally {
       setLoading(false);
     }
@@ -62,7 +64,7 @@ export function AdminPromotionsPage() {
       setForm((f) => ({ ...f, banner_image_url: url }));
       toast.success('Banner uploaded!');
     } catch (err) {
-      toast.error(err.message);
+      toast.error(formatDbError(err, 'Could not upload promotion banner.'));
     } finally {
       setUploading(false);
     }
@@ -79,7 +81,7 @@ export function AdminPromotionsPage() {
     try {
       await savePromotion(form);
       toast.success(form.id ? 'Promotion updated' : 'Promotion created');
-      setForm(EMPTY_PROMO);
+      setForm(createEmptyPromo());
       load();
     } catch (err) {
       toast.error(formatDbError(err, 'Could not save promotion.'));

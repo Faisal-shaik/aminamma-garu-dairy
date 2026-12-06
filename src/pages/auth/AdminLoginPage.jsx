@@ -1,19 +1,27 @@
 import { useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ShieldCheck, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { BrandLogo } from '../../components/common/BrandLogo';
 import { formatAuthError } from '../../utils/authHelpers';
+import { parseAuthRedirectOutcome } from '../../utils/adminEmailChange';
 
 export function AdminLoginPage() {
   const { signIn, signOut } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const submitLockRef = useRef(false);
+
+  const fromLocation = location.state?.from;
+  const redirectFeedback = parseAuthRedirectOutcome({
+    search: fromLocation?.search || location.search || '',
+    hash: fromLocation?.hash || location.hash || '',
+  });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,7 +36,11 @@ export function AdminLoginPage() {
         return;
       }
       toast.success('Welcome to Aminamma Gari Dairy Admin Portal');
-      navigate('/admin', { replace: true });
+      const targetPath =
+        fromLocation?.pathname && fromLocation.pathname.startsWith('/admin')
+          ? `${fromLocation.pathname}${fromLocation.search || ''}`
+          : '/admin';
+      navigate(targetPath, { replace: true });
     } catch (err) {
       toast.error(formatAuthError(err, 'Admin sign in failed.'));
     } finally {
@@ -53,6 +65,17 @@ export function AdminLoginPage() {
             Manage milk collection, inventory, deliveries, subscriptions & billing.
           </p>
         </div>
+
+        {redirectFeedback.type === 'error' && (
+          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
+            {redirectFeedback.message}
+          </div>
+        )}
+        {redirectFeedback.type === 'notice' && (
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+            {redirectFeedback.message}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

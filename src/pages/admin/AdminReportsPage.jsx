@@ -11,7 +11,7 @@ import { getAdminOrders } from '../../services/orderService';
 import { getPayments, getInvoices, getCustomers, getCustomerLedger } from '../../services/financeService';
 import { useToast } from '../../context/ToastContext';
 import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
-import { formatCurrency, formatDate, exportRowsToCsv } from '../../utils/formatters';
+import { formatCurrency, formatDate, exportRowsToCsv, formatDbError } from '../../utils/formatters';
 import { generateTableReportPdf } from '../../utils/invoicePdf';
 
 const REPORT_TYPES = [
@@ -56,6 +56,7 @@ export function AdminReportsPage() {
   });
 
   useEffect(() => {
+    let active = true;
     setLoading(true);
     Promise.all([
       getMilkCollections({ startDate, endDate }),
@@ -69,12 +70,19 @@ export function AdminReportsPage() {
       getCustomerLedger(),
     ])
       .then(([collections, deliveries, orders, subs, payments, invoices, inventory, customers, ledger]) => {
+        if (!active) return;
         setData({ collections, deliveries, orders, subs, payments, invoices, inventory, customers, ledger });
       })
-      .catch((err) => toast.error(formatDbError(err, 'Could not load report data.')))
-      .finally(() => setLoading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [startDate, endDate]);
+      .catch((err) => {
+        if (active) toast.error(formatDbError(err, 'Could not load report data.'));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [startDate, endDate, toast]);
 
   const { headers, rows } = useMemo(() => {
     const filterCol = (extraShift, extraMilk) =>

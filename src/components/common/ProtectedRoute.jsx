@@ -51,12 +51,21 @@ export function ProtectedRoute({ children, requireAdmin = false }) {
           <p className="mt-2 text-sm text-[#5A645A]">
             Your account does not have administrator permissions for the Aminamma Gari Dairy Admin Portal.
           </p>
-          <Link
-            to="/"
-            className="mt-5 inline-flex rounded-xl bg-[#1B5E20] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#143D18]"
-          >
-            Return to Storefront
-          </Link>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => signOut()}
+              className="inline-flex rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100 cursor-pointer"
+            >
+              Sign Out
+            </button>
+            <Link
+              to="/"
+              className="inline-flex rounded-xl bg-[#1B5E20] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#143D18]"
+            >
+              Return to Storefront
+            </Link>
+          </div>
         </div>
       </div>
     );

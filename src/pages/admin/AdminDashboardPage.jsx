@@ -31,6 +31,7 @@ import {
   getTodayIST,
   addDaysIST,
   getMonthStartIST,
+  getMonthEndIST,
   formatShortDateIST,
 } from '../../utils/istDate';
 import { supabase } from '../../lib/supabase';
@@ -85,6 +86,7 @@ export function AdminDashboardPage() {
       try {
         const today = getTodayIST();
         const monthStart = getMonthStartIST();
+        const monthEnd = getMonthEndIST();
         const sevenDaysAgo = addDaysIST(today, -6);
 
         const responses = await Promise.all([
@@ -117,7 +119,7 @@ export function AdminDashboardPage() {
         ] = responses;
 
         const customers = (customersRes.data || []).filter(
-          (p) => p.roles?.name !== 'admin' && !isDeletedCustomerProfile(p)
+          (p) => p.roles?.name === 'customer' && !isDeletedCustomerProfile(p)
         );
         const subs = subsRes.data || [];
         const prods = prodsRes.data || [];
@@ -144,10 +146,11 @@ export function AdminDashboardPage() {
           orders: ords,
           invoices: invs,
           monthStart,
+          monthEnd,
         });
 
         const monthPays = pays
-          .filter((p) => p.payment_date >= monthStart)
+          .filter((p) => p.payment_date >= monthStart && p.payment_date <= monthEnd)
           .reduce((s, p) => s + Number(p.amount || 0), 0);
 
         // Compute true outstanding balance per customer from double-entry customer_ledger (avoids double-counting rolled-over invoice balances)

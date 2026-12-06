@@ -36,22 +36,27 @@ export function HomePage() {
   const [products, setProducts] = useState([]);
   const [promotions, setPromotions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([getProducts({ onlyAvailable: false }), getPromotions(true)])
+  const loadHome = () => {
+    setLoading(true);
+    setLoadError(false);
+    return Promise.all([getProducts({ onlyAvailable: false }), getPromotions(true)])
       .then(([prodData, promoData]) => {
-        if (!active) return;
         setProducts(prodData);
         setPromotions(promoData);
       })
-      .catch((err) => console.error('Home load error:', err))
+      .catch((err) => {
+        console.error('Home load error:', err);
+        setLoadError(true);
+      })
       .finally(() => {
-        if (active) setLoading(false);
+        setLoading(false);
       });
-    return () => {
-      active = false;
-    };
+  };
+
+  useEffect(() => {
+    loadHome();
   }, []);
 
   const tagline = language === 'te' && settings.tagline_te ? settings.tagline_te : settings.tagline;
@@ -194,6 +199,21 @@ export function HomePage() {
 
         {loading ? (
           <LoadingSpinner label="Fetching fresh dairy catalog..." />
+        ) : loadError ? (
+          <EmptyState
+            icon={Droplets}
+            title="Could not load dairy products"
+            description="Please check your internet connection and try loading our farm catalog again."
+            action={
+              <button
+                type="button"
+                onClick={loadHome}
+                className="inline-flex rounded-xl bg-[#1B5E20] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
+              >
+                Retry
+              </button>
+            }
+          />
         ) : products.length === 0 ? (
           <EmptyState
             icon={Droplets}
@@ -286,6 +306,7 @@ export function HomePage() {
             <img
               src={settings.farm_image_url || '/images/farm-story.png'}
               alt="Aminamma Gari Dairy Farm"
+              loading="lazy"
               className="h-full w-full object-cover"
             />
           </div>

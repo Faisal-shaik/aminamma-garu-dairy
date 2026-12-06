@@ -49,9 +49,18 @@ export function AdminInventoryPage() {
     [movements, products, selectedDate]
   );
 
+  const filteredProducts = useMemo(
+    () => products.filter((p) => p.milk_type === adjForm.milk_type),
+    [products, adjForm.milk_type]
+  );
+
   const handleAdjustment = async (e) => {
     e.preventDefault();
     if (submitting) return;
+    if (filteredProducts.length !== 1 && !adjForm.product_id) {
+      toast.error('Please select the specific product to adjust.');
+      return;
+    }
     const rawQty = Number(adjForm.quantity);
     if (!Number.isFinite(rawQty) || rawQty === 0) {
       toast.error('Please enter a valid non-zero quantity.');
@@ -64,7 +73,7 @@ export function AdminInventoryPage() {
     try {
       await recordInventoryAdjustment({
         milk_type: adjForm.milk_type,
-        product_id: adjForm.product_id || null,
+        product_id: adjForm.product_id || filteredProducts[0]?.id || null,
         movement_type: adjForm.movement_type,
         quantity_change: signedQty,
         shift: adjForm.shift,
@@ -80,11 +89,6 @@ export function AdminInventoryPage() {
       setSubmitting(false);
     }
   };
-
-  const filteredProducts = useMemo(
-    () => products.filter((p) => p.milk_type === adjForm.milk_type),
-    [products, adjForm.milk_type]
-  );
 
   return (
     <div className="space-y-6">
@@ -165,11 +169,17 @@ export function AdminInventoryPage() {
             <option value="other">Other Dairy</option>
           </select>
           <select
-            value={adjForm.product_id}
+            value={adjForm.product_id || (filteredProducts.length === 1 ? filteredProducts[0].id : '')}
+            required={filteredProducts.length !== 1}
+            aria-label="Select product for stock adjustment"
             onChange={(e) => setAdjForm((f) => ({ ...f, product_id: e.target.value }))}
             className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           >
-            <option value="">All products of milk type</option>
+            {filteredProducts.length !== 1 && (
+              <option value="">
+                {filteredProducts.length === 0 ? 'No products for milk type' : 'Select product *'}
+              </option>
+            )}
             {filteredProducts.map((p) => (
               <option key={p.id} value={p.id}>{p.name}</option>
             ))}
@@ -193,7 +203,7 @@ export function AdminInventoryPage() {
           </select>
           <input
             type="number"
-            step="0.25"
+            step="0.01"
             required
             placeholder="Quantity (+/-)"
             value={adjForm.quantity}

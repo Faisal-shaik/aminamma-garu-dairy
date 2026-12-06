@@ -95,8 +95,11 @@ export function CartProvider({ children }) {
           item.available_stock !== undefined
             ? Math.min(maxQty, Number(item.available_stock))
             : maxQty;
-        const effectiveMax = Math.max(minAllowed, maxAllowed);
-        const clamped = Math.max(minAllowed, Math.min(qty, effectiveMax));
+        const effectiveMax = Math.max(0, maxAllowed);
+        if (effectiveMax <= 0) {
+          return item;
+        }
+        const clamped = Math.max(Math.min(minAllowed, effectiveMax), Math.min(qty, effectiveMax));
         return {
           ...item,
           quantity: Number(clamped.toFixed(3)),
@@ -143,7 +146,7 @@ export function CartProvider({ children }) {
   }, []);
 
   const subtotal = items.reduce(
-    (sum, item) => sum + Number(item.price_per_unit) * Number(item.quantity),
+    (sum, item) => sum + Number((Number(item.price_per_unit) * Number(item.quantity)).toFixed(2)),
     0
   );
 

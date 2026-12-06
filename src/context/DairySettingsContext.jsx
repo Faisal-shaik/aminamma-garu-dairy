@@ -104,8 +104,10 @@ export function DairySettingsProvider({ children }) {
 
   useEffect(() => {
     loadSettings();
-    const authSub = supabase?.auth?.onAuthStateChange?.(() => {
-      loadSettings();
+    const authSub = supabase?.auth?.onAuthStateChange?.((event) => {
+      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
+        loadSettings();
+      }
     });
     return () => {
       authSub?.data?.subscription?.unsubscribe?.();

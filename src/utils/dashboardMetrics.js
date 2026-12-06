@@ -1,10 +1,11 @@
-import { getTodayIST } from './istDate';
+import { getMonthEndIST, getTodayIST } from './istDate';
 
 /**
  * Computes monthly revenue across one-time orders and finalized/non-voided invoices
  * without double-counting orders already billed on a non-voided invoice.
  */
-export function calculateMonthlyRevenue({ orders = [], invoices = [], monthStart }) {
+export function calculateMonthlyRevenue({ orders = [], invoices = [], monthStart, monthEnd }) {
+  const effectiveEnd = monthEnd || getMonthEndIST();
   const invoicedOrderIds = new Set();
 
   for (const inv of invoices) {
@@ -17,18 +18,23 @@ export function calculateMonthlyRevenue({ orders = [], invoices = [], monthStart
   }
 
   const monthOrdersRev = orders
-    .filter(
-      (o) =>
-        o &&
-        o.created_at &&
-        getTodayIST(o.created_at) >= monthStart &&
-        o.order_status !== 'cancelled' &&
-        !invoicedOrderIds.has(o.id)
-    )
+    .filter((o) => {
+      if (!o || !o.created_at || o.order_status === 'cancelled' || invoicedOrderIds.has(o.id)) {
+        return false;
+      }
+      const orderDate = getTodayIST(o.created_at);
+      return orderDate >= monthStart && orderDate <= effectiveEnd;
+    })
     .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
 
   const monthInvoicesRev = invoices
-    .filter((i) => i && i.billing_period_end >= monthStart && i.status !== 'voided')
+    .filter(
+      (i) =>
+        i &&
+        i.billing_period_end >= monthStart &&
+        i.billing_period_end <= effectiveEnd &&
+        i.status !== 'voided'
+    )
     .reduce((sum, i) => sum + Number(i.current_bill_total || 0), 0);
 
   return monthOrdersRev + monthInvoicesRev;

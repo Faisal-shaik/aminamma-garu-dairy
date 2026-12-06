@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { formatAuthError } from '../../utils/authHelpers';
 
 export function ForgotPasswordPage() {
   const { resetPassword } = useAuth();
@@ -10,17 +11,21 @@ export function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const submitLockRef = useRef(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitLockRef.current || loading) return;
+    submitLockRef.current = true;
     setLoading(true);
     try {
       await resetPassword(email);
       setSent(true);
       toast.success('Password reset instructions sent to your email.');
     } catch (err) {
-      toast.error(err.message || 'Could not send reset email.');
+      toast.error(formatAuthError(err, 'Could not send reset email.'));
     } finally {
+      submitLockRef.current = false;
       setLoading(false);
     }
   };
@@ -40,8 +45,10 @@ export function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="relative">
+              <label htmlFor="forgot-password-email" className="sr-only">Email address</label>
               <Mail className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-3" />
               <input
+                id="forgot-password-email"
                 type="email"
                 required
                 value={email}
@@ -53,7 +60,7 @@ export function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#1B5E20] py-2.5 text-sm font-bold text-white hover:bg-[#143D18] cursor-pointer"
+              className="w-full rounded-xl bg-[#1B5E20] py-2.5 text-sm font-bold text-white hover:bg-[#143D18] disabled:opacity-60 cursor-pointer"
             >
               {loading ? 'Sending...' : 'Send Reset Link'}
             </button>

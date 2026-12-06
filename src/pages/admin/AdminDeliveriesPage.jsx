@@ -134,6 +134,7 @@ export function AdminDeliveriesPage() {
           </button>
           <button
             type="button"
+            disabled={loading || filtered.length === 0}
             onClick={() =>
               exportRowsToCsv(
                 `deliveries-${selectedDate}-${shiftFilter}.csv`,
@@ -150,12 +151,13 @@ export function AdminDeliveriesPage() {
                 ])
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#143D18] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#143D18] disabled:opacity-50 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> CSV
           </button>
           <button
             type="button"
+            disabled={loading || filtered.length === 0}
             onClick={() =>
               generateTableReportPdf(
                 `Delivery List (${selectedDate})`,
@@ -173,7 +175,7 @@ export function AdminDeliveriesPage() {
                 `deliveries-${selectedDate}.pdf`
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> PDF
           </button>

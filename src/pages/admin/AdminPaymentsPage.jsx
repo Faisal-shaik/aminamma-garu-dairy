@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo, useRef } from 'react';
 import { CreditCard, Download, PlusCircle } from 'lucide-react';
-import { getTodayIST, getMonthStartIST } from '../../utils/istDate';
+import { getTodayIST, getMonthStartIST, getMonthEndIST } from '../../utils/istDate';
 import {
   getCustomers,
   getInvoices,
@@ -48,13 +48,19 @@ export function AdminPaymentsPage() {
         getPayments(),
       ]);
       setCustomers(custs);
-      setInvoices(invs.filter((i) => Number(i.outstanding_balance) > 0));
+      setInvoices(
+        invs.filter(
+          (i) => i.status !== 'voided' && i.status !== 'draft' && Number(i.outstanding_balance) > 0
+        )
+      );
       setUnpaidOrders(ords);
       setPayments(pays);
       const selectableCusts = filterSelectableCustomers(custs);
-      if (selectableCusts.length > 0 && !form.customerId) {
-        setForm((f) => ({ ...f, customerId: selectableCusts[0].id }));
-      }
+      setForm((f) => {
+        const stillValid = selectableCusts.some((c) => c.id === f.customerId);
+        if (stillValid) return f;
+        return { ...f, customerId: selectableCusts[0]?.id || '', invoiceId: '', orderId: '' };
+      });
     } catch (err) {
       toast.error(formatDbError(err));
     } finally {
@@ -68,12 +74,13 @@ export function AdminPaymentsPage() {
   }, []);
 
   const monthStart = getMonthStartIST();
+  const monthEnd = getMonthEndIST();
   const monthlyCollection = useMemo(
     () =>
       payments
-        .filter((p) => p.payment_date >= monthStart)
+        .filter((p) => p.payment_date >= monthStart && p.payment_date <= monthEnd)
         .reduce((s, p) => s + Number(p.amount), 0),
-    [payments, monthStart]
+    [payments, monthStart, monthEnd]
   );
 
   const filteredPayments = useMemo(() => {
@@ -193,7 +200,7 @@ export function AdminPaymentsPage() {
             <input
               type="number"
               step="0.01"
-              min="1"
+              min="0.01"
               required
               value={form.amount}
               onChange={(e) => setForm((f) => ({ ...f, amount: e.target.value }))}

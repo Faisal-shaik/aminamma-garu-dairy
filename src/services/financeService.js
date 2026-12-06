@@ -25,7 +25,7 @@ export async function getCustomers() {
     .select('*, roles(name)')
     .order('created_at', { ascending: false });
   if (error) throw error;
-  return (data || []).filter((p) => p.roles?.name !== 'admin');
+  return (data || []).filter((p) => p.roles?.name === 'customer');
 }
 
 export async function saveCustomerProfile(customer) {
@@ -179,8 +179,7 @@ export async function getUnpaidDeliveredOrders() {
       supabase
         .from('payments')
         .select('order_id, amount')
-        .not('order_id', 'is', null)
-        .eq('payment_status', 'completed'),
+        .not('order_id', 'is', null),
     ]);
   if (error) throw error;
   if (invErr) throw invErr;

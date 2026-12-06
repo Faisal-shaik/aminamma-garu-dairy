@@ -27,10 +27,35 @@ export function formatQuantity(qty, unitType = 'litre') {
   return `${Number(num.toFixed(2))} ${unitType}`;
 }
 
+const IST_DATE_FORMATTER = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kolkata',
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+});
+
+const IST_DATETIME_FORMATTER = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kolkata',
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: true,
+});
+
 export function formatDate(dateVal, pattern = 'dd MMM yyyy') {
   if (!dateVal) return '—';
   try {
+    if (typeof dateVal === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateVal.trim())) {
+      const parsed = parseISO(dateVal.trim());
+      return format(parsed, pattern);
+    }
     const parsed = typeof dateVal === 'string' ? parseISO(dateVal) : dateVal;
+    if (Number.isNaN(parsed?.getTime?.())) return String(dateVal);
+    if (pattern === 'dd MMM yyyy') {
+      return IST_DATE_FORMATTER.format(parsed);
+    }
     return format(parsed, pattern);
   } catch {
     return String(dateVal);
@@ -41,7 +66,8 @@ export function formatDateTime(dateVal) {
   if (!dateVal) return '—';
   try {
     const parsed = typeof dateVal === 'string' ? parseISO(dateVal) : dateVal;
-    return format(parsed, 'dd MMM yyyy, hh:mm a');
+    if (Number.isNaN(parsed?.getTime?.())) return String(dateVal);
+    return IST_DATETIME_FORMATTER.format(parsed);
   } catch {
     return String(dateVal);
   }

@@ -10,6 +10,7 @@ import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDairySettings } from '../../context/DairySettingsContext';
 import { placeOrder } from '../../services/orderService';
+import { getProducts } from '../../services/catalogService';
 import { getCustomerAddresses } from '../../services/financeService';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { formatCurrency, formatQuantity, formatDbError, isSafeHttpUrl, buildWhatsAppUrl } from '../../utils/formatters';
@@ -48,7 +49,7 @@ const checkoutSchema = z.object({
 });
 
 export function CheckoutPage() {
-  const { items, subtotal, deliveryCharge, total, clearCart } = useCart();
+  const { items, subtotal, deliveryCharge, total, clearCart, syncWithLiveProducts } = useCart();
   const { profile, isActive } = useAuth();
   const { toast } = useToast();
   const { t } = useLanguage();
@@ -58,6 +59,7 @@ export function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [confirmation, setConfirmation] = useState(null);
+  const submitLockRef = useRef(false);
   const idempotencyKeyRef = useRef(`ord-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
 
   const todayStr = getTodayIST();
@@ -89,6 +91,18 @@ export function CheckoutPage() {
       payment_method: 'cod',
     },
   });
+
+  useEffect(() => {
+    let active = true;
+    getProducts()
+      .then((live) => {
+        if (active) syncWithLiveProducts(live);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [syncWithLiveProducts]);
 
   useEffect(() => {
     if (profile?.id) {
@@ -156,7 +170,7 @@ export function CheckoutPage() {
   };
 
   const onSubmit = async (values) => {
-    if (submitting) return;
+    if (submitLockRef.current || submitting) return;
     if (!isActive || profile?.is_active === false) {
       toast.error('Your account is currently deactivated. Please contact the dairy administrator.');
       return;
@@ -165,6 +179,12 @@ export function CheckoutPage() {
       toast.error('Your cart is empty.');
       return;
     }
+    const unavailableItem = items.find((i) => i.is_available === false || Number(i.available_stock ?? 1) <= 0);
+    if (unavailableItem) {
+      toast.error(`"${unavailableItem.name}" is currently unavailable or out of stock. Please review your cart.`);
+      return;
+    }
+    submitLockRef.current = true;
     setSubmitError('');
     setSubmitting(true);
     try {
@@ -201,6 +221,7 @@ export function CheckoutPage() {
       setSubmitError(msg);
       toast.error(msg);
     } finally {
+      submitLockRef.current = false;
       setSubmitting(false);
     }
   };
@@ -424,6 +445,7 @@ export function CheckoutPage() {
             <div>
               <label className="block text-xs font-semibold text-[#143D18] mb-1">Alternative Number (Optional)</label>
               <input {...register('alt_mobile')} className={fieldCls} />
+              {errors.alt_mobile && <p className="text-xs text-red-600 mt-1">{errors.alt_mobile.message}</p>}
             </div>
             <div>
               <label className="block text-xs font-semibold text-[#143D18] mb-1">House / Door No. *</label>

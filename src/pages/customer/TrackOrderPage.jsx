@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, PackageSearch } from 'lucide-react';
 import { lookupGuestOrder } from '../../services/orderService';
@@ -14,16 +14,14 @@ export function TrackOrderPage() {
   const [lookupToken, setLookupToken] = useState(searchParams.get('token') || '');
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(false);
+  const submitLockRef = useRef(false);
 
-  const handleLookup = async (e) => {
-    if (e) e.preventDefault();
-    if (!orderNumber.trim() || !lookupToken.trim()) {
-      toast.error('Enter both Order ID and Tracking Token.');
-      return;
-    }
+  const runLookup = async (ordNo, tok) => {
+    if (submitLockRef.current) return;
+    submitLockRef.current = true;
     setLoading(true);
     try {
-      const data = await lookupGuestOrder(orderNumber.trim(), lookupToken.trim());
+      const data = await lookupGuestOrder(ordNo, tok);
       if (!data) {
         setOrder(null);
         toast.error('No matching order found. Please verify your Order ID and Tracking Token.');
@@ -33,16 +31,30 @@ export function TrackOrderPage() {
     } catch (err) {
       toast.error(formatDbError(err, 'Lookup failed. Please try again.'));
     } finally {
+      submitLockRef.current = false;
       setLoading(false);
     }
   };
 
+  const handleLookup = async (e) => {
+    if (e) e.preventDefault();
+    if (!orderNumber.trim() || !lookupToken.trim()) {
+      toast.error('Enter both Order ID and Tracking Token.');
+      return;
+    }
+    await runLookup(orderNumber.trim(), lookupToken.trim());
+  };
+
   useEffect(() => {
-    if (searchParams.get('order') && searchParams.get('token')) {
-      handleLookup();
+    const qOrder = searchParams.get('order') || '';
+    const qToken = searchParams.get('token') || '';
+    if (qOrder && qToken) {
+      setOrderNumber(qOrder);
+      setLookupToken(qToken);
+      runLookup(qOrder.trim(), qToken.trim());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [searchParams]);
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-6">
@@ -62,6 +74,7 @@ export function TrackOrderPage() {
       >
         <input
           type="text"
+          aria-label="Order ID"
           value={orderNumber}
           onChange={(e) => setOrderNumber(e.target.value)}
           placeholder="Order ID (e.g. ORD-...)"
@@ -69,6 +82,7 @@ export function TrackOrderPage() {
         />
         <input
           type="text"
+          aria-label="Tracking Token"
           value={lookupToken}
           onChange={(e) => setLookupToken(e.target.value)}
           placeholder="Tracking Token"

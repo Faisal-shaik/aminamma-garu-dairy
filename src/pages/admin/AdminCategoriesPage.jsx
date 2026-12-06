@@ -44,9 +44,11 @@ export function AdminCategoriesPage() {
     if (saving) return;
     setSaving(true);
     try {
+      const resolvedSlug =
+        (form.slug || '').trim() || slugify(form.name) || `category-${Date.now().toString(36)}`;
       await saveCategory({
         ...form,
-        slug: (form.slug || '').trim() || slugify(form.name),
+        slug: resolvedSlug,
       });
       toast.success(form.id ? 'Category updated' : 'Category created');
       setForm({ id: null, name: '', name_te: '', slug: '', description: '', display_order: 0, is_active: true });

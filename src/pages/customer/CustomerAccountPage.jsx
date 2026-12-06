@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   User,
@@ -125,6 +125,10 @@ export function CustomerAccountPage() {
   const [addressPanelId, setAddressPanelId] = useState(null);
   const [addressInput, setAddressInput] = useState('');
 
+  // Delete account & profile submit locks
+  const profileLockRef = useRef(false);
+  const deleteAccountLockRef = useRef(false);
+
   // Account deletion confirm modal
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
@@ -179,7 +183,7 @@ export function CustomerAccountPage() {
     } finally {
       setLoading(false);
     }
-  }, [profile, user?.email, toast]);
+  }, [profile?.id, user?.email, toast]);
 
   useEffect(() => {
     loadAll();
@@ -187,10 +191,27 @@ export function CustomerAccountPage() {
 
   const handleSaveProfile = async (e) => {
     e.preventDefault();
+    if (profileLockRef.current || savingProfile) return;
     if (!profile?.id) {
       toast.error('Profile is still loading. Please refresh the page and try again.');
       return;
     }
+    const mobileTrimmed = String(profileForm.mobile || '').trim();
+    if (!/^[0-9]{10}$/.test(mobileTrimmed)) {
+      toast.error('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+    const altTrimmed = String(profileForm.alt_mobile || '').trim();
+    if (altTrimmed && !/^[0-9]{10}$/.test(altTrimmed)) {
+      toast.error('Alternative mobile number must be 10 digits.');
+      return;
+    }
+    const pinTrimmed = String(profileForm.pincode || '').trim();
+    if (pinTrimmed && !/^[0-9]{6}$/.test(pinTrimmed)) {
+      toast.error('Pincode must be 6 digits.');
+      return;
+    }
+    profileLockRef.current = true;
     setSavingProfile(true);
     try {
       await updateOwnProfile(profile.id, profileForm);
@@ -199,6 +220,7 @@ export function CustomerAccountPage() {
     } catch (err) {
       toast.error(formatDbError(err, 'Could not update profile'));
     } finally {
+      profileLockRef.current = false;
       setSavingProfile(false);
     }
   };
@@ -373,24 +395,27 @@ export function CustomerAccountPage() {
 
   const handleDeleteOwnAccount = async (e) => {
     e.preventDefault();
+    if (deleteAccountLockRef.current || deletingAccount) return;
     if (deleteConfirmText.trim().toUpperCase() !== 'DELETE') {
       toast.error('Please type DELETE to confirm account deletion.');
       return;
     }
+    deleteAccountLockRef.current = true;
     setDeletingAccount(true);
     try {
       const result = await deleteCustomerAccount();
       setShowDeleteModal(false);
-      await signOut();
       toast.success(
         result?.mode === 'anonymized'
           ? 'Your account login was removed and personal details were erased.'
           : 'Your account has been permanently deleted.'
       );
       navigate('/', { replace: true });
+      await signOut();
     } catch (err) {
       toast.error(formatDbError(err, 'Could not delete account'));
     } finally {
+      deleteAccountLockRef.current = false;
       setDeletingAccount(false);
     }
   };
@@ -477,8 +502,10 @@ export function CustomerAccountPage() {
                         ['house_no', 'House No', false],
                         ['street', 'Street', false],
                         ['village', 'Village / Area', false],
+                        ['town', 'Town / Mandal', false],
                         ['city', 'City', false],
                         ['district', 'District', false],
+                        ['state', 'State', false],
                         ['pincode', 'Pincode', false],
                         ['landmark', 'Landmark', false],
                       ].map(([key, label, isRequired]) => (
@@ -1066,7 +1093,13 @@ export function CustomerAccountPage() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => generateInvoicePdf(inv, settings)}
+                          onClick={async () => {
+                            try {
+                              await generateInvoicePdf(inv, settings);
+                            } catch (err) {
+                              toast.error(err?.message || 'Could not generate invoice PDF.');
+                            }
+                          }}
                           className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-4 py-2 text-xs font-bold text-white hover:bg-[#143D18] cursor-pointer"
                         >
                           <Download className="h-3.5 w-3.5" />
@@ -1099,7 +1132,13 @@ export function CustomerAccountPage() {
                             <span className="font-display font-bold text-[#1B5E20]">{formatCurrency(pay.amount)}</span>
                             <button
                               type="button"
-                              onClick={() => generatePaymentReceiptPdf(pay, settings)}
+                              onClick={async () => {
+                                try {
+                                  await generatePaymentReceiptPdf(pay, settings);
+                                } catch (err) {
+                                  toast.error(err?.message || 'Could not generate payment receipt PDF.');
+                                }
+                              }}
                               className="rounded-lg border border-[#1B5E20]/20 px-3 py-1.5 text-xs font-bold text-[#143D18] cursor-pointer"
                             >
                               Receipt PDF
@@ -1213,7 +1252,12 @@ export function CustomerAccountPage() {
       />
 
       {showDeleteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Delete your account confirmation"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs"
+        >
           <form
             onSubmit={handleDeleteOwnAccount}
             className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-red-200 space-y-4"

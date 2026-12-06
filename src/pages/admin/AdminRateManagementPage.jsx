@@ -14,7 +14,8 @@ export function AdminRateManagementPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  const [form, setForm] = useState({
+  const createDefaultForm = () => ({
+    id: null,
     milk_type: 'buffalo',
     pricing_mode: 'fat_snf_based',
     base_rate: '70',
@@ -28,6 +29,8 @@ export function AdminRateManagementPage() {
     effective_date: getTodayIST(),
     is_active: true,
   });
+
+  const [form, setForm] = useState(createDefaultForm);
 
   // Preview inputs
   const [testFat, setTestFat] = useState('7.0');
@@ -70,7 +73,12 @@ export function AdminRateManagementPage() {
     setSaving(true);
     try {
       await saveMilkRateChart(form, profile?.id);
-      toast.success('Quality-based rate chart saved! Historical invoices remain unchanged.');
+      toast.success(
+        form.id
+          ? 'Quality-based rate chart updated! Historical invoices remain unchanged.'
+          : 'Quality-based rate chart saved! Historical invoices remain unchanged.'
+      );
+      setForm(createDefaultForm());
       loadCharts();
     } catch (err) {
       toast.error(formatDbError(err, 'Could not save rate chart.'));
@@ -265,7 +273,9 @@ export function AdminRateManagementPage() {
                   <th className="py-2 pr-4">Mode</th>
                   <th className="py-2 pr-4">Base Rate</th>
                   <th className="py-2 pr-4">Fat Rule</th>
-                  <th className="py-2">SNF Rule</th>
+                  <th className="py-2 pr-4">SNF Rule</th>
+                  <th className="py-2 pr-4">Status</th>
+                  <th className="py-2">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -276,7 +286,58 @@ export function AdminRateManagementPage() {
                     <td className="py-2.5 pr-4">{c.pricing_mode.replace(/_/g, ' ')}</td>
                     <td className="py-2.5 pr-4 font-bold text-[#1B5E20]">{formatCurrency(c.base_rate)}</td>
                     <td className="py-2.5 pr-4">Min {c.min_fat}% (×{c.fat_multiplier})</td>
-                    <td className="py-2.5">Min {c.min_snf}% (×{c.snf_multiplier})</td>
+                    <td className="py-2.5 pr-4">Min {c.min_snf}% (×{c.snf_multiplier})</td>
+                    <td className="py-2.5 pr-4">
+                      <span
+                        className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          c.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-600'
+                        }`}
+                      >
+                        {c.is_active ? 'Active' : 'Inactive'}
+                      </span>
+                    </td>
+                    <td className="py-2.5">
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setForm({
+                              id: c.id,
+                              milk_type: c.milk_type,
+                              pricing_mode: c.pricing_mode,
+                              base_rate: String(c.base_rate ?? '0'),
+                              min_fat: String(c.min_fat ?? '0'),
+                              max_fat: String(c.max_fat ?? '0'),
+                              fat_multiplier: String(c.fat_multiplier ?? '0'),
+                              min_snf: String(c.min_snf ?? '0'),
+                              max_snf: String(c.max_snf ?? '0'),
+                              snf_multiplier: String(c.snf_multiplier ?? '0'),
+                              formula_description: c.formula_description || '',
+                              effective_date: c.effective_date || getTodayIST(),
+                              is_active: Boolean(c.is_active),
+                            })
+                          }
+                          className="rounded-lg border border-[#1B5E20]/20 px-2.5 py-1 text-xs font-semibold text-[#143D18] hover:bg-[#E6F3E6]/50 cursor-pointer"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await saveMilkRateChart({ ...c, is_active: !c.is_active }, profile?.id);
+                              toast.success(c.is_active ? 'Rate chart deactivated.' : 'Rate chart activated.');
+                              loadCharts();
+                            } catch (err) {
+                              toast.error(formatDbError(err, 'Could not update rate chart status.'));
+                            }
+                          }}
+                          className="rounded-lg border border-gray-200 px-2.5 py-1 text-xs font-semibold text-[#5A645A] hover:bg-gray-50 cursor-pointer"
+                        >
+                          {c.is_active ? 'Deactivate' : 'Activate'}
+                        </button>
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
