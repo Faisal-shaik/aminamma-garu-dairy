@@ -210,5 +210,7 @@ export async function generateTableReportPdf(title, subtitle, headers, rows, fil
     styles: { fontSize: 8 },
   });
 
-  doc.save(`${filename}.pdf`);
+  const baseName = String(filename || 'dairy-report').trim() || 'dairy-report';
+  const safeFilename = baseName.toLowerCase().endsWith('.pdf') ? baseName : `${baseName}.pdf`;
+  doc.save(safeFilename);
 }
