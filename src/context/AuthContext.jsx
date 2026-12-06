@@ -1,6 +1,10 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { normalizeEmail } from '../utils/authHelpers';
+import {
+  requestAdminEmailChange,
+  syncAdminProfileEmailIfNeeded,
+} from '../utils/adminEmailChange';
 
 const AuthContext = createContext(null);
 
@@ -26,8 +30,25 @@ export function AuthProvider({ children }) {
       setProfile(null);
       return null;
     }
-    setProfile(data);
-    return data;
+
+    let resolvedProfile = data;
+    if (resolvedProfile && authUser?.email) {
+      try {
+        const syncResult = await syncAdminProfileEmailIfNeeded({
+          supabaseClient: supabase,
+          authUser,
+          profile: resolvedProfile,
+        });
+        if (syncResult?.profile) {
+          resolvedProfile = syncResult.profile;
+        }
+      } catch (syncErr) {
+        console.warn('Could not sync administrator profile email:', syncErr?.message || syncErr);
+      }
+    }
+
+    setProfile(resolvedProfile);
+    return resolvedProfile;
   }, []);
 
   useEffect(() => {
@@ -145,6 +166,62 @@ export function AuthProvider({ children }) {
     if (error) throw error;
   };
 
+  const refreshAuthSession = useCallback(async () => {
+    if (!supabase) return { user: null, session: null, profile: null };
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError) throw userError;
+
+    let latestUser = userData?.user ?? null;
+    const { data: sessionData } = await supabase.auth.getSession();
+    let latestSession = sessionData?.session ?? null;
+
+    if (
+      latestUser &&
+      latestSession?.user &&
+      normalizeEmail(latestUser.email) !== normalizeEmail(latestSession.user.email)
+    ) {
+      const { data: refreshed } = await supabase.auth.refreshSession().catch(() => ({ data: null }));
+      if (refreshed?.session) {
+        latestSession = refreshed.session;
+        latestUser = refreshed.user ?? refreshed.session.user ?? latestUser;
+      }
+    }
+
+    setSession(latestSession);
+    setUser(latestUser);
+    const loadedProfile = latestUser ? await fetchProfile(latestUser) : null;
+    return { user: latestUser, session: latestSession, profile: loadedProfile };
+  }, [fetchProfile]);
+
+  const updateAdminEmail = async ({ newEmail, confirmEmail, redirectTo }) => {
+    if (!supabase) throw new Error('Supabase is not configured');
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError) throw userError;
+
+    const latestUser = userData?.user ?? user;
+    if (latestUser) {
+      setUser(latestUser);
+    }
+    const latestProfile = latestUser ? await fetchProfile(latestUser) : profile;
+
+    const outcome = await requestAdminEmailChange({
+      supabaseClient: supabase,
+      authUser: latestUser,
+      profile: latestProfile,
+      newEmail,
+      confirmEmail,
+      emailRedirectTo: redirectTo,
+    });
+
+    if (outcome.user) {
+      setUser(outcome.user);
+    }
+    if (outcome.status === 'updated' && outcome.profile) {
+      setProfile(outcome.profile);
+    }
+    return outcome;
+  };
+
   const roleName = profile?.roles?.name || 'customer';
   const isActive = profile ? profile.is_active !== false : true;
   const isAdmin = Boolean(user && roleName === 'admin' && isActive);
@@ -164,6 +241,8 @@ export function AuthProvider({ children }) {
         signOut,
         resetPassword,
         refreshProfile: () => fetchProfile(user),
+        refreshAuthSession,
+        updateAdminEmail,
       }}
     >
       {children}
