@@ -14,6 +14,16 @@ export const DAIRY_COORDINATES = {
   directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=15.663472,77.475306',
 };
 
+export const SELLING_LOCATION_COORDINATES = {
+  name: 'Aminamma Gari Dairy – Product Selling Location',
+  label: 'Product Selling Location',
+  dms: '15°46\'06.7"N 77°29\'02.3"E',
+  lat: 15.768528,
+  lng: 77.483972,
+  decimal: '15.768528, 77.483972',
+  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=15.768528,77.483972',
+};
+
 /**
  * Formats a phone number as a clickable tel: URI (defaults 10-digit Indian numbers to +91).
  */

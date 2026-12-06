@@ -27,6 +27,7 @@ import { useDairySettings } from '../context/DairySettingsContext';
 import { buildWhatsAppUrl } from '../utils/formatters';
 import {
   DAIRY_COORDINATES,
+  SELLING_LOCATION_COORDINATES,
   buildTelUrl,
   getMergedContactNumbers,
   getPrimaryWhatsAppNumber,
@@ -336,6 +337,7 @@ export function CustomerLayout() {
               <p className="flex items-start gap-2 text-xs text-emerald-100/85">
                 <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
                 <span>
+                  <span className="block font-semibold text-white">Dairy Farm</span>
                   <a
                     href={getDirectionsUrl(settings.google_maps_url)}
                     target="_blank"
@@ -346,6 +348,25 @@ export function CustomerLayout() {
                   </a>
                   <span className="block text-[11px] text-emerald-200/75">
                     {DAIRY_COORDINATES.decimal}
+                  </span>
+                </span>
+              </p>
+              <p className="flex items-start gap-2 text-xs text-emerald-100/85">
+                <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
+                <span>
+                  <span className="block font-semibold text-white">
+                    {SELLING_LOCATION_COORDINATES.name}
+                  </span>
+                  <a
+                    href={SELLING_LOCATION_COORDINATES.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#F6C945] underline"
+                  >
+                    Directions ({SELLING_LOCATION_COORDINATES.dms})
+                  </a>
+                  <span className="block text-[11px] text-emerald-200/75">
+                    {SELLING_LOCATION_COORDINATES.decimal}
                   </span>
                 </span>
               </p>

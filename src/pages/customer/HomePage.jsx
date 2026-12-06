@@ -23,6 +23,7 @@ import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinn
 import { buildWhatsAppUrl, formatDate } from '../../utils/formatters';
 import {
   DAIRY_COORDINATES,
+  SELLING_LOCATION_COORDINATES,
   buildTelUrl,
   getMergedContactNumbers,
   getPrimaryWhatsAppNumber,
@@ -401,6 +402,7 @@ export function HomePage() {
             <div className="flex items-start gap-2.5 text-xs text-emerald-100/90">
               <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
               <div className="space-y-1">
+                <p className="font-semibold text-white">Dairy Farm</p>
                 <p>{DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})</p>
                 <a
                   href={getDirectionsUrl(settings.google_maps_url)}
@@ -408,7 +410,24 @@ export function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-block font-bold text-[#F6C945] hover:underline"
                 >
-                  Open Directions in Google Maps →
+                  Open Dairy Farm Directions in Google Maps →
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5 text-xs text-emerald-100/90">
+              <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <p className="font-semibold text-white">{SELLING_LOCATION_COORDINATES.name}</p>
+                <p>
+                  {SELLING_LOCATION_COORDINATES.dms} ({SELLING_LOCATION_COORDINATES.decimal})
+                </p>
+                <a
+                  href={SELLING_LOCATION_COORDINATES.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-bold text-[#F6C945] hover:underline"
+                >
+                  Open Product Selling Location Directions in Google Maps →
                 </a>
               </div>
             </div>

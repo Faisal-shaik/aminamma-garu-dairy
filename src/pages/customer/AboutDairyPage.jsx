@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { buildWhatsAppUrl } from '../../utils/formatters';
 import {
   DAIRY_COORDINATES,
+  SELLING_LOCATION_COORDINATES,
   buildTelUrl,
   getMergedContactNumbers,
   getPrimaryWhatsAppNumber,
@@ -86,7 +87,14 @@ export function AboutDairyPage() {
           <p className="flex items-start gap-2 text-xs text-emerald-100/90">
             <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
             <span>
-              Location: {DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})
+              <strong>Dairy Farm:</strong> {DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})
+            </span>
+          </p>
+          <p className="flex items-start gap-2 text-xs text-emerald-100/90">
+            <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
+            <span>
+              <strong>{SELLING_LOCATION_COORDINATES.name}:</strong>{' '}
+              {SELLING_LOCATION_COORDINATES.dms} ({SELLING_LOCATION_COORDINATES.decimal})
             </span>
           </p>
         </div>
@@ -97,7 +105,15 @@ export function AboutDairyPage() {
             rel="noopener noreferrer"
             className="rounded-2xl border border-white/30 px-5 py-3 text-sm font-bold hover:bg-white/10"
           >
-            Get Directions (Google Maps)
+            Dairy Farm Directions (Google Maps)
+          </a>
+          <a
+            href={SELLING_LOCATION_COORDINATES.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-2xl border border-[#F6C945]/50 px-5 py-3 text-sm font-bold text-[#F6C945] hover:bg-white/10"
+          >
+            Product Selling Location Directions (Google Maps)
           </a>
           <a
             href={buildWhatsAppUrl(

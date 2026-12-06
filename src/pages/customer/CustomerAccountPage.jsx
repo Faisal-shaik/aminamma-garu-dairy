@@ -69,6 +69,7 @@ import {
 } from '../../utils/subscriptionHelpers';
 import {
   DAIRY_COORDINATES,
+  SELLING_LOCATION_COORDINATES,
   buildTelUrl,
   getMergedContactNumbers,
   getPrimaryWhatsAppNumber,
@@ -1191,7 +1192,11 @@ export function CustomerAccountPage() {
                     {settings.contact_email && <p><strong>Email:</strong> {settings.contact_email}</p>}
                     {settings.business_address && <p><strong>Address:</strong> {settings.business_address}</p>}
                     <p className="text-xs text-[#5A645A]">
-                      <strong>Location:</strong> {DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})
+                      <strong>Dairy Farm:</strong> {DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})
+                    </p>
+                    <p className="text-xs text-[#5A645A]">
+                      <strong>{SELLING_LOCATION_COORDINATES.name}:</strong>{' '}
+                      {SELLING_LOCATION_COORDINATES.dms} ({SELLING_LOCATION_COORDINATES.decimal})
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-3">
@@ -1201,7 +1206,15 @@ export function CustomerAccountPage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-2xl border border-[#1B5E20]/25 bg-white px-5 py-3 text-sm font-bold text-[#143D18] hover:bg-[#E6F3E6]"
                     >
-                      <MapPin className="h-4 w-4 text-[#1B5E20]" /> Get Directions (Google Maps)
+                      <MapPin className="h-4 w-4 text-[#1B5E20]" /> Dairy Farm Directions (Google Maps)
+                    </a>
+                    <a
+                      href={SELLING_LOCATION_COORDINATES.directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-2xl border border-[#1B5E20]/25 bg-white px-5 py-3 text-sm font-bold text-[#143D18] hover:bg-[#E6F3E6]"
+                    >
+                      <MapPin className="h-4 w-4 text-[#1B5E20]" /> Product Selling Location Directions (Google Maps)
                     </a>
                     <a
                       href={buildWhatsAppUrl(

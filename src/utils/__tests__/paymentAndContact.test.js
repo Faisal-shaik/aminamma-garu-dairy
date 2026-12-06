@@ -4,6 +4,7 @@ import path from 'node:path';
 import {
   DAIRY_CONTACT_NUMBERS,
   DAIRY_COORDINATES,
+  SELLING_LOCATION_COORDINATES,
   buildTelUrl,
   getMergedContactNumbers,
   getPrimaryWhatsAppNumber,
@@ -20,6 +21,15 @@ describe('Task 1 & Task 2: Checkout UPI Flow & Confirmed Dairy Contact Informati
     expect(DAIRY_COORDINATES.directionsUrl).toBe(
       'https://www.google.com/maps/dir/?api=1&destination=15.663472,77.475306'
     );
+    expect(SELLING_LOCATION_COORDINATES).toEqual({
+      name: 'Aminamma Gari Dairy – Product Selling Location',
+      label: 'Product Selling Location',
+      dms: '15°46\'06.7"N 77°29\'02.3"E',
+      lat: 15.768528,
+      lng: 77.483972,
+      decimal: '15.768528, 77.483972',
+      directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=15.768528,77.483972',
+    });
 
     expect(buildTelUrl('9966362530')).toBe('tel:+919966362530');
     expect(buildTelUrl('+91 95384 11434')).toBe('tel:+919538411434');
@@ -80,6 +90,8 @@ describe('Task 1 & Task 2: Checkout UPI Flow & Confirmed Dairy Contact Informati
       expect(src).toContain('buildTelUrl');
       expect(src).toContain('getDirectionsUrl');
       expect(src).toContain('getPrimaryWhatsAppNumber');
+      expect(src).toContain('Dairy Farm');
+      expect(src).toContain('SELLING_LOCATION_COORDINATES');
     }
   });
 });
