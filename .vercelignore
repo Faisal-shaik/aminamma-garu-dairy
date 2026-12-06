@@ -1,0 +1,30 @@
+# Environment & secret files (never upload local env files to Vercel)
+.env
+.env.*
+!.env.example
+*.local
+
+# Local Supabase CLI metadata & DB backups
+supabase/.temp
+supabase/.temp/
+backups
+backups/
+
+# Build outputs, dependencies & VCS metadata (Vercel builds dist/ cleanly from source)
+dist
+dist/
+dist-ssr
+dist-ssr/
+node_modules
+node_modules/
+.git
+.git/
+
+# Test-only artifacts & OS/editor clutter
+coverage
+coverage/
+src/utils/__tests__
+src/utils/__tests__/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dairy-green-900: #143D18;
+  --color-dairy-green-800: #1B5E20;
+  --color-dairy-green-700: #256D29;
+  --color-dairy-green-600: #2E7D32;
+  --color-dairy-green-500: #3E9142;
+  --color-dairy-green-100: #E6F3E6;
+  --color-dairy-green-50: #F2F8F2;
+
+  --color-dairy-cream: #FAF6EE;
+  --color-dairy-cream-dark: #F1E9D8;
+  --color-dairy-paper: #FFFDF8;
+
+  --color-dairy-gold: #F6C945;
+  --color-dairy-gold-soft: #FEF3C7;
+  --color-dairy-gold-dark: #B47B00;
+
+  --color-dairy-charcoal: #262A26;
+  --color-dairy-muted: #5A645A;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-dairy-cream);
+    color: var(--color-dairy-charcoal);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth print styles for invoices, delivery lists, and QR posters */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+/* Subtle utility animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF6EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5D6C5;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2E7D32;
+}

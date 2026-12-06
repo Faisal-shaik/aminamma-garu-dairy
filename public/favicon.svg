@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#1B5E20"/>
+  <circle cx="32" cy="32" r="26" fill="#FAF6EE" fill-opacity="0.1" stroke="#F6C945" stroke-width="1.5"/>
+  <!-- Stylized milk drop -->
+  <path d="M32 12C32 12 20 26.5 20 35.5C20 42.1274 25.3726 47.5 32 47.5C38.6274 47.5 44 42.1274 44 35.5C44 26.5 32 12 32 12Z" fill="#FFFDF8"/>
+  <!-- Stylized cow/buffalo horns & leaf inside drop -->
+  <path d="M25.5 31.5C25.5 28.5 28 26.5 32 26.5C36 26.5 38.5 28.5 38.5 31.5" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M23 28C24.5 29.8 26.5 30.8 28.5 30.5" stroke="#F6C945" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M41 28C39.5 29.8 37.5 30.8 35.5 30.5" stroke="#F6C945" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="29.5" cy="34.5" r="1.4" fill="#1B5E20"/>
+  <circle cx="34.5" cy="34.5" r="1.4" fill="#1B5E20"/>
+  <path d="M29 39.5C30.5 41 33.5 41 35 39.5" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Fresh leaf accent -->
+  <path d="M41 18C44 17 47 18.5 47 21.5C44 22.5 41 21 41 18Z" fill="#F6C945"/>
+</svg>

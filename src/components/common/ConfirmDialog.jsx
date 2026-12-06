@@ -1,0 +1,54 @@
+import { AlertTriangle } from 'lucide-react';
+
+export function ConfirmDialog({
+  open,
+  title = 'Confirm Action',
+  message,
+  confirmLabel = 'Confirm',
+  cancelLabel = 'Cancel',
+  variant = 'danger',
+  loading = false,
+  onConfirm,
+  onCancel,
+}) {
+  if (!open) return null;
+
+  const confirmClass =
+    variant === 'danger'
+      ? 'bg-red-600 hover:bg-red-700 text-white'
+      : 'bg-[#1B5E20] hover:bg-[#143D18] text-white';
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs">
+      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-[#1B5E20]/10">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+            <AlertTriangle className="h-5 w-5" />
+          </div>
+          <div>
+            <h3 className="font-display text-lg font-bold text-[#143D18]">{title}</h3>
+            <p className="mt-1.5 text-sm text-[#5A645A] leading-relaxed">{message}</p>
+          </div>
+        </div>
+        <div className="mt-6 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            onClick={onCancel}
+            disabled={loading}
+            className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
+          >
+            {cancelLabel}
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            disabled={loading}
+            className={`rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer disabled:opacity-60 ${confirmClass}`}
+          >
+            {loading ? 'Please wait...' : confirmLabel}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

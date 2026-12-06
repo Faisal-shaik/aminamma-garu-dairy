@@ -1,0 +1,117 @@
+import { ShieldCheck, Droplets, Truck, Phone, MapPin, Mail, MessageCircle } from 'lucide-react';
+import { useDairySettings } from '../../context/DairySettingsContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { buildWhatsAppUrl } from '../../utils/formatters';
+import {
+  DAIRY_COORDINATES,
+  buildTelUrl,
+  getMergedContactNumbers,
+  getPrimaryWhatsAppNumber,
+  getDirectionsUrl,
+} from '../../utils/dairyContact';
+
+export function AboutDairyPage() {
+  const { settings } = useDairySettings();
+  const { language, t } = useLanguage();
+
+  const storyText =
+    language === 'te' && settings.story_content_te
+      ? settings.story_content_te
+      : settings.story_content;
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+      <div className="rounded-3xl overflow-hidden bg-[#FFFDF8] border border-[#1B5E20]/10 grid lg:grid-cols-2 shadow-xs">
+        <img
+          src={settings.farm_image_url || '/images/farm-story.png'}
+          alt="Aminamma Gari Dairy Farm"
+          className="h-full min-h-[280px] w-full object-cover"
+        />
+        <div className="p-8 sm:p-10 space-y-4">
+          <span className="inline-block rounded-full bg-[#E6F3E6] px-3 py-1 text-xs font-bold text-[#143D18]">
+            {settings.business_name}
+          </span>
+          <h1 className="font-display text-3xl font-bold text-[#143D18]">
+            {settings.story_title || t('home.dairyStoryTitle')}
+          </h1>
+          <p className="text-sm sm:text-base text-[#5A645A] leading-relaxed">{storyText}</p>
+        </div>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-6">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-2">
+          <Droplets className="h-6 w-6 text-[#1B5E20]" />
+          <h2 className="font-display text-xl font-bold text-[#143D18]">Milk Collection & Quality</h2>
+          <p className="text-sm text-[#5A645A] leading-relaxed">{settings.quality_info}</p>
+        </div>
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-2">
+          <ShieldCheck className="h-6 w-6 text-[#1B5E20]" />
+          <h2 className="font-display text-xl font-bold text-[#143D18]">Hygiene Practices</h2>
+          <p className="text-sm text-[#5A645A] leading-relaxed">{settings.hygiene_info}</p>
+        </div>
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-2">
+          <Truck className="h-6 w-6 text-[#1B5E20]" />
+          <h2 className="font-display text-xl font-bold text-[#143D18]">Home Delivery Process</h2>
+          <p className="text-sm text-[#5A645A] leading-relaxed">{settings.delivery_info}</p>
+        </div>
+      </div>
+
+      <div className="rounded-3xl bg-[#143D18] text-white p-8 grid md:grid-cols-2 gap-6 items-center">
+        <div className="space-y-3">
+          <h2 className="font-display text-2xl font-bold text-[#F6C945]">Dairy Contact & Location</h2>
+          <div className="flex items-start gap-2 text-sm">
+            <Phone className="h-4 w-4 text-[#F6C945] shrink-0 mt-1" />
+            <div className="flex flex-wrap gap-x-3 gap-y-1">
+              {getMergedContactNumbers(settings.contact_phone).map((phone) => (
+                <a
+                  key={phone}
+                  href={buildTelUrl(phone)}
+                  className="font-semibold hover:text-[#F6C945] hover:underline"
+                >
+                  {phone}
+                </a>
+              ))}
+            </div>
+          </div>
+          {settings.contact_email && (
+            <p className="flex items-center gap-2 text-sm">
+              <Mail className="h-4 w-4 text-[#F6C945]" /> {settings.contact_email}
+            </p>
+          )}
+          {settings.business_address && (
+            <p className="flex items-start gap-2 text-sm">
+              <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" /> {settings.business_address}
+            </p>
+          )}
+          <p className="flex items-start gap-2 text-xs text-emerald-100/90">
+            <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
+            <span>
+              Location: {DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})
+            </span>
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3 md:justify-end">
+          <a
+            href={getDirectionsUrl(settings.google_maps_url)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-2xl border border-white/30 px-5 py-3 text-sm font-bold hover:bg-white/10"
+          >
+            Get Directions (Google Maps)
+          </a>
+          <a
+            href={buildWhatsAppUrl(
+              getPrimaryWhatsAppNumber(settings.whatsapp_number),
+              'Hello Aminamma Gari Dairy!'
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#25D366] px-5 py-3 text-sm font-bold text-white"
+          >
+            <MessageCircle className="h-4 w-4" /> WhatsApp Dairy
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}

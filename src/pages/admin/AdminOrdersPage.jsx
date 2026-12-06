@@ -1,0 +1,165 @@
+import { useEffect, useState } from 'react';
+import { ShoppingCart, MessageCircle } from 'lucide-react';
+import { getAdminOrders, updateOrderStatus } from '../../services/orderService';
+import { useToast } from '../../context/ToastContext';
+import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
+import { ConfirmDialog } from '../../components/common/ConfirmDialog';
+import { StatusBadge } from '../../components/common/StatusBadge';
+import { formatCurrency, formatDate, formatQuantity, buildWhatsAppUrl, formatDbError } from '../../utils/formatters';
+
+const STATUS_LIST = ['pending', 'accepted', 'preparing', 'out_for_delivery', 'delivered', 'cancelled'];
+const TERMINAL_ORDER_STATUSES = ['delivered', 'cancelled'];
+
+export function AdminOrdersPage() {
+  const { toast } = useToast();
+  const [orders, setOrders] = useState([]);
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [loading, setLoading] = useState(true);
+  const [updatingId, setUpdatingId] = useState(null);
+  const [cancelConfirm, setCancelConfirm] = useState(null);
+
+  const loadOrders = async () => {
+    setLoading(true);
+    try {
+      setOrders(await getAdminOrders({ status: statusFilter }));
+    } catch (err) {
+      toast.error(formatDbError(err, 'Could not load orders.'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadOrders();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [statusFilter]);
+
+  const handleStatusChange = async (orderId, nextStatus, confirmed = false) => {
+    if (updatingId) return;
+    if (nextStatus === 'cancelled' && !confirmed) {
+      setCancelConfirm({ orderId, nextStatus });
+      return;
+    }
+    setUpdatingId(orderId);
+    try {
+      await updateOrderStatus(orderId, nextStatus);
+      toast.success(`Order updated to ${nextStatus.replace(/_/g, ' ')}`);
+      setCancelConfirm(null);
+      loadOrders();
+    } catch (err) {
+      toast.error(formatDbError(err));
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Online Orders</h1>
+        <p className="text-xs sm:text-sm text-[#5A645A]">
+          Review incoming customer orders, update fulfillment status, and send WhatsApp confirmations.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {['all', ...STATUS_LIST].map((st) => (
+          <button
+            key={st}
+            type="button"
+            onClick={() => setStatusFilter(st)}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize cursor-pointer ${
+              statusFilter === st ? 'bg-[#1B5E20] text-white' : 'bg-white border border-[#1B5E20]/15 text-[#143D18]'
+            }`}
+          >
+            {st.replace(/_/g, ' ')}
+          </button>
+        ))}
+      </div>
+
+      {loading ? (
+        <LoadingSpinner />
+      ) : orders.length === 0 ? (
+        <EmptyState icon={ShoppingCart} title="No orders found" description="Customer orders placed from the storefront appear here." />
+      ) : (
+        <div className="space-y-4">
+          {orders.map((ord) => (
+            <div key={ord.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-sm font-bold text-[#143D18]">{ord.order_number}</span>
+                    <StatusBadge status={ord.order_status} />
+                    <StatusBadge status={ord.payment_status} />
+                  </div>
+                  <p className="font-bold text-[#143D18]">
+                    {ord.customer_name} · {ord.mobile}
+                  </p>
+                  <p className="text-xs text-[#5A645A]">
+                    Schedule: {formatDate(ord.preferred_delivery_date)} ({ord.preferred_delivery_shift}) ·{' '}
+                    {ord.payment_method.toUpperCase()}
+                  </p>
+                  <p className="text-xs text-[#5A645A]">Address: {ord.delivery_address}</p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-display text-xl font-bold text-[#1B5E20] mr-2">
+                    {formatCurrency(ord.total_amount)}
+                  </span>
+                  <select
+                    aria-label={`Order status for ${ord.order_number}`}
+                    value={ord.order_status}
+                    disabled={updatingId === ord.id || TERMINAL_ORDER_STATUSES.includes(ord.order_status)}
+                    onChange={(e) => handleStatusChange(ord.id, e.target.value)}
+                    className="rounded-xl border border-[#1B5E20]/25 bg-white px-3 py-2 text-xs font-bold text-[#143D18] disabled:opacity-60"
+                  >
+                    {STATUS_LIST.map((s) => (
+                      <option key={s} value={s}>
+                        {s.replace(/_/g, ' ').toUpperCase()}
+                      </option>
+                    ))}
+                  </select>
+                  {ord.mobile && (
+                    <a
+                      href={buildWhatsAppUrl(
+                        ord.mobile,
+                        `Namaste ${ord.customer_name}, thank you for ordering from Aminamma Gari Dairy! Your Order ${ord.order_number} (${formatCurrency(ord.total_amount)}) is currently ${ord.order_status.replace(/_/g, ' ').toUpperCase()}.`
+                      )}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3.5 py-2 text-xs font-bold text-white"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" /> WhatsApp Update
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div className="border-t border-gray-100 pt-3 grid sm:grid-cols-2 gap-2 text-xs text-[#5A645A]">
+                {(ord.order_items || []).map((item) => (
+                  <div key={item.id} className="flex justify-between bg-[#FAF6EE] rounded-xl px-3 py-2">
+                    <span>
+                      {item.product_name} ({formatQuantity(item.quantity, item.unit_type)})
+                    </span>
+                    <span className="font-bold text-[#143D18]">{formatCurrency(item.line_total)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <ConfirmDialog
+        open={Boolean(cancelConfirm)}
+        title="Cancel Order?"
+        message="Cancelling an order restores reserved product stock and cannot be undone. Proceed?"
+        confirmLabel="Cancel Order"
+        variant="danger"
+        loading={Boolean(updatingId)}
+        onCancel={() => setCancelConfirm(null)}
+        onConfirm={() => handleStatusChange(cancelConfirm.orderId, cancelConfirm.nextStatus, true)}
+      />
+    </div>
+  );
+}
