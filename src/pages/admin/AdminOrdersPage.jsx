@@ -42,7 +42,9 @@ export function AdminOrdersPage() {
     return (
       String(ord.order_number || '').toLowerCase().includes(q) ||
       String(ord.customer_name || '').toLowerCase().includes(q) ||
-      String(ord.mobile || '').toLowerCase().includes(q)
+      String(ord.mobile || '').toLowerCase().includes(q) ||
+      String(ord.email || '').toLowerCase().includes(q) ||
+      String(ord.customer_id || '').toLowerCase().includes(q)
     );
   });
 

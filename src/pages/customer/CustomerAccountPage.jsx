@@ -1190,18 +1190,13 @@ export function CustomerAccountPage() {
                       ))}
                     </div>
                     {settings.contact_email && <p><strong>Email:</strong> {settings.contact_email}</p>}
-                    {settings.business_address && <p><strong>Address:</strong> {settings.business_address}</p>}
                     <p className="text-xs text-[#5A645A]">
-                      <strong>Dairy Farm:</strong> {DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})
-                    </p>
-                    <p className="text-xs text-[#5A645A]">
-                      <strong>{SELLING_LOCATION_COORDINATES.name}:</strong>{' '}
-                      {SELLING_LOCATION_COORDINATES.dms} ({SELLING_LOCATION_COORDINATES.decimal})
+                      <strong>Our Locations:</strong> Dairy Farm &amp; {SELLING_LOCATION_COORDINATES.name}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-3">
                     <a
-                      href={getDirectionsUrl(settings.google_maps_url)}
+                      href={getDirectionsUrl(settings.google_maps_url, DAIRY_COORDINATES)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-2xl border border-[#1B5E20]/25 bg-white px-5 py-3 text-sm font-bold text-[#143D18] hover:bg-[#E6F3E6]"

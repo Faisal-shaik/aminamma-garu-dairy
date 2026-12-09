@@ -14,6 +14,11 @@ export const te = {
     register: 'రిజిస్టర్',
     logout: 'లాగ్అవుట్',
     adminPortal: 'అడ్మిన్ పోర్టల్',
+    ourLocations: 'మా లొకేషన్లు',
+    locationsShort: 'లొకేషన్',
+    dairyFarm: 'డెయిరీ ఫామ్',
+    sellingLocation: 'అమ్మినమ్మ గారి డెయిరీ – ప్రోడక్ట్ విక్రయ కేంద్రం',
+    openGoogleMaps: 'Google Maps దిశలు తెరవండి',
   },
   home: {
     heroBadge: 'పొలం నుండి నేరుగా ఇంటికి పాల డెలివరీ',

@@ -92,14 +92,18 @@ export function AdminDeliveriesPage() {
   };
 
   const filtered = useMemo(() => {
+    const areaQ = areaSearch.trim().toLowerCase();
+    const q = search.trim().toLowerCase();
     return deliveries.filter((d) => {
-      if (areaSearch && !d.area_name?.toLowerCase().includes(areaSearch.toLowerCase())) return false;
-      if (search.trim()) {
-        const q = search.toLowerCase();
+      if (areaQ && !d.area_name?.toLowerCase().includes(areaQ)) return false;
+      if (q) {
         return (
           d.customer_name?.toLowerCase().includes(q) ||
-          d.mobile?.includes(q) ||
-          d.delivery_address?.toLowerCase().includes(q)
+          d.mobile?.toLowerCase().includes(q) ||
+          d.delivery_address?.toLowerCase().includes(q) ||
+          d.email?.toLowerCase().includes(q) ||
+          d.customer_code?.toLowerCase().includes(q) ||
+          d.customer_id?.toLowerCase().includes(q)
         );
       }
       return true;
@@ -212,10 +216,11 @@ export function AdminDeliveriesPage() {
           className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
         />
         <input
-          type="text"
+          type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search customer or mobile..."
+          aria-label="Search deliveries by customer name, mobile, or address"
+          placeholder="Search customer, mobile, ID, or address..."
           className="flex-1 min-w-48 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
         />
       </div>

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { CalendarSync, Plus, Check, Pause, Play, XCircle, History, RefreshCw, MessageCircle } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { CalendarSync, Plus, Check, Pause, Play, XCircle, History, RefreshCw, MessageCircle, Search, X } from 'lucide-react';
 import { getTodayIST } from '../../utils/istDate';
 import {
   getSubscriptions,
@@ -8,7 +8,8 @@ import {
   getSubscriptionHistory,
   generateDailyDeliveries,
 } from '../../services/dairyOpsService';
-import { getCustomers, filterSelectableCustomers } from '../../services/financeService';
+import { CustomerSearchSelect } from '../../components/admin/CustomerSearchSelect';
+import { normalizeCustomerSearchQuery } from '../../utils/customerSearch';
 import { getProducts } from '../../services/catalogService';
 import { useToast } from '../../context/ToastContext';
 import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
@@ -20,10 +21,10 @@ import { canResumeSubscription, SUBSCRIPTION_MODIFIABLE_STATUSES } from '../../u
 export function AdminSubscriptionsPage() {
   const { toast } = useToast();
   const [subs, setSubs] = useState([]);
-  const [customers, setCustomers] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('all');
+  const [subSearch, setSubSearch] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [creating, setCreating] = useState(false);
   const [actingId, setActingId] = useState(null);
@@ -47,25 +48,13 @@ export function AdminSubscriptionsPage() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [subData, custData, prodData] = await Promise.all([
+      const [subData, prodData] = await Promise.all([
         getSubscriptions({ status: statusFilter }),
-        getCustomers(),
         getProducts(),
       ]);
       setSubs(subData);
-      const selectableCusts = filterSelectableCustomers(custData);
-      setCustomers(selectableCusts);
       const milkProds = prodData.filter((p) => p.milk_type !== 'other');
       setProducts(milkProds);
-      if (selectableCusts.length > 0 && !form.customer_id) {
-        const c = selectableCusts[0];
-        setForm((f) => ({
-          ...f,
-          customer_id: c.id,
-          delivery_address: [c.house_no, c.street, c.village, c.city].filter(Boolean).join(', '),
-          area_name: c.village || c.town || c.city || '',
-        }));
-      }
       if (milkProds.length > 0 && !form.product_id) {
         setForm((f) => ({
           ...f,
@@ -80,6 +69,21 @@ export function AdminSubscriptionsPage() {
       setLoading(false);
     }
   };
+
+  const filteredSubs = useMemo(() => {
+    const q = normalizeCustomerSearchQuery(subSearch);
+    if (!q) return subs;
+    return subs.filter((sub) =>
+      [
+        sub.subscription_code,
+        sub.customer_id,
+        sub.profiles?.full_name,
+        sub.profiles?.mobile,
+        sub.profiles?.email,
+        sub.profiles?.customer_code,
+      ].some((v) => v && String(v).toLowerCase().includes(q))
+    );
+  }, [subs, subSearch]);
 
   useEffect(() => {
     loadData();
@@ -203,29 +207,23 @@ export function AdminSubscriptionsPage() {
           <h2 className="font-display text-lg font-bold text-[#143D18]">Create Customer Subscription</h2>
           <div className="grid sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold mb-1">Customer *</label>
-              <select
+              <CustomerSearchSelect
+                label="Customer *"
                 required
+                onlySelectable
+                autoSelectFirst
                 value={form.customer_id}
-                onChange={(e) => {
-                  const c = customers.find((x) => x.id === e.target.value);
+                onChange={(custId, c) =>
                   setForm((f) => ({
                     ...f,
-                    customer_id: e.target.value,
+                    customer_id: custId,
                     delivery_address: c
                       ? [c.house_no, c.street, c.village, c.city].filter(Boolean).join(', ')
                       : f.delivery_address,
                     area_name: c?.village || c?.town || c?.city || '',
-                  }));
-                }}
-                className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
-              >
-                {customers.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.full_name} ({c.mobile})
-                  </option>
-                ))}
-              </select>
+                  }))
+                }
+              />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Milk Product *</label>
@@ -337,31 +335,54 @@ export function AdminSubscriptionsPage() {
         </form>
       )}
 
-      {/* Filter Pills */}
-      <div className="flex flex-wrap gap-2">
-        {['all', 'pending_approval', 'active', 'paused', 'cancelled'].map((st) => (
-          <button
-            key={st}
-            type="button"
-            onClick={() => setStatusFilter(st)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize cursor-pointer ${
-              statusFilter === st
-                ? 'bg-[#1B5E20] text-white'
-                : 'bg-white border border-[#1B5E20]/15 text-[#143D18]'
-            }`}
-          >
-            {st.replace('_', ' ')}
-          </button>
-        ))}
+      {/* Filter Pills + Customer Search */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {['all', 'pending_approval', 'active', 'paused', 'cancelled'].map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStatusFilter(st)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize cursor-pointer ${
+                statusFilter === st
+                  ? 'bg-[#1B5E20] text-white'
+                  : 'bg-white border border-[#1B5E20]/15 text-[#143D18]'
+              }`}
+            >
+              {st.replace('_', ' ')}
+            </button>
+          ))}
+        </div>
+        <div className="relative w-full sm:w-72">
+          <Search className="h-4 w-4 text-[#5A645A] absolute left-3 top-2.5" />
+          <input
+            type="text"
+            value={subSearch}
+            onChange={(e) => setSubSearch(e.target.value)}
+            placeholder="Search customer name, mobile, email, ID..."
+            aria-label="Search subscriptions by customer"
+            className="w-full rounded-xl border border-gray-200 bg-white pl-9 pr-8 py-2 text-xs sm:text-sm"
+          />
+          {subSearch && (
+            <button
+              type="button"
+              onClick={() => setSubSearch('')}
+              aria-label="Clear subscription search"
+              className="absolute right-2.5 top-2.5 text-[#5A645A] hover:text-[#143D18] cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
 
       {loading ? (
         <LoadingSpinner />
-      ) : subs.length === 0 ? (
-        <EmptyState icon={CalendarSync} title="No subscriptions found" description="Create a subscription or switch filter." />
+      ) : filteredSubs.length === 0 ? (
+        <EmptyState icon={CalendarSync} title="No subscriptions found" description="Create a subscription, adjust search, or switch filter." />
       ) : (
         <div className="space-y-3">
-          {subs.map((sub) => (
+          {filteredSubs.map((sub) => (
             <div key={sub.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">

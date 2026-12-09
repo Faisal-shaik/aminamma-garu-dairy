@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { LanguageSwitcher } from '../components/common/LanguageSwitcher';
+import { LocationMenu } from '../components/common/LocationMenu';
 import { SetupBanner } from '../components/common/SetupBanner';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -138,6 +139,8 @@ export function CustomerLayout() {
                 Install App
               </button>
             )}
+
+            <LocationMenu />
 
             <LanguageSwitcher compact />
 
@@ -328,27 +331,18 @@ export function CustomerLayout() {
                   ))}
                 </div>
               </div>
-              {settings.business_address ? (
-                <p className="flex items-start gap-2">
-                  <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
-                  <span>{settings.business_address}</span>
-                </p>
-              ) : null}
               <p className="flex items-start gap-2 text-xs text-emerald-100/85">
                 <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
                 <span>
                   <span className="block font-semibold text-white">Dairy Farm</span>
                   <a
-                    href={getDirectionsUrl(settings.google_maps_url)}
+                    href={getDirectionsUrl(settings.google_maps_url, DAIRY_COORDINATES)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[#F6C945] underline"
                   >
-                    Directions ({DAIRY_COORDINATES.dms})
+                    {t('nav.openGoogleMaps')}
                   </a>
-                  <span className="block text-[11px] text-emerald-200/75">
-                    {DAIRY_COORDINATES.decimal}
-                  </span>
                 </span>
               </p>
               <p className="flex items-start gap-2 text-xs text-emerald-100/85">
@@ -363,11 +357,8 @@ export function CustomerLayout() {
                     rel="noopener noreferrer"
                     className="hover:text-[#F6C945] underline"
                   >
-                    Directions ({SELLING_LOCATION_COORDINATES.dms})
+                    {t('nav.openGoogleMaps')}
                   </a>
-                  <span className="block text-[11px] text-emerald-200/75">
-                    {SELLING_LOCATION_COORDINATES.decimal}
-                  </span>
                 </span>
               </p>
               <a

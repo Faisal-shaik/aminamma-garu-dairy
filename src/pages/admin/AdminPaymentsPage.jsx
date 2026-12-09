@@ -2,13 +2,12 @@ import { useEffect, useState, useMemo, useRef } from 'react';
 import { CreditCard, Download, PlusCircle } from 'lucide-react';
 import { getTodayIST, getMonthStartIST, getMonthEndIST } from '../../utils/istDate';
 import {
-  getCustomers,
   getInvoices,
   getUnpaidDeliveredOrders,
   getPayments,
   recordCustomerPayment,
-  filterSelectableCustomers,
 } from '../../services/financeService';
+import { CustomerSearchSelect } from '../../components/admin/CustomerSearchSelect';
 import { useToast } from '../../context/ToastContext';
 import { useDairySettings } from '../../context/DairySettingsContext';
 import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
@@ -18,7 +17,6 @@ import { formatCurrency, formatDate, formatDbError } from '../../utils/formatter
 export function AdminPaymentsPage() {
   const { toast } = useToast();
   const { settings } = useDairySettings();
-  const [customers, setCustomers] = useState([]);
   const [invoices, setInvoices] = useState([]);
   const [unpaidOrders, setUnpaidOrders] = useState([]);
   const [payments, setPayments] = useState([]);
@@ -41,13 +39,11 @@ export function AdminPaymentsPage() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [custs, invs, ords, pays] = await Promise.all([
-        getCustomers(),
+      const [invs, ords, pays] = await Promise.all([
         getInvoices(),
         getUnpaidDeliveredOrders(),
         getPayments(),
       ]);
-      setCustomers(custs);
       setInvoices(
         invs.filter(
           (i) => i.status !== 'voided' && i.status !== 'draft' && Number(i.outstanding_balance) > 0
@@ -55,12 +51,6 @@ export function AdminPaymentsPage() {
       );
       setUnpaidOrders(ords);
       setPayments(pays);
-      const selectableCusts = filterSelectableCustomers(custs);
-      setForm((f) => {
-        const stillValid = selectableCusts.some((c) => c.id === f.customerId);
-        if (stillValid) return f;
-        return { ...f, customerId: selectableCusts[0]?.id || '', invoiceId: '', orderId: '' };
-      });
     } catch (err) {
       toast.error(formatDbError(err));
     } finally {
@@ -108,7 +98,6 @@ export function AdminPaymentsPage() {
     }
   };
 
-  const selectableCustomers = useMemo(() => filterSelectableCustomers(customers), [customers]);
   const customerOpenInvoices = invoices.filter((i) => i.customer_id === form.customerId);
   const customerUnpaidOrders = unpaidOrders.filter((o) => o.customer_id === form.customerId);
 
@@ -135,19 +124,14 @@ export function AdminPaymentsPage() {
         </h2>
         <div className="grid sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold mb-1">Customer *</label>
-            <select
+            <CustomerSearchSelect
+              label="Customer *"
               required
+              onlySelectable
+              autoSelectFirst
               value={form.customerId}
-              onChange={(e) => setForm((f) => ({ ...f, customerId: e.target.value, invoiceId: '', orderId: '' }))}
-              className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
-            >
-              {selectableCustomers.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.full_name} ({c.mobile})
-                </option>
-              ))}
-            </select>
+              onChange={(custId) => setForm((f) => ({ ...f, customerId: custId, invoiceId: '', orderId: '' }))}
+            />
           </div>
           <div>
             <label className="block text-xs font-semibold mb-1">Link Invoice (Optional)</label>
@@ -260,16 +244,17 @@ export function AdminPaymentsPage() {
       <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-lg font-bold text-[#143D18]">Payment History</h2>
-          <select
-            value={filterCustomer}
-            onChange={(e) => setFilterCustomer(e.target.value)}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold"
-          >
-            <option value="all">All Customers</option>
-            {customers.map((c) => (
-              <option key={c.id} value={c.id}>{c.full_name}</option>
-            ))}
-          </select>
+          <div className="w-full sm:w-72">
+            <CustomerSearchSelect
+              allowAll
+              allValue="all"
+              allLabel="All Customers"
+              includeDeleted
+              placeholder="Filter payments by customer..."
+              value={filterCustomer}
+              onChange={(custId) => setFilterCustomer(custId || 'all')}
+            />
+          </div>
         </div>
 
         {loading ? (

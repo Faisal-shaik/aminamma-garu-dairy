@@ -87,6 +87,36 @@ export function getDirectionsUrl(configuredMapsUrl) {
 }
 
 /**
+ * Returns both confirmed business locations (Dairy Farm + Product Selling Location)
+ * from a single shared source so components never duplicate hardcoded coordinates.
+ */
+export function getDairyLocations({ configuredFarmUrl } = {}) {
+  return [
+    {
+      id: 'dairy_farm',
+      name: 'Dairy Farm',
+      labelKey: 'nav.dairyFarm',
+      dms: DAIRY_COORDINATES.dms,
+      lat: DAIRY_COORDINATES.lat,
+      lng: DAIRY_COORDINATES.lng,
+      decimal: DAIRY_COORDINATES.decimal,
+      directionsUrl: getDirectionsUrl(configuredFarmUrl),
+    },
+    {
+      id: 'selling_location',
+      name: SELLING_LOCATION_COORDINATES.name,
+      shortName: SELLING_LOCATION_COORDINATES.label,
+      labelKey: 'nav.sellingLocation',
+      dms: SELLING_LOCATION_COORDINATES.dms,
+      lat: SELLING_LOCATION_COORDINATES.lat,
+      lng: SELLING_LOCATION_COORDINATES.lng,
+      decimal: SELLING_LOCATION_COORDINATES.decimal,
+      directionsUrl: SELLING_LOCATION_COORDINATES.directionsUrl,
+    },
+  ];
+}
+
+/**
  * Builds a standard UPI intent URI when an authentic merchant VPA (`upi_id`) is configured.
  * Payment status remains unpaid on the server until verified by the dairy administrator.
  */

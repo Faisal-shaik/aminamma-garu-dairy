@@ -393,19 +393,12 @@ export function HomePage() {
                 ))}
               </div>
             </div>
-            {settings.business_address && (
-              <p className="flex items-start gap-2.5 text-sm text-emerald-100/90">
-                <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
-                <span>{settings.business_address}</span>
-              </p>
-            )}
             <div className="flex items-start gap-2.5 text-xs text-emerald-100/90">
               <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <p className="font-semibold text-white">Dairy Farm</p>
-                <p>{DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})</p>
+                <p className="font-semibold text-white">{t('nav.dairyFarm') || 'Dairy Farm'}</p>
                 <a
-                  href={getDirectionsUrl(settings.google_maps_url)}
+                  href={getDirectionsUrl(settings.google_maps_url, DAIRY_COORDINATES)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block font-bold text-[#F6C945] hover:underline"
@@ -418,9 +411,6 @@ export function HomePage() {
               <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p className="font-semibold text-white">{SELLING_LOCATION_COORDINATES.name}</p>
-                <p>
-                  {SELLING_LOCATION_COORDINATES.dms} ({SELLING_LOCATION_COORDINATES.decimal})
-                </p>
                 <a
                   href={SELLING_LOCATION_COORDINATES.directionsUrl}
                   target="_blank"

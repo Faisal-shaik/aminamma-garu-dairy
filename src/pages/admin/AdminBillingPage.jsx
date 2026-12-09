@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Receipt, Download, Printer, MessageCircle, PlusCircle, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Receipt, Download, Printer, MessageCircle, PlusCircle, Search, X } from 'lucide-react';
 import { getMonthStartIST, getMonthEndIST } from '../../utils/istDate';
 import {
-  getCustomers,
   getInvoices,
   generateCustomerInvoice,
-  filterSelectableCustomers,
 } from '../../services/financeService';
+import { CustomerSearchSelect } from '../../components/admin/CustomerSearchSelect';
+import { normalizeCustomerSearchQuery } from '../../utils/customerSearch';
 import { useToast } from '../../context/ToastContext';
 import { useDairySettings } from '../../context/DairySettingsContext';
 import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
@@ -18,8 +18,8 @@ import { formatCurrency, formatDate, buildWhatsAppUrl, formatDbError } from '../
 export function AdminBillingPage() {
   const { toast } = useToast();
   const { settings } = useDairySettings();
-  const [customers, setCustomers] = useState([]);
   const [invoices, setInvoices] = useState([]);
+  const [invoiceSearch, setInvoiceSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [previewInvoice, setPreviewInvoice] = useState(null);
@@ -37,19 +37,29 @@ export function AdminBillingPage() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [custs, invs] = await Promise.all([getCustomers(), getInvoices()]);
-      const selectableCusts = filterSelectableCustomers(custs);
-      setCustomers(selectableCusts);
+      const invs = await getInvoices();
       setInvoices(invs);
-      if (selectableCusts.length > 0 && !form.customerId) {
-        setForm((f) => ({ ...f, customerId: selectableCusts[0].id }));
-      }
     } catch (err) {
       toast.error(formatDbError(err, 'Could not load billing data.'));
     } finally {
       setLoading(false);
     }
   };
+
+  const filteredInvoices = useMemo(() => {
+    const q = normalizeCustomerSearchQuery(invoiceSearch);
+    if (!q) return invoices;
+    return invoices.filter((inv) =>
+      [
+        inv.invoice_number,
+        inv.customer_id,
+        inv.profiles?.full_name,
+        inv.profiles?.mobile,
+        inv.profiles?.email,
+        inv.profiles?.customer_code,
+      ].some((v) => v && String(v).toLowerCase().includes(q))
+    );
+  }, [invoices, invoiceSearch]);
 
   useEffect(() => {
     loadData();
@@ -96,19 +106,14 @@ export function AdminBillingPage() {
         </h2>
         <div className="grid sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold mb-1">Customer *</label>
-            <select
+            <CustomerSearchSelect
+              label="Customer *"
               required
+              onlySelectable
+              autoSelectFirst
               value={form.customerId}
-              onChange={(e) => setForm((f) => ({ ...f, customerId: e.target.value }))}
-              className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
-            >
-              {customers.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.full_name} ({c.mobile})
-                </option>
-              ))}
-            </select>
+              onChange={(custId) => setForm((f) => ({ ...f, customerId: custId }))}
+            />
           </div>
           <div>
             <label className="block text-xs font-semibold mb-1">Period Start *</label>
@@ -183,12 +188,36 @@ export function AdminBillingPage() {
 
       {/* Invoices List */}
       <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-display text-lg font-bold text-[#143D18]">Generated Invoices</h2>
+          <div className="relative w-full sm:w-80">
+            <Search className="h-4 w-4 text-[#5A645A] absolute left-3 top-2.5" />
+            <input
+              type="text"
+              value={invoiceSearch}
+              onChange={(e) => setInvoiceSearch(e.target.value)}
+              placeholder="Search invoice # or customer name, mobile, email..."
+              aria-label="Search invoices by customer"
+              className="w-full rounded-xl border border-gray-200 bg-white pl-9 pr-8 py-2 text-xs sm:text-sm"
+            />
+            {invoiceSearch && (
+              <button
+                type="button"
+                onClick={() => setInvoiceSearch('')}
+                aria-label="Clear invoice search"
+                className="absolute right-2.5 top-2.5 text-[#5A645A] hover:text-[#143D18] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </div>
         {loading ? (
           <LoadingSpinner />
-        ) : invoices.length === 0 ? (
-          <EmptyState icon={Receipt} title="No invoices generated yet" description="Generate a monthly or weekly bill from delivered records above." />
+        ) : filteredInvoices.length === 0 ? (
+          <EmptyState icon={Receipt} title="No invoices found" description="Generate a monthly or weekly bill above or adjust your search." />
         ) : (
-          invoices.map((inv) => (
+          filteredInvoices.map((inv) => (
             <div
               key={inv.id}
               className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 flex flex-wrap items-center justify-between gap-4"

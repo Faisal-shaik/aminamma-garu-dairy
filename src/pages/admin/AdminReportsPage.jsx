@@ -8,7 +8,8 @@ import {
   getInventoryMovements,
 } from '../../services/dairyOpsService';
 import { getAdminOrders } from '../../services/orderService';
-import { getPayments, getInvoices, getCustomers, getCustomerLedger } from '../../services/financeService';
+import { getPayments, getInvoices, getCustomerLedger } from '../../services/financeService';
+import { CustomerSearchSelect } from '../../components/admin/CustomerSearchSelect';
 import { useToast } from '../../context/ToastContext';
 import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
 import { formatCurrency, formatDate, exportRowsToCsv, formatDbError } from '../../utils/formatters';
@@ -51,7 +52,6 @@ export function AdminReportsPage() {
     payments: [],
     invoices: [],
     inventory: [],
-    customers: [],
     ledger: [],
   });
 
@@ -66,12 +66,11 @@ export function AdminReportsPage() {
       getPayments({ startDate, endDate }),
       getInvoices(),
       getInventoryMovements({ startDate, endDate }),
-      getCustomers(),
       getCustomerLedger(),
     ])
-      .then(([collections, deliveries, orders, subs, payments, invoices, inventory, customers, ledger]) => {
+      .then(([collections, deliveries, orders, subs, payments, invoices, inventory, ledger]) => {
         if (!active) return;
-        setData({ collections, deliveries, orders, subs, payments, invoices, inventory, customers, ledger });
+        setData({ collections, deliveries, orders, subs, payments, invoices, inventory, ledger });
       })
       .catch((err) => {
         if (active) toast.error(formatDbError(err, 'Could not load report data.'));
@@ -382,17 +381,16 @@ export function AdminReportsPage() {
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold mb-1">Customer Filter</label>
-          <select
+          <CustomerSearchSelect
+            label="Customer Filter"
+            allowAll
+            allValue="all"
+            allLabel="All Customers"
+            includeDeleted
+            placeholder="Filter by customer..."
             value={customerFilter}
-            onChange={(e) => setCustomerFilter(e.target.value)}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
-          >
-            <option value="all">All Customers</option>
-            {data.customers.map((c) => (
-              <option key={c.id} value={c.id}>{c.full_name}</option>
-            ))}
-          </select>
+            onChange={(id) => setCustomerFilter(id || 'all')}
+          />
         </div>
         <div>
           <label className="block text-xs font-semibold mb-1">Milk Type</label>

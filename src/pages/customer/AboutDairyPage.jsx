@@ -79,28 +79,22 @@ export function AboutDairyPage() {
               <Mail className="h-4 w-4 text-[#F6C945]" /> {settings.contact_email}
             </p>
           )}
-          {settings.business_address && (
-            <p className="flex items-start gap-2 text-sm">
-              <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" /> {settings.business_address}
-            </p>
-          )}
           <p className="flex items-start gap-2 text-xs text-emerald-100/90">
             <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
             <span>
-              <strong>Dairy Farm:</strong> {DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})
+              <strong>Dairy Farm</strong> — Open Google Maps below for farm directions
             </span>
           </p>
           <p className="flex items-start gap-2 text-xs text-emerald-100/90">
             <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
             <span>
-              <strong>{SELLING_LOCATION_COORDINATES.name}:</strong>{' '}
-              {SELLING_LOCATION_COORDINATES.dms} ({SELLING_LOCATION_COORDINATES.decimal})
+              <strong>{SELLING_LOCATION_COORDINATES.name}</strong> — Open Google Maps below for shop directions
             </span>
           </p>
         </div>
         <div className="flex flex-wrap gap-3 md:justify-end">
           <a
-            href={getDirectionsUrl(settings.google_maps_url)}
+            href={getDirectionsUrl(settings.google_maps_url, DAIRY_COORDINATES)}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-2xl border border-white/30 px-5 py-3 text-sm font-bold hover:bg-white/10"

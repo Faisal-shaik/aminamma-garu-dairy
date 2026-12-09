@@ -1,31 +1,26 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, MessageCircle } from 'lucide-react';
-import { getCustomers, getCustomerLedger, getCustomerOutstandingBalance } from '../../services/financeService';
+import { getCustomerLedger, getCustomerOutstandingBalance } from '../../services/financeService';
+import { CustomerSearchSelect } from '../../components/admin/CustomerSearchSelect';
 import { useToast } from '../../context/ToastContext';
 import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
 import { formatCurrency, formatDate, buildWhatsAppUrl, formatDbError } from '../../utils/formatters';
 
 export function AdminLedgerPage() {
   const { toast } = useToast();
-  const [customers, setCustomers] = useState([]);
   const [selectedCustomerId, setSelectedCustomerId] = useState('');
+  const [selectedCustomerObj, setSelectedCustomerObj] = useState(null);
   const [entries, setEntries] = useState([]);
   const [balance, setBalance] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    getCustomers()
-      .then((custs) => {
-        setCustomers(custs);
-        if (custs.length > 0) setSelectedCustomerId(custs[0].id);
-      })
-      .catch((err) => toast.error(formatDbError(err, 'Could not load customers.')))
-      .finally(() => setLoading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (!selectedCustomerId) return;
+    if (!selectedCustomerId) {
+      setEntries([]);
+      setBalance(0);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setEntries([]);
     setBalance(0);
@@ -46,7 +41,7 @@ export function AdminLedgerPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCustomerId]);
 
-  const selectedCust = customers.find((c) => c.id === selectedCustomerId);
+  const selectedCust = selectedCustomerObj;
 
   return (
     <div className="space-y-6">
@@ -58,19 +53,18 @@ export function AdminLedgerPage() {
       </div>
 
       <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex-1 min-w-0 w-full sm:min-w-64">
-          <label className="block text-xs font-semibold text-[#143D18] mb-1">Select Customer</label>
-          <select
+        <div className="flex-1 min-w-0 w-full sm:min-w-64 max-w-md">
+          <CustomerSearchSelect
+            label="Select Customer"
+            includeDeleted
+            autoSelectFirst
             value={selectedCustomerId}
-            onChange={(e) => setSelectedCustomerId(e.target.value)}
-            className="w-full max-w-md rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-semibold"
-          >
-            {customers.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.full_name} ({c.mobile}) — {c.customer_code}
-              </option>
-            ))}
-          </select>
+            selectedCustomer={selectedCustomerObj}
+            onChange={(id, cust) => {
+              setSelectedCustomerId(id);
+              setSelectedCustomerObj(cust);
+            }}
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-4">

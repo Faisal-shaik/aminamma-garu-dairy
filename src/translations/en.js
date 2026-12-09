@@ -14,6 +14,11 @@ export const en = {
     register: 'Register',
     logout: 'Logout',
     adminPortal: 'Admin Portal',
+    ourLocations: 'Our Locations',
+    locationsShort: 'Location',
+    dairyFarm: 'Dairy Farm',
+    sellingLocation: 'Aminamma Gari Dairy – Product Selling Location',
+    openGoogleMaps: 'Open Google Maps Directions',
   },
   home: {
     heroBadge: 'Direct Farm-to-Home Milk Delivery',

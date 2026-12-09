@@ -1,5 +1,8 @@
 import { supabase, requireSupabase } from '../lib/supabase';
 import { getTodayIST } from '../utils/istDate';
+import { dedupeCustomers, normalizeCustomerSearchQuery } from '../utils/customerSearch';
+
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 // --- Customers & Profiles ---
 export function isDeletedCustomerProfile(profile) {
@@ -25,7 +28,97 @@ export async function getCustomers() {
     .select('*, roles(name)')
     .order('created_at', { ascending: false });
   if (error) throw error;
-  return (data || []).filter((p) => p.roles?.name === 'customer');
+  return dedupeCustomers((data || []).filter((p) => p.roles?.name === 'customer'));
+}
+
+export async function searchCustomers({
+  search = '',
+  typeFilter = 'all',
+  statusFilter = 'all',
+  onlySelectable = false,
+  includeDeleted = true,
+  page = 1,
+  pageSize = 25,
+} = {}) {
+  if (!supabase) {
+    return { rows: [], totalCount: 0, totalPages: 1, page: 1, pageSize };
+  }
+
+  const safePageSize = Math.min(100, Math.max(1, Number(pageSize) || 25));
+  const safePage = Math.max(1, Number(page) || 1);
+  const from = (safePage - 1) * safePageSize;
+  const to = from + safePageSize - 1;
+
+  let query = supabase
+    .from('profiles')
+    .select('*, roles!inner(name)', { count: 'exact' })
+    .eq('roles.name', 'customer');
+
+  if (onlySelectable) {
+    query = query.eq('is_active', true).neq('mobile', 'DELETED');
+  } else {
+    if (!includeDeleted) {
+      query = query.neq('mobile', 'DELETED');
+    }
+    if (statusFilter === 'active') {
+      query = query.eq('is_active', true);
+    } else if (statusFilter === 'inactive') {
+      query = query.eq('is_active', false).neq('mobile', 'DELETED');
+    } else if (statusFilter === 'deleted') {
+      query = query.eq('is_active', false).eq('mobile', 'DELETED').is('user_id', null);
+    }
+  }
+
+  if (typeFilter && typeFilter !== 'all') {
+    query = query.eq('customer_type', typeFilter);
+  }
+
+  const cleanTerm = normalizeCustomerSearchQuery(search);
+  if (cleanTerm) {
+    const pattern = `%${cleanTerm}%`;
+    const orFilters = [
+      `full_name.ilike.${pattern}`,
+      `mobile.ilike.${pattern}`,
+      `alt_mobile.ilike.${pattern}`,
+      `email.ilike.${pattern}`,
+      `customer_code.ilike.${pattern}`,
+      `village.ilike.${pattern}`,
+    ];
+    if (UUID_REGEX.test(cleanTerm)) {
+      orFilters.push(`id.eq.${cleanTerm}`);
+    }
+    query = query.or(orFilters.join(','));
+  }
+
+  const { data, count, error } = await query
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .range(from, to);
+
+  if (error) throw error;
+
+  const rows = dedupeCustomers(data || []);
+  const totalCount = Number(count ?? rows.length);
+  const totalPages = Math.max(1, Math.ceil(totalCount / safePageSize));
+
+  return {
+    rows,
+    totalCount,
+    totalPages,
+    page: Math.min(safePage, totalPages),
+    pageSize: safePageSize,
+  };
+}
+
+export async function getCustomerById(customerId) {
+  if (!supabase || !customerId) return null;
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*, roles(name)')
+    .eq('id', customerId)
+    .maybeSingle();
+  if (error) throw error;
+  return data || null;
 }
 
 export async function saveCustomerProfile(customer) {

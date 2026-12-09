@@ -1,7 +1,7 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { Users, Plus, Search, Eye, Edit2, X, UserCheck, UserX, Trash2 } from 'lucide-react';
 import {
-  getCustomers,
+  searchCustomers,
   saveCustomerProfile,
   setCustomerActiveStatus,
   deleteCustomerAccount,
@@ -15,7 +15,7 @@ import { useToast } from '../../context/ToastContext';
 import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
-import { formatCurrency, formatDate } from '../../utils/formatters';
+import { formatCurrency, formatDate, formatDbError } from '../../utils/formatters';
 
 const EMPTY_CUST = {
   id: null,
@@ -36,11 +36,18 @@ const EMPTY_CUST = {
   is_active: true,
 };
 
+const PAGE_SIZE = 20;
+
 export function AdminCustomersPage() {
   const { toast } = useToast();
   const [customers, setCustomers] = useState([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [showForm, setShowForm] = useState(false);
@@ -68,39 +75,42 @@ export function AdminCustomersPage() {
 
   const loadCustomers = async () => {
     setLoading(true);
+    setLoadError('');
     try {
-      setCustomers(await getCustomers());
+      const res = await searchCustomers({
+        search: debouncedSearch,
+        typeFilter,
+        statusFilter,
+        includeDeleted: true,
+        page,
+        pageSize: PAGE_SIZE,
+      });
+      setCustomers(res.rows);
+      setTotalCount(res.totalCount);
+      setTotalPages(res.totalPages);
     } catch (err) {
-      toast.error(err.message);
+      const msg = formatDbError(err, 'Could not load customers.');
+      setLoadError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(1);
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => {
     loadCustomers();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [debouncedSearch, typeFilter, statusFilter, page]);
 
-  const filtered = useMemo(() => {
-    return customers.filter((c) => {
-      const deleted = isDeletedCustomer(c);
-      if (typeFilter !== 'all' && c.customer_type !== typeFilter) return false;
-      if (statusFilter === 'active' && c.is_active === false) return false;
-      if (statusFilter === 'inactive' && (c.is_active !== false || deleted)) return false;
-      if (statusFilter === 'deleted' && !deleted) return false;
-      if (search.trim()) {
-        const q = search.toLowerCase();
-        return (
-          c.full_name?.toLowerCase().includes(q) ||
-          c.mobile?.includes(q) ||
-          c.customer_code?.toLowerCase().includes(q) ||
-          c.village?.toLowerCase().includes(q)
-        );
-      }
-      return true;
-    });
-  }, [customers, search, typeFilter, statusFilter]);
+  const filtered = customers;
 
   const handleToggleActive = async (cust) => {
     if (togglingId) return;
@@ -311,13 +321,31 @@ export function AdminCustomersPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by name, mobile, ID, village..."
-              className="w-full rounded-xl border border-gray-200 bg-white pl-9 pr-3 py-2 text-sm"
+              placeholder="Search by name, mobile, email, customer ID, or village..."
+              aria-label="Search customers"
+              className="w-full rounded-xl border border-gray-200 bg-white pl-9 pr-8 py-2 text-sm"
             />
+            {search && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch('');
+                  setDebouncedSearch('');
+                  setPage(1);
+                }}
+                aria-label="Clear customer search"
+                className="absolute right-2.5 top-2.5 text-[#5A645A] hover:text-[#143D18] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
           <select
             value={typeFilter}
-            onChange={(e) => setTypeFilter(e.target.value)}
+            onChange={(e) => {
+              setTypeFilter(e.target.value);
+              setPage(1);
+            }}
             className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           >
             <option value="all">All Categories</option>
@@ -327,7 +355,10 @@ export function AdminCustomersPage() {
           </select>
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setPage(1);
+            }}
             className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           >
             <option value="all">All Statuses</option>
@@ -337,12 +368,26 @@ export function AdminCustomersPage() {
           </select>
         </div>
 
+        {loadError && !loading ? (
+          <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-red-700 flex items-center justify-between gap-3">
+            <span>{loadError}</span>
+            <button
+              type="button"
+              onClick={loadCustomers}
+              className="rounded-xl bg-white border border-red-200 px-3 py-1 font-bold text-red-700 hover:bg-red-100 cursor-pointer"
+            >
+              Retry
+            </button>
+          </div>
+        ) : null}
+
         {loading ? (
           <LoadingSpinner />
         ) : filtered.length === 0 ? (
-          <EmptyState icon={Users} title="No customers found" description="Add customers manually or wait for online registrations." />
+          <EmptyState icon={Users} title="No customers found" description="Try another search query or add customers manually." />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="space-y-4">
+            <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="border-b border-gray-200 text-[#5A645A]">
                 <tr>
@@ -430,6 +475,33 @@ export function AdminCustomersPage() {
                 })}
               </tbody>
             </table>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100 text-xs text-[#5A645A]">
+            <span>
+              Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, totalCount)} of {totalCount} customers
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 font-semibold text-[#143D18] disabled:opacity-40 cursor-pointer"
+              >
+                Previous
+              </button>
+              <span className="font-semibold text-[#143D18]">
+                Page {page} of {totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 font-semibold text-[#143D18] disabled:opacity-40 cursor-pointer"
+              >
+                Next
+              </button>
+            </div>
+          </div>
           </div>
         )}
       </div>
