@@ -80,15 +80,15 @@ export function CustomerLayout() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `text-sm font-semibold transition px-3 py-2 rounded-xl ${
-      isActive ? 'bg-[#E6F3E6] text-[#143D18]' : 'text-[#262A26] hover:bg-[#F2F8F2] hover:text-[#1B5E20]'
+    `text-sm font-semibold transition px-3.5 py-2 rounded-xl ${
+      isActive ? 'bg-[#DCE7D9]/75 text-[#102B24]' : 'text-[#292D29] hover:bg-[#DCE7D9]/45 hover:text-[#173D32]'
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6EE] pb-24 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#F8F5EC] pb-24 md:pb-0">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 rounded-xl bg-[#143D18] px-4 py-2 text-xs font-bold text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 rounded-xl bg-[#102B24] px-4 py-2 text-xs font-bold text-white"
       >
         Skip to main content
       </a>
@@ -96,14 +96,14 @@ export function CustomerLayout() {
       {isOffline && (
         <div
           role="status"
-          className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-center text-xs font-semibold text-amber-950 no-print"
+          className="bg-[#F5E7DC] border-b border-[#B8754B]/40 px-4 py-2 text-center text-xs font-semibold text-[#102B24] no-print"
         >
-          You are currently offline. Live product availability, orders, and account updates require an internet connection.
+          You are currently offline. Saved cart items stay safe; live product availability, orders, and account updates require an internet connection.
         </div>
       )}
 
       {/* Desktop & Mobile Top Header */}
-      <header className="sticky top-0 z-40 border-b border-[#1B5E20]/10 bg-[#FFFDF8]/95 backdrop-blur-md no-print">
+      <header className="sticky top-0 z-40 border-b border-[#173D32]/10 bg-white/95 backdrop-blur-md no-print">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <Link to="/" className="min-w-0 flex-1 md:flex-initial">
             <BrandLogo size="sm" />
@@ -134,7 +134,7 @@ export function CustomerLayout() {
               <button
                 type="button"
                 onClick={handleInstallPwa}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#F6C945] px-3 py-1.5 text-xs font-bold text-[#143D18] hover:bg-amber-300 transition cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#B8754B] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#a6663e] transition cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" />
                 Install App
@@ -147,12 +147,12 @@ export function CustomerLayout() {
 
             <Link
               to="/cart"
-              className="relative hidden md:inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/15 bg-white px-3 py-2 text-sm font-semibold text-[#143D18] hover:bg-[#F2F8F2] transition"
+              className="relative hidden md:inline-flex items-center gap-1.5 rounded-xl border border-[#173D32]/15 bg-[#F8F5EC] px-3 py-2 text-sm font-semibold text-[#102B24] hover:bg-[#DCE7D9]/55 transition"
             >
-              <ShoppingCart className="h-4 w-4 text-[#1B5E20]" />
+              <ShoppingCart className="h-4 w-4 text-[#173D32]" />
               <span>{t('nav.cart')}</span>
               {itemCount > 0 && (
-                <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1B5E20] px-1.5 text-[11px] font-bold text-white">
+                <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#173D32] px-1.5 text-[11px] font-bold text-white">
                   {itemCount}
                 </span>
               )}
@@ -161,7 +161,7 @@ export function CustomerLayout() {
             {isAdmin && (
               <Link
                 to="/admin"
-                className="hidden lg:inline-flex items-center gap-1.5 rounded-xl bg-[#143D18] px-3 py-2 text-xs font-semibold text-[#F6C945] hover:bg-[#1B5E20] transition"
+                className="hidden lg:inline-flex items-center gap-1.5 rounded-xl bg-[#102B24] px-3 py-2 text-xs font-semibold text-[#E8B890] hover:bg-[#173D32] transition"
               >
                 <ShieldCheck className="h-4 w-4" />
                 {t('nav.adminPortal')}
@@ -172,7 +172,7 @@ export function CustomerLayout() {
               <div className="hidden md:flex items-center gap-2">
                 <Link
                   to="/account"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#143D18] transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#102B24] transition"
                 >
                   <User className="h-4 w-4" />
                   <span>{t('nav.profile')}</span>
@@ -180,7 +180,7 @@ export function CustomerLayout() {
                 <button
                   type="button"
                   onClick={signOut}
-                  className="text-xs font-semibold text-[#5A645A] hover:text-red-700 px-2 py-1.5 cursor-pointer"
+                  className="text-xs font-semibold text-[#4A554E] hover:text-red-700 px-2 py-1.5 cursor-pointer"
                 >
                   {t('nav.logout')}
                 </button>
@@ -189,7 +189,7 @@ export function CustomerLayout() {
               <div className="hidden md:flex items-center gap-2">
                 <Link
                   to="/login"
-                  className="rounded-xl bg-[#1B5E20] px-4 py-2 text-sm font-semibold text-white hover:bg-[#143D18] transition"
+                  className="rounded-xl bg-[#173D32] px-4 py-2 text-sm font-semibold text-white hover:bg-[#102B24] transition"
                 >
                   {t('nav.login')}
                 </Link>
@@ -199,7 +199,7 @@ export function CustomerLayout() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="md:hidden min-h-9 min-w-9 p-2 rounded-xl border border-[#1B5E20]/15 bg-white text-[#143D18] flex items-center justify-center cursor-pointer"
+              className="md:hidden min-h-9 min-w-9 p-2 rounded-xl border border-[#173D32]/15 bg-white text-[#102B24] flex items-center justify-center cursor-pointer"
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -210,26 +210,26 @@ export function CustomerLayout() {
 
         {/* Mobile Drawer Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#1B5E20]/10 bg-[#FFFDF8] px-4 py-3 space-y-1">
+          <div className="md:hidden border-t border-[#173D32]/10 bg-white px-4 py-3 space-y-1">
             <Link
               to="/subscriptions"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]"
+              className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#102B24] hover:bg-[#DCE7D9]/50"
             >
-              <CalendarSync className="h-4 w-4" />
+              <CalendarSync className="h-4 w-4 text-[#173D32]" />
               {t('nav.subscriptions')}
             </Link>
             <Link
               to="/about"
               onClick={() => setMobileMenuOpen(false)}
-              className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]"
+              className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#102B24] hover:bg-[#DCE7D9]/50"
             >
               {t('nav.about')}
             </Link>
             <Link
               to="/track-order"
               onClick={() => setMobileMenuOpen(false)}
-              className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]"
+              className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#102B24] hover:bg-[#DCE7D9]/50"
             >
               {t('nav.trackOrder')}
             </Link>
@@ -237,7 +237,7 @@ export function CustomerLayout() {
               <Link
                 to="/admin"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl bg-[#143D18] px-3 py-2.5 text-sm font-semibold text-[#F6C945]"
+                className="flex items-center gap-2 rounded-xl bg-[#102B24] px-3 py-2.5 text-sm font-semibold text-[#E8B890]"
               >
                 <ShieldCheck className="h-4 w-4" />
                 {t('nav.adminPortal')}
@@ -247,21 +247,21 @@ export function CustomerLayout() {
               <button
                 type="button"
                 onClick={handleInstallPwa}
-                className="w-full flex items-center gap-2 rounded-xl bg-[#F6C945] px-3 py-2.5 text-sm font-bold text-[#143D18]"
+                className="w-full flex items-center gap-2 rounded-xl bg-[#B8754B] px-3 py-2.5 text-sm font-bold text-white"
               >
                 <Download className="h-4 w-4" />
                 Install Aminamma Gari Dairy App
               </button>
             )}
-            <div className="pt-2 mt-2 border-t border-[#1B5E20]/10">
+            <div className="pt-2 mt-2 border-t border-[#173D32]/10">
               {user ? (
                 <div className="space-y-1">
                   <Link
                     to="/account"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#143D18] hover:bg-[#E6F3E6]"
+                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#102B24] hover:bg-[#DCE7D9]/50"
                   >
-                    <User className="h-4 w-4" />
+                    <User className="h-4 w-4 text-[#173D32]" />
                     {t('nav.profile')}
                   </Link>
                   <button
@@ -280,7 +280,7 @@ export function CustomerLayout() {
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl bg-[#1B5E20] px-3 py-2.5 text-sm font-semibold text-white"
+                  className="flex items-center gap-2 rounded-xl bg-[#173D32] px-3 py-2.5 text-sm font-semibold text-white"
                 >
                   <LogIn className="h-4 w-4" />
                   {t('nav.login')}
@@ -297,58 +297,58 @@ export function CustomerLayout() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#143D18] text-emerald-50 border-t border-emerald-900 no-print">
+      <footer className="bg-[#102B24] text-[#F8F5EC] border-t border-[#173D32] no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2 space-y-3">
             <BrandLogo light showTagline />
-            <p className="text-sm text-emerald-100/80 max-w-md leading-relaxed">
+            <p className="text-sm text-[#DCE7D9]/90 max-w-md leading-relaxed">
               {settings.story_content}
             </p>
             <SocialBusinessLinks variant="dark" className="pt-2" />
           </div>
           <div className="space-y-2.5">
-            <h4 className="font-display font-bold text-[#F6C945]">Quick Links</h4>
-            <ul className="space-y-1.5 text-sm text-emerald-100/85">
+            <h4 className="font-display font-bold text-[#E8B890]">Quick Links</h4>
+            <ul className="space-y-1.5 text-sm text-[#DCE7D9]/90">
               <li><Link to="/products" className="hover:text-white">{t('nav.products')}</Link></li>
               <li><Link to="/subscriptions" className="hover:text-white">{t('nav.subscriptions')}</Link></li>
               <li><Link to="/track-order" className="hover:text-white">{t('nav.trackOrder')}</Link></li>
               <li><Link to="/about" className="hover:text-white">{t('nav.about')}</Link></li>
-              <li><Link to="/admin/login" className="hover:text-[#F6C945]">Admin Portal Login</Link></li>
+              <li><Link to="/admin/login" className="hover:text-[#E8B890]">Admin Portal Login</Link></li>
             </ul>
           </div>
           <div className="space-y-2.5">
-            <h4 className="font-display font-bold text-[#F6C945]">{t('home.contactTitle')}</h4>
-            <div className="space-y-2 text-sm text-emerald-100/85">
+            <h4 className="font-display font-bold text-[#E8B890]">{t('home.contactTitle')}</h4>
+            <div className="space-y-2 text-sm text-[#DCE7D9]/90">
               <div className="flex items-start gap-2">
-                <Phone className="h-4 w-4 text-[#F6C945] shrink-0 mt-1" />
+                <Phone className="h-4 w-4 text-[#B8754B] shrink-0 mt-1" />
                 <div className="flex flex-wrap gap-x-3 gap-y-1">
                   {getMergedContactNumbers(settings.contact_phone).map((phone) => (
                     <a
                       key={phone}
                       href={buildTelUrl(phone)}
-                      className="hover:text-[#F6C945] underline-offset-2 hover:underline"
+                      className="hover:text-[#E8B890] underline-offset-2 hover:underline"
                     >
                       {phone}
                     </a>
                   ))}
                 </div>
               </div>
-              <p className="flex items-start gap-2 text-xs text-emerald-100/85">
-                <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
+              <p className="flex items-start gap-2 text-xs text-[#DCE7D9]/90">
+                <MapPin className="h-4 w-4 text-[#B8754B] shrink-0 mt-0.5" />
                 <span>
                   <span className="block font-semibold text-white">Dairy Farm</span>
                   <a
                     href={getDirectionsUrl(settings.google_maps_url, DAIRY_COORDINATES)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#F6C945] underline"
+                    className="hover:text-[#E8B890] underline"
                   >
                     {t('nav.openGoogleMaps')}
                   </a>
                 </span>
               </p>
-              <p className="flex items-start gap-2 text-xs text-emerald-100/85">
-                <MapPin className="h-4 w-4 text-[#F6C945] shrink-0 mt-0.5" />
+              <p className="flex items-start gap-2 text-xs text-[#DCE7D9]/90">
+                <MapPin className="h-4 w-4 text-[#B8754B] shrink-0 mt-0.5" />
                 <span>
                   <span className="block font-semibold text-white">
                     {SELLING_LOCATION_COORDINATES.name}
@@ -357,7 +357,7 @@ export function CustomerLayout() {
                     href={SELLING_LOCATION_COORDINATES.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#F6C945] underline"
+                    className="hover:text-[#E8B890] underline"
                   >
                     {t('nav.openGoogleMaps')}
                   </a>
@@ -370,30 +370,30 @@ export function CustomerLayout() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500 transition"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-600 transition"
               >
                 <MessageCircle className="h-3.5 w-3.5" /> WhatsApp Dairy
               </a>
-              <p className="text-xs text-emerald-200/75 pt-1">
+              <p className="text-xs text-[#DCE7D9]/80 pt-1">
                 Morning: {settings.morning_shift_label} <br />
                 Evening: {settings.evening_shift_label}
               </p>
             </div>
           </div>
         </div>
-        <div className="border-t border-emerald-900/80 py-4 text-center text-xs text-emerald-200/70 px-4">
+        <div className="border-t border-[#173D32] py-4 text-center text-xs text-[#DCE7D9]/75 px-4">
           © {new Date().getFullYear()} {settings.business_name}. All rights reserved.
         </div>
       </footer>
 
-      {/* Mobile Bottom Navigation (Part 19: Home, Products, Cart, My Orders, Profile) */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFDF8]/95 backdrop-blur-md border-t border-[#1B5E20]/15 px-1.5 py-1.5 flex items-center justify-around gap-0.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] no-print">
+      {/* Mobile Bottom Navigation */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#173D32]/15 px-1.5 py-1.5 flex items-center justify-around gap-0.5 shadow-[0_-4px_20px_rgba(16,43,36,0.08)] no-print">
         <NavLink
           to="/"
           end
           className={({ isActive }) =>
             `flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
-              isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
+              isActive ? 'text-[#173D32]' : 'text-[#4A554E]'
             }`
           }
         >
@@ -405,7 +405,7 @@ export function CustomerLayout() {
           to="/products"
           className={({ isActive }) =>
             `flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
-              isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
+              isActive ? 'text-[#173D32]' : 'text-[#4A554E]'
             }`
           }
         >
@@ -417,13 +417,13 @@ export function CustomerLayout() {
           to="/cart"
           className={({ isActive }) =>
             `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
-              isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
+              isActive ? 'text-[#173D32]' : 'text-[#4A554E]'
             }`
           }
         >
           <ShoppingCart className="h-5 w-5 shrink-0" />
           {itemCount > 0 && (
-            <span className="absolute top-0 right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1B5E20] px-1 text-[10px] font-bold text-white">
+            <span className="absolute top-0 right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#173D32] px-1 text-[10px] font-bold text-white">
               {itemCount}
             </span>
           )}
@@ -434,7 +434,7 @@ export function CustomerLayout() {
           to={user ? '/account/orders' : '/track-order'}
           className={({ isActive }) =>
             `flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
-              isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
+              isActive ? 'text-[#173D32]' : 'text-[#4A554E]'
             }`
           }
         >
@@ -447,7 +447,7 @@ export function CustomerLayout() {
           end
           className={({ isActive }) =>
             `flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
-              isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
+              isActive ? 'text-[#173D32]' : 'text-[#4A554E]'
             }`
           }
         >

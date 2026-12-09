@@ -77,10 +77,10 @@ export function AdminCategoriesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Product Categories</h1>
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Product Categories</h1>
 
-      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-[#143D18]">
+      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4">
+        <h2 className="font-display text-lg font-bold text-[#102B24]">
           {form.id ? 'Edit Category' : 'Add New Category'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -126,7 +126,7 @@ export function AdminCategoriesPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-[#1B5E20] px-5 py-2 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
+            className="rounded-xl bg-[#173D32] px-5 py-2 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
           >
             {saving ? 'Saving...' : form.id ? 'Update' : 'Add Category'}
           </button>
@@ -142,7 +142,7 @@ export function AdminCategoriesPage() {
         </div>
       </form>
 
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6">
         {loading ? (
           <LoadingSpinner />
         ) : categories.length === 0 ? (
@@ -152,10 +152,10 @@ export function AdminCategoriesPage() {
             {categories.map((c) => (
               <div key={c.id} className="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-[#143D18] break-words">
+                  <p className="font-bold text-[#102B24] break-words">
                     {c.name} {c.name_te ? `(${c.name_te})` : ''}
                   </p>
-                  <p className="text-xs text-[#5A645A] break-words">{c.description}</p>
+                  <p className="text-xs text-[#4A554E] break-words">{c.description}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <button
@@ -172,7 +172,7 @@ export function AdminCategoriesPage() {
                       })
                     }
                     aria-label={`Edit category ${c.name}`}
-                    className="p-2 rounded-lg text-[#1B5E20] hover:bg-[#E6F3E6] cursor-pointer"
+                    className="p-2 rounded-lg text-[#173D32] hover:bg-[#DCE7D9] cursor-pointer"
                   >
                     <Edit2 className="h-4 w-4" />
                   </button>

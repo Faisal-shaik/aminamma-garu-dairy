@@ -5,6 +5,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 import { useDairySettings } from '../../context/DairySettingsContext';
+import { DairyPicture } from '../common/DairyPicture';
 import { formatCurrency, formatQuantity } from '../../utils/formatters';
 
 const LITRE_PRESETS = [
@@ -89,33 +90,35 @@ export function ProductCard({ product }) {
       : '/images/dairy-products.png';
 
   return (
-    <div className="group flex flex-col rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 shadow-xs hover:shadow-lg hover:border-[#1B5E20]/20 transition-all duration-300 overflow-hidden">
-      <Link to={`/products/${product.id}`} className="relative aspect-[4/3] overflow-hidden bg-[#F2F8F2]">
-        <img
+    <article className="group flex flex-col rounded-3xl bg-white border border-[#173D32]/12 shadow-xs hover:shadow-lg hover:border-[#173D32]/25 transition-all duration-300 overflow-hidden">
+      <Link to={`/products/${product.id}`} className="relative aspect-[4/3] overflow-hidden bg-[#DCE7D9]/45">
+        <DairyPicture
           src={product.image_url || fallbackImg}
+          fallbackSrc={fallbackImg}
           alt={displayName}
+          width={800}
+          height={597}
           className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
-          loading="lazy"
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/30 to-transparent" />
         <div className="absolute top-3 inset-x-3 flex items-start justify-between gap-2">
           <div className="flex flex-wrap gap-1.5 min-w-0">
             {categoryName && (
-              <span className="rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold text-[#143D18] shadow-xs max-w-full truncate">
+              <span className="rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold text-[#102B24] shadow-xs max-w-full truncate">
                 {categoryName}
               </span>
             )}
-            <span className="rounded-full bg-[#1B5E20]/90 px-2.5 py-1 text-[11px] font-semibold text-[#F6C945] capitalize">
+            <span className="rounded-full bg-[#102B24]/90 px-2.5 py-1 text-[11px] font-semibold text-[#E8B890] capitalize">
               {t(`product.${product.milk_type}`, product.milk_type)}
             </span>
           </div>
           <div className="shrink-0">
             {product.is_available && Number(product.available_stock) > 0 ? (
-              <span className="rounded-full bg-emerald-600/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs whitespace-nowrap">
+              <span className="rounded-full bg-[#173D32]/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs whitespace-nowrap">
                 {t('product.available')}
               </span>
             ) : (
-              <span className="rounded-full bg-red-600/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs whitespace-nowrap">
+              <span className="rounded-full bg-red-700/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs whitespace-nowrap">
                 {t('product.outOfStock')}
               </span>
             )}
@@ -127,36 +130,36 @@ export function ProductCard({ product }) {
         <div className="min-w-0">
           <div className="flex items-start justify-between gap-2.5">
             <Link to={`/products/${product.id}`} className="min-w-0 flex-1">
-              <h3 className="font-display text-base sm:text-lg font-bold text-[#143D18] group-hover:text-[#2E7D32] transition leading-snug break-words">
+              <h3 className="font-display text-base sm:text-lg font-bold text-[#102B24] group-hover:text-[#173D32] transition leading-snug break-words">
                 {displayName}
               </h3>
             </Link>
             <div className="text-right shrink-0">
-              <p className="font-display text-lg font-bold text-[#1B5E20]">
+              <p className="font-display text-lg font-bold text-[#173D32]">
                 {formatCurrency(product.price_per_unit)}
               </p>
-              <p className="text-[11px] text-[#5A645A]">
+              <p className="text-[11px] text-[#4A554E]">
                 {t('product.perLitre')} {product.unit_type}
               </p>
             </div>
           </div>
 
           {displayDesc && (
-            <p className="mt-2 text-xs sm:text-sm text-[#5A645A] line-clamp-2 leading-relaxed">
+            <p className="mt-2 text-xs sm:text-sm text-[#4A554E] line-clamp-2 leading-relaxed">
               {displayDesc}
             </p>
           )}
 
           {displayQuality && (
-            <p className="mt-2 rounded-xl bg-[#F2F8F2] px-3 py-2 text-[11px] text-[#143D18] leading-snug">
+            <p className="mt-2.5 rounded-xl bg-[#F8F5EC] border border-[#173D32]/10 px-3 py-2 text-[11px] text-[#102B24] leading-snug">
               {displayQuality}
             </p>
           )}
 
           {showStock && (
-            <p className="mt-2 text-xs font-medium text-[#5A645A]">
+            <p className="mt-2 text-xs font-medium text-[#4A554E]">
               {t('product.stockLeft')}:{' '}
-              <span className="font-bold text-[#143D18]">
+              <span className="font-bold text-[#102B24]">
                 {formatQuantity(product.available_stock, product.unit_type)}
               </span>
             </p>
@@ -164,10 +167,10 @@ export function ProductCard({ product }) {
         </div>
 
         {/* Quantity Selector */}
-        <div className="space-y-2.5 pt-2 border-t border-[#1B5E20]/10">
+        <div className="space-y-2.5 pt-2.5 border-t border-[#173D32]/10">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#143D18]">{t('product.selectQty')}</span>
-            <span className="font-bold text-[#1B5E20]">
+            <span className="font-semibold text-[#102B24]">{t('product.selectQty')}</span>
+            <span className="font-bold text-[#173D32]">
               {effectiveQty > 0 ? formatCurrency(computedPrice) : '—'}
             </span>
           </div>
@@ -185,8 +188,8 @@ export function ProductCard({ product }) {
                   }}
                   className={`rounded-xl px-3 min-h-9 py-1.5 text-xs font-semibold transition cursor-pointer ${
                     active
-                      ? 'bg-[#1B5E20] text-white shadow-xs'
-                      : 'bg-[#FAF6EE] text-[#143D18] border border-[#1B5E20]/15 hover:bg-[#E6F3E6]'
+                      ? 'bg-[#173D32] text-white shadow-xs'
+                      : 'bg-[#F8F5EC] text-[#102B24] border border-[#173D32]/15 hover:bg-[#DCE7D9]/70'
                   }`}
                 >
                   {preset.label}
@@ -199,8 +202,8 @@ export function ProductCard({ product }) {
                 onClick={() => setCustomMode((v) => !v)}
                 className={`rounded-xl px-3 min-h-9 py-1.5 text-xs font-semibold transition cursor-pointer ${
                   customMode
-                    ? 'bg-[#F6C945] text-[#143D18]'
-                    : 'bg-[#FAF6EE] text-[#5A645A] border border-[#1B5E20]/15 hover:bg-[#E6F3E6]'
+                    ? 'bg-[#B8754B] text-white'
+                    : 'bg-[#F8F5EC] text-[#4A554E] border border-[#173D32]/15 hover:bg-[#DCE7D9]/70'
                 }`}
               >
                 {t('product.customQty')}
@@ -217,9 +220,10 @@ export function ProductCard({ product }) {
                 max={Math.min(Number(product.max_quantity || 20), Number(product.available_stock || 20))}
                 value={customVal}
                 onChange={(e) => setCustomVal(e.target.value)}
-                className="w-28 rounded-xl border border-[#1B5E20]/25 bg-white px-3 py-1.5 text-base sm:text-xs font-semibold focus:border-[#1B5E20] focus:outline-none"
+                aria-label={`${displayName} custom quantity`}
+                className="w-28 rounded-xl border border-[#173D32]/25 bg-white px-3 py-1.5 text-base sm:text-xs font-semibold focus:border-[#173D32] focus:outline-none"
               />
-              <span className="text-xs text-[#5A645A]">{product.unit_type}</span>
+              <span className="text-xs text-[#4A554E]">{product.unit_type}</span>
             </div>
           )}
 
@@ -234,7 +238,7 @@ export function ProductCard({ product }) {
                 type="button"
                 onClick={handleAdd}
                 disabled={!canOrder}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#1B5E20] bg-white px-3 min-h-10 py-2 text-xs font-bold text-[#1B5E20] hover:bg-[#E6F3E6] transition disabled:opacity-50 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#173D32] bg-white px-3 min-h-10 py-2 text-xs font-bold text-[#173D32] hover:bg-[#DCE7D9]/55 transition disabled:opacity-50 cursor-pointer"
               >
                 {addedFeedback ? <Check className="h-4 w-4 shrink-0" /> : <ShoppingCart className="h-4 w-4 shrink-0" />}
                 <span>{addedFeedback ? 'Added' : t('product.addToCart')}</span>
@@ -243,15 +247,15 @@ export function ProductCard({ product }) {
                 type="button"
                 onClick={handleBuyNow}
                 disabled={!canOrder}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1B5E20] px-3 min-h-10 py-2 text-xs font-bold text-white hover:bg-[#143D18] transition disabled:opacity-50 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#173D32] px-3 min-h-10 py-2 text-xs font-bold text-white hover:bg-[#102B24] transition disabled:opacity-50 cursor-pointer"
               >
-                <Zap className="h-4 w-4 text-[#F6C945] shrink-0" />
+                <Zap className="h-4 w-4 text-[#E8B890] shrink-0" />
                 <span>{t('product.buyNow')}</span>
               </button>
             </div>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }

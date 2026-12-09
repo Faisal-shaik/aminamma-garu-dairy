@@ -70,8 +70,8 @@ export function AdminOrdersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Online Orders</h1>
-        <p className="text-xs sm:text-sm text-[#5A645A]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Online Orders</h1>
+        <p className="text-xs sm:text-sm text-[#4A554E]">
           Review incoming customer orders, update fulfillment status, and send WhatsApp confirmations.
         </p>
       </div>
@@ -84,7 +84,7 @@ export function AdminOrdersPage() {
               type="button"
               onClick={() => setStatusFilter(st)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize cursor-pointer ${
-                statusFilter === st ? 'bg-[#1B5E20] text-white' : 'bg-white border border-[#1B5E20]/15 text-[#143D18]'
+                statusFilter === st ? 'bg-[#173D32] text-white' : 'bg-white border border-[#173D32]/15 text-[#102B24]'
               }`}
             >
               {st.replace(/_/g, ' ')}
@@ -117,29 +117,29 @@ export function AdminOrdersPage() {
       ) : (
         <div className="space-y-4">
           {filteredOrders.map((ord) => (
-            <div key={ord.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
+            <div key={ord.id} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-1 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-sm font-bold text-[#143D18]">{ord.order_number}</span>
+                    <span className="font-mono text-sm font-bold text-[#102B24]">{ord.order_number}</span>
                     <StatusBadge status={ord.order_status} />
                     <StatusBadge status={ord.payment_status} />
                   </div>
-                  <p className="font-bold text-[#143D18]">
+                  <p className="font-bold text-[#102B24]">
                     {ord.customer_name} · {ord.mobile}
                   </p>
-                  <p className="text-xs text-[#5A645A]">
+                  <p className="text-xs text-[#4A554E]">
                     Schedule: {formatDate(ord.preferred_delivery_date)} ({ord.preferred_delivery_shift}) ·{' '}
                     {ord.payment_method.toUpperCase()}
                   </p>
-                  <p className="text-xs text-[#5A645A]">Address: {ord.delivery_address}</p>
+                  <p className="text-xs text-[#4A554E]">Address: {ord.delivery_address}</p>
                   {ord.delivery_instructions && (
-                    <p className="text-xs text-[#2E7D32]">Instructions: {ord.delivery_instructions}</p>
+                    <p className="text-xs text-[#173D32]">Instructions: {ord.delivery_instructions}</p>
                   )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-display text-xl font-bold text-[#1B5E20] mr-2">
+                  <span className="font-display text-xl font-bold text-[#173D32] mr-2">
                     {formatCurrency(ord.total_amount)}
                   </span>
                   <select
@@ -147,7 +147,7 @@ export function AdminOrdersPage() {
                     value={ord.order_status}
                     disabled={updatingId === ord.id || TERMINAL_ORDER_STATUSES.includes(ord.order_status)}
                     onChange={(e) => handleStatusChange(ord.id, e.target.value)}
-                    className="rounded-xl border border-[#1B5E20]/25 bg-white px-3 py-2 text-xs font-bold text-[#143D18] disabled:opacity-60"
+                    className="rounded-xl border border-[#173D32]/25 bg-white px-3 py-2 text-xs font-bold text-[#102B24] disabled:opacity-60"
                   >
                     {STATUS_LIST.map((s) => (
                       <option key={s} value={s}>
@@ -171,13 +171,13 @@ export function AdminOrdersPage() {
                 </div>
               </div>
 
-              <div className="border-t border-gray-100 pt-3 grid sm:grid-cols-2 gap-2 text-xs text-[#5A645A]">
+              <div className="border-t border-gray-100 pt-3 grid sm:grid-cols-2 gap-2 text-xs text-[#4A554E]">
                 {(ord.order_items || []).map((item) => (
-                  <div key={item.id} className="flex justify-between bg-[#FAF6EE] rounded-xl px-3 py-2">
+                  <div key={item.id} className="flex justify-between bg-[#F8F5EC] rounded-xl px-3 py-2">
                     <span>
                       {item.product_name} ({formatQuantity(item.quantity, item.unit_type)})
                     </span>
-                    <span className="font-bold text-[#143D18]">{formatCurrency(item.line_total)}</span>
+                    <span className="font-bold text-[#102B24]">{formatCurrency(item.line_total)}</span>
                   </div>
                 ))}
               </div>

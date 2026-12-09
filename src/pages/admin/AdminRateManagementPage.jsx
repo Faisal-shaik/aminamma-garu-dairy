@@ -90,10 +90,10 @@ export function AdminRateManagementPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">
           Fat & SNF Quality-Based Rate Management
         </h1>
-        <p className="text-xs sm:text-sm text-[#5A645A]">
+        <p className="text-xs sm:text-sm text-[#4A554E]">
           Configure Fixed, Fat-based, or Fat + SNF pricing formulas. Preview calculated rates before saving.
         </p>
       </div>
@@ -101,9 +101,9 @@ export function AdminRateManagementPage() {
       <div className="grid lg:grid-cols-3 gap-6 items-start">
         <form
           onSubmit={handleSave}
-          className="lg:col-span-2 rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4"
+          className="lg:col-span-2 rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-6 space-y-4"
         >
-          <h2 className="font-display text-lg font-bold text-[#143D18]">Configure Pricing Formula</h2>
+          <h2 className="font-display text-lg font-bold text-[#102B24]">Configure Pricing Formula</h2>
           <div className="grid sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold mb-1">Milk Type</label>
@@ -213,15 +213,15 @@ export function AdminRateManagementPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-[#1B5E20] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#143D18] disabled:opacity-55 cursor-pointer"
+            className="rounded-xl bg-[#173D32] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#102B24] disabled:opacity-55 cursor-pointer"
           >
             {saving ? 'Saving...' : 'Save Rate Chart'}
           </button>
         </form>
 
         {/* Live Rate Calculator Preview */}
-        <div className="rounded-3xl bg-[#143D18] text-white p-6 space-y-4">
-          <h3 className="font-display text-lg font-bold text-[#F6C945] flex items-center gap-2">
+        <div className="rounded-3xl bg-[#102B24] text-white p-6 space-y-4">
+          <h3 className="font-display text-lg font-bold text-[#E8B890] flex items-center gap-2">
             <Calculator className="h-5 w-5" />
             Live Rate Preview
           </h3>
@@ -249,7 +249,7 @@ export function AdminRateManagementPage() {
           </div>
           <div className="rounded-2xl bg-white/10 p-4 text-center">
             <p className="text-xs text-emerald-100">Calculated Rate / Litre</p>
-            <p className="font-display text-3xl font-bold text-[#F6C945] mt-1">
+            <p className="font-display text-3xl font-bold text-[#E8B890] mt-1">
               {formatCurrency(previewRate)}
             </p>
           </div>
@@ -257,8 +257,8 @@ export function AdminRateManagementPage() {
       </div>
 
       {/* Saved Charts */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6">
-        <h2 className="font-display text-lg font-bold text-[#143D18] mb-3">Saved Rate Charts</h2>
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-6">
+        <h2 className="font-display text-lg font-bold text-[#102B24] mb-3">Saved Rate Charts</h2>
         {loading ? (
           <LoadingSpinner />
         ) : charts.length === 0 ? (
@@ -266,7 +266,7 @@ export function AdminRateManagementPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-gray-200 text-[#5A645A]">
+              <thead className="border-b border-gray-200 text-[#4A554E]">
                 <tr>
                   <th className="py-2 pr-4">Effective Date</th>
                   <th className="py-2 pr-4">Milk Type</th>
@@ -284,7 +284,7 @@ export function AdminRateManagementPage() {
                     <td className="py-2.5 pr-4 font-semibold">{formatDate(c.effective_date)}</td>
                     <td className="py-2.5 pr-4 capitalize">{c.milk_type}</td>
                     <td className="py-2.5 pr-4">{c.pricing_mode.replace(/_/g, ' ')}</td>
-                    <td className="py-2.5 pr-4 font-bold text-[#1B5E20]">{formatCurrency(c.base_rate)}</td>
+                    <td className="py-2.5 pr-4 font-bold text-[#173D32]">{formatCurrency(c.base_rate)}</td>
                     <td className="py-2.5 pr-4">Min {c.min_fat}% (×{c.fat_multiplier})</td>
                     <td className="py-2.5 pr-4">Min {c.min_snf}% (×{c.snf_multiplier})</td>
                     <td className="py-2.5 pr-4">
@@ -317,7 +317,7 @@ export function AdminRateManagementPage() {
                               is_active: Boolean(c.is_active),
                             })
                           }
-                          className="rounded-lg border border-[#1B5E20]/20 px-2.5 py-1 text-xs font-semibold text-[#143D18] hover:bg-[#E6F3E6]/50 cursor-pointer"
+                          className="rounded-lg border border-[#173D32]/20 px-2.5 py-1 text-xs font-semibold text-[#102B24] hover:bg-[#DCE7D9]/50 cursor-pointer"
                         >
                           Edit
                         </button>
@@ -332,7 +332,7 @@ export function AdminRateManagementPage() {
                               toast.error(formatDbError(err, 'Could not update rate chart status.'));
                             }
                           }}
-                          className="rounded-lg border border-gray-200 px-2.5 py-1 text-xs font-semibold text-[#5A645A] hover:bg-gray-50 cursor-pointer"
+                          className="rounded-lg border border-gray-200 px-2.5 py-1 text-xs font-semibold text-[#4A554E] hover:bg-gray-50 cursor-pointer"
                         >
                           {c.is_active ? 'Deactivate' : 'Activate'}
                         </button>

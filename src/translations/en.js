@@ -78,6 +78,16 @@ export const en = {
     cow: 'Cow Milk',
     other: 'Other Dairy',
   },
+  pwa: {
+    updateTitle: 'A new version of Aminamma Gari Dairy is available.',
+    updateDesc: 'Tap Update Now for the latest features and fixes. Your cart stays saved.',
+    checkoutSafeNote: 'Your cart & checkout form stay safe — update when ready.',
+    updateNow: 'Update Now',
+    later: 'Later',
+    updating: 'Updating...',
+    updateFallback: 'Could not apply automatically. Please refresh the page when convenient.',
+    backOnline: 'Back online — refreshing live dairy prices and stock.',
+  },
   cart: {
     title: 'Your Milk Cart',
     empty: 'Your cart is empty',

@@ -1,20 +1,20 @@
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { ToastProvider } from './context/ToastContext';
 import { DairySettingsProvider } from './context/DairySettingsContext';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import { LiveSyncProvider } from './context/LiveSyncContext';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { LoadingSpinner } from './components/common/LoadingSpinner';
+import { PwaUpdateBanner } from './components/common/PwaUpdateBanner';
+import { RouteTitleManager } from './components/common/RouteTitleManager';
+import { lazyPage } from './utils/pwaUpdate';
 
 import { CustomerLayout } from './layouts/CustomerLayout';
 import { HomePage } from './pages/customer/HomePage';
-
-function lazyPage(importer, exportName) {
-  return lazy(() => importer().then((mod) => ({ default: mod[exportName] })));
-}
 
 const AdminLayout = lazyPage(() => import('./layouts/AdminLayout'), 'AdminLayout');
 
@@ -64,8 +64,11 @@ export function App() {
             <DairySettingsProvider>
               <AuthProvider>
                 <CartProvider>
-                  <Suspense fallback={<LoadingSpinner fullScreen label="Loading page..." />}>
-                    <Routes>
+                  <LiveSyncProvider>
+                    <RouteTitleManager />
+                    <PwaUpdateBanner />
+                    <Suspense fallback={<LoadingSpinner fullScreen label="Loading page..." />}>
+                      <Routes>
                       {/* Customer Storefront & Portal */}
                       <Route element={<CustomerLayout />}>
                         <Route path="/" element={<HomePage />} />
@@ -127,6 +130,7 @@ export function App() {
                       <Route path="*" element={<Navigate to="/" replace />} />
                     </Routes>
                   </Suspense>
+                  </LiveSyncProvider>
                 </CartProvider>
               </AuthProvider>
             </DairySettingsProvider>

@@ -113,10 +113,10 @@ export function AdminQrCodePage() {
   return (
     <div className="space-y-6">
       <div className="no-print space-y-2">
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">
           QR Code & Promotional Poster
         </h1>
-        <p className="text-xs sm:text-sm text-[#5A645A]">
+        <p className="text-xs sm:text-sm text-[#4A554E]">
           Generate a scannable QR code pointing to your live deployed Vercel customer application URL.
         </p>
       </div>
@@ -133,7 +133,7 @@ export function AdminQrCodePage() {
           <button
             type="button"
             onClick={() => setTargetUrl(PRODUCTION_APP_URL)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Use Production URL
           </button>
@@ -141,16 +141,16 @@ export function AdminQrCodePage() {
       )}
 
       <div className="grid lg:grid-cols-2 gap-6 items-start">
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4 no-print min-w-0">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4 no-print min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="qr-target-url" className="block text-xs font-bold text-[#143D18]">
+            <label htmlFor="qr-target-url" className="block text-xs font-bold text-[#102B24]">
               Deployed Customer Application URL
             </label>
             {targetUrl.trim() !== PRODUCTION_APP_URL && (
               <button
                 type="button"
                 onClick={() => setTargetUrl(PRODUCTION_APP_URL)}
-                className="text-[11px] font-bold text-[#1B5E20] hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[#173D32] hover:underline cursor-pointer"
               >
                 Reset to {PRODUCTION_APP_URL}
               </button>
@@ -170,7 +170,7 @@ export function AdminQrCodePage() {
               type="button"
               disabled={!urlCheck.valid || !qrDataUrl}
               onClick={handleDownloadPng}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1B5E20] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#173D32] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
             >
               <Download className="h-4 w-4" /> Download QR PNG
             </button>
@@ -178,7 +178,7 @@ export function AdminQrCodePage() {
               type="button"
               disabled={!urlCheck.valid || !qrDataUrl}
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#F6C945] px-4 py-2.5 text-xs font-bold text-[#143D18] disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#B8754B] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#9E603A] disabled:opacity-50 cursor-pointer"
             >
               <Printer className="h-4 w-4" /> Print Promotional Poster
             </button>
@@ -186,14 +186,14 @@ export function AdminQrCodePage() {
               type="button"
               disabled={!urlCheck.valid}
               onClick={handleShare}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#1B5E20]/20 bg-white px-4 py-2.5 text-xs font-bold text-[#143D18] disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#173D32]/20 bg-white px-4 py-2.5 text-xs font-bold text-[#102B24] disabled:opacity-50 cursor-pointer"
             >
               <Share2 className="h-4 w-4" /> Share Link
             </button>
           </div>
 
-          <div className="rounded-2xl bg-[#F2F8F2] p-4 flex items-start gap-2.5 text-xs text-[#143D18]">
-            <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#1B5E20]" />
+          <div className="rounded-2xl bg-[#F8F5EC] p-4 flex items-start gap-2.5 text-xs text-[#102B24]">
+            <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#173D32]" />
             <p>
               <strong>PWA & App Installation Note:</strong> Customers scanning this QR code can install
               Aminamma Gari Dairy directly via <em>Add to Home Screen</em> on Android & iOS. Installing a
@@ -204,12 +204,12 @@ export function AdminQrCodePage() {
         </div>
 
         {/* Printable Promotional Poster */}
-        <div className="rounded-3xl bg-[#FFFDF8] border-4 border-[#1B5E20] p-4 sm:p-8 text-center space-y-5 shadow-md print:shadow-none print:max-w-lg print:mx-auto min-w-0">
+        <div className="rounded-3xl bg-[#FFFFFF] border-4 border-[#173D32] p-4 sm:p-8 text-center space-y-5 shadow-md print:shadow-none print:max-w-lg print:mx-auto min-w-0">
           <div className="flex justify-center">
             <BrandLogo size="lg" showTagline />
           </div>
-          <div className="rounded-2xl bg-[#1B5E20] text-white py-4 px-4 sm:px-5 space-y-1">
-            <p className="font-display text-lg sm:text-xl font-bold text-[#F6C945]">
+          <div className="rounded-2xl bg-[#173D32] text-white py-4 px-4 sm:px-5 space-y-1">
+            <p className="font-display text-lg sm:text-xl font-bold text-[#E8B890]">
               Scan to Order Fresh Milk from Aminamma Gari Dairy
             </p>
             <p className="text-xs sm:text-sm font-medium text-emerald-50">
@@ -221,7 +221,7 @@ export function AdminQrCodePage() {
           </div>
 
           {urlCheck.valid && qrDataUrl ? (
-            <div className="inline-block max-w-full rounded-3xl border-2 border-[#1B5E20]/20 bg-white p-3 sm:p-4 shadow-xs">
+            <div className="inline-block max-w-full rounded-3xl border-2 border-[#173D32]/20 bg-white p-3 sm:p-4 shadow-xs">
               <img src={qrDataUrl} alt="Aminamma Gari Dairy QR Code" className="h-44 w-44 sm:h-60 sm:w-60 max-w-full mx-auto" />
             </div>
           ) : (
@@ -231,9 +231,9 @@ export function AdminQrCodePage() {
           )}
 
           {urlCheck.valid && (
-            <p className="font-mono text-xs text-[#5A645A] break-all">{urlCheck.url}</p>
+            <p className="font-mono text-xs text-[#4A554E] break-all">{urlCheck.url}</p>
           )}
-          <p className="text-sm font-bold text-[#143D18]">
+          <p className="text-sm font-bold text-[#102B24]">
             Call / WhatsApp: {contactList.join(' · ')}
           </p>
         </div>

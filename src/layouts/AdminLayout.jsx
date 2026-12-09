@@ -105,8 +105,8 @@ export function AdminLayout() {
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#143D18] text-emerald-50">
-      <div className="p-4 border-b border-emerald-900 flex items-center justify-between">
+    <div className="flex flex-col h-full bg-[#102B24] text-[#F8F5EC]">
+      <div className="p-4 border-b border-[#173D32] flex items-center justify-between">
         <Link to="/admin" onClick={() => setSidebarOpen(false)}>
           <BrandLogo light size="sm" />
         </Link>
@@ -114,7 +114,7 @@ export function AdminLayout() {
           type="button"
           onClick={() => setSidebarOpen(false)}
           aria-label="Close admin sidebar"
-          className="lg:hidden p-1.5 rounded-lg text-emerald-100 hover:bg-emerald-900"
+          className="lg:hidden p-1.5 rounded-lg text-[#DCE7D9] hover:bg-[#173D32]"
         >
           <X className="h-5 w-5" />
         </button>
@@ -127,7 +127,7 @@ export function AdminLayout() {
           onClick={() => setSidebarOpen(false)}
           className={({ isActive }) =>
             `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-              isActive ? 'bg-[#F6C945] text-[#143D18]' : 'text-emerald-100 hover:bg-emerald-900/70'
+              isActive ? 'bg-[#B8754B] text-white shadow-xs' : 'text-[#DCE7D9] hover:bg-[#173D32]'
             }`
           }
         >
@@ -141,7 +141,7 @@ export function AdminLayout() {
               type="button"
               onClick={() => toggleGroup(group.key)}
               aria-expanded={Boolean(openGroups[group.key])}
-              className="w-full flex items-center justify-between px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-200/70 hover:text-white cursor-pointer"
+              className="w-full flex items-center justify-between px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#E8B890]/80 hover:text-white cursor-pointer"
             >
               <span>{group.label}</span>
               {openGroups[group.key] ? (
@@ -162,8 +162,8 @@ export function AdminLayout() {
                       className={({ isActive }) =>
                         `flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
                           isActive
-                            ? 'bg-[#2E7D32] text-white shadow-xs'
-                            : 'text-emerald-100/85 hover:bg-emerald-900/60 hover:text-white'
+                            ? 'bg-[#173D32] text-white ring-1 ring-[#B8754B]/50 shadow-xs'
+                            : 'text-[#DCE7D9]/85 hover:bg-[#173D32]/65 hover:text-white'
                         }`
                       }
                     >
@@ -178,10 +178,10 @@ export function AdminLayout() {
         ))}
       </div>
 
-      <div className="p-3 border-t border-emerald-900 space-y-2">
+      <div className="p-3 border-t border-[#173D32] space-y-2">
         <Link
           to="/"
-          className="flex items-center justify-center gap-2 rounded-xl border border-emerald-700 px-3 py-2 text-xs font-semibold text-emerald-100 hover:bg-emerald-900 transition"
+          className="flex items-center justify-center gap-2 rounded-xl border border-[#DCE7D9]/25 px-3 py-2 text-xs font-semibold text-[#F8F5EC] hover:bg-[#173D32] transition"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           Open Customer Storefront
@@ -199,7 +199,7 @@ export function AdminLayout() {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#FAF6EE]">
+    <div className="min-h-screen flex bg-[#F8F5EC]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-68 shrink-0 sticky top-0 h-screen no-print">
         {sidebarContent}
@@ -221,21 +221,21 @@ export function AdminLayout() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         <SetupBanner />
-        <header className="sticky top-0 z-30 h-16 bg-[#FFFDF8]/95 backdrop-blur-md border-b border-[#1B5E20]/10 px-4 sm:px-6 flex items-center justify-between gap-4 no-print">
+        <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#173D32]/10 px-4 sm:px-6 flex items-center justify-between gap-4 no-print">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl border border-[#1B5E20]/15 bg-white text-[#143D18]"
+              className="lg:hidden p-2 rounded-xl border border-[#173D32]/15 bg-[#F8F5EC] text-[#102B24]"
               aria-label="Open admin sidebar"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#2E7D32]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#B8754B]">
                 Admin Management Portal
               </p>
-              <p className="text-sm font-bold text-[#143D18] truncate">
+              <p className="text-sm font-bold text-[#102B24] truncate">
                 {profile?.full_name || 'Dairy Administrator'}
               </p>
             </div>

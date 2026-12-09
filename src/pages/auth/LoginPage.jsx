@@ -61,27 +61,27 @@ export function LoginPage() {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-8 sm:py-12">
-      <div className="w-full max-w-md rounded-3xl bg-white border border-[#1B5E20]/10 p-5 sm:p-8 shadow-sm">
+      <div className="w-full max-w-md rounded-3xl bg-white border border-[#173D32]/10 p-5 sm:p-8 shadow-sm">
         <div className="text-center mb-6">
           <div className="flex justify-center mb-3">
             <BrandLogo size="md" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-[#143D18]">Customer Sign In</h1>
-          <p className="text-sm text-[#5A645A] mt-1">
+          <h1 className="font-display text-2xl font-bold text-[#102B24]">Customer Sign In</h1>
+          <p className="text-sm text-[#4A554E] mt-1">
             Access your orders, daily subscriptions, and monthly bills.
           </p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">Email Address</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">Email Address</label>
             <div className="relative">
-              <Mail className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-3" />
+              <Mail className="h-4 w-4 text-[#4A554E] absolute left-3.5 top-3" />
               <input
                 type="email"
                 {...register('email')}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 bg-[#F8F5EC]/50 pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#173D32] focus:outline-none"
               />
             </div>
             {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>}
@@ -89,18 +89,18 @@ export function LoginPage() {
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-semibold text-[#143D18]">Password</label>
-              <Link to="/forgot-password" className="text-xs font-semibold text-[#2E7D32] hover:underline">
+              <label className="block text-xs font-semibold text-[#102B24]">Password</label>
+              <Link to="/forgot-password" className="text-xs font-semibold text-[#173D32] hover:underline">
                 Forgot password?
               </Link>
             </div>
             <div className="relative">
-              <Lock className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-3" />
+              <Lock className="h-4 w-4 text-[#4A554E] absolute left-3.5 top-3" />
               <input
                 type="password"
                 {...register('password')}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 bg-[#F8F5EC]/50 pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#173D32] focus:outline-none"
               />
             </div>
             {errors.password && <p className="text-xs text-red-600 mt-1">{errors.password.message}</p>}
@@ -109,7 +109,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#1B5E20] py-3 text-sm font-bold text-white hover:bg-[#143D18] transition disabled:opacity-60 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#173D32] py-3 text-sm font-bold text-white hover:bg-[#102B24] transition disabled:opacity-60 cursor-pointer"
           >
             <LogIn className="h-4 w-4" />
             {submitting ? 'Signing In...' : 'Sign In'}
@@ -117,15 +117,15 @@ export function LoginPage() {
         </form>
 
         <div className="mt-6 pt-5 border-t border-gray-100 text-center space-y-2 text-sm">
-          <p className="text-[#5A645A]">
+          <p className="text-[#4A554E]">
             New to Aminamma Gari Dairy?{' '}
-            <Link to="/register" className="font-bold text-[#1B5E20] hover:underline">
+            <Link to="/register" className="font-bold text-[#173D32] hover:underline">
               Create Account
             </Link>
           </p>
-          <p className="text-xs text-[#5A645A]">
+          <p className="text-xs text-[#4A554E]">
             Administrator?{' '}
-            <Link to="/admin/login" className="font-semibold text-[#143D18] hover:underline">
+            <Link to="/admin/login" className="font-semibold text-[#102B24] hover:underline">
               Sign in to Admin Portal
             </Link>
           </p>

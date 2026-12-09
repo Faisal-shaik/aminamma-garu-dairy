@@ -61,7 +61,7 @@ describe('Complete Responsive UI/UX Hardening (320px–1920px)', () => {
     const register = read('src/pages/auth/RegisterPage.jsx');
 
     expect(cart).toContain('flex-wrap items-center justify-between');
-    expect(cart).toContain('p-2 text-[#143D18]');
+    expect(cart).toContain('p-2 text-[#102B24]');
     expect(checkout).toContain('text-base sm:text-sm');
     expect(checkout).toContain('break-all');
     expect(timeline).toContain('overflow-x-auto');

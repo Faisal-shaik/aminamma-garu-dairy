@@ -191,8 +191,8 @@ export function AdminCustomersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Customers</h1>
-          <p className="text-xs sm:text-sm text-[#5A645A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Customers</h1>
+          <p className="text-xs sm:text-sm text-[#4A554E]">
             Manage regular, subscription & one-time dairy customers and inspect ledgers.
           </p>
         </div>
@@ -202,15 +202,15 @@ export function AdminCustomersPage() {
             setForm(EMPTY_CUST);
             setShowForm((v) => !v);
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-4 py-2.5 text-xs font-bold text-white cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-4 py-2.5 text-xs font-bold text-white cursor-pointer"
         >
           <Plus className="h-4 w-4" /> {showForm ? 'Close' : 'Add Customer'}
         </button>
       </div>
 
       {showForm && (
-        <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/15 p-6 space-y-4">
-          <h2 className="font-display text-lg font-bold text-[#143D18]">
+        <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/15 p-6 space-y-4">
+          <h2 className="font-display text-lg font-bold text-[#102B24]">
             {form.id ? 'Edit Customer' : 'Add New Customer'}
           </h2>
           <div className="grid sm:grid-cols-3 gap-3">
@@ -293,7 +293,7 @@ export function AdminCustomersPage() {
               className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
             />
           </div>
-          <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#143D18]">
+          <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#102B24]">
             <input
               type="checkbox"
               checked={form.is_active !== false}
@@ -305,7 +305,7 @@ export function AdminCustomersPage() {
             <button
               type="submit"
               disabled={savingCustomer}
-              className="rounded-xl bg-[#1B5E20] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
+              className="rounded-xl bg-[#173D32] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
             >
               {savingCustomer ? 'Saving...' : form.id ? 'Update Customer' : 'Save Customer'}
             </button>
@@ -313,10 +313,10 @@ export function AdminCustomersPage() {
         </form>
       )}
 
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap gap-2.5 sm:gap-3">
           <div className="relative w-full sm:w-auto sm:flex-1 sm:min-w-56 min-w-0">
-            <Search className="h-4 w-4 text-[#5A645A] absolute left-3 top-2.5" />
+            <Search className="h-4 w-4 text-[#4A554E] absolute left-3 top-2.5" />
             <input
               type="text"
               value={search}
@@ -334,7 +334,7 @@ export function AdminCustomersPage() {
                   setPage(1);
                 }}
                 aria-label="Clear customer search"
-                className="absolute right-2.5 top-2.5 text-[#5A645A] hover:text-[#143D18] cursor-pointer"
+                className="absolute right-2.5 top-2.5 text-[#4A554E] hover:text-[#102B24] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -391,7 +391,7 @@ export function AdminCustomersPage() {
           <div className="space-y-4">
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-gray-200 text-[#5A645A]">
+              <thead className="border-b border-gray-200 text-[#4A554E]">
                 <tr>
                   <th className="py-2 pr-4">Code</th>
                   <th className="py-2 pr-4">Name</th>
@@ -408,10 +408,10 @@ export function AdminCustomersPage() {
                   const deleted = isDeletedCustomer(c);
                   return (
                   <tr key={c.id} className={c.is_active === false ? 'bg-red-50/30' : ''}>
-                    <td className="py-2.5 pr-4 font-mono text-xs font-bold text-[#2E7D32]">{c.customer_code}</td>
-                    <td className="py-2.5 pr-4 font-bold text-[#143D18]">{c.full_name}</td>
+                    <td className="py-2.5 pr-4 font-mono text-xs font-bold text-[#173D32]">{c.customer_code}</td>
+                    <td className="py-2.5 pr-4 font-bold text-[#102B24]">{c.full_name}</td>
                     <td className="py-2.5 pr-4">{c.mobile}</td>
-                    <td className="py-2.5 pr-4 text-xs text-[#5A645A]">{[c.village, c.city].filter(Boolean).join(', ') || '—'}</td>
+                    <td className="py-2.5 pr-4 text-xs text-[#4A554E]">{[c.village, c.city].filter(Boolean).join(', ') || '—'}</td>
                     <td className="py-2.5 pr-4 capitalize">{c.customer_type?.replace('_', ' ')}</td>
                     <td className="py-2.5 pr-4">
                       <StatusBadge status={deleted ? 'deleted' : c.is_active === false ? 'inactive' : 'active'} />
@@ -421,7 +421,7 @@ export function AdminCustomersPage() {
                       <button
                         type="button"
                         onClick={() => openDetails(c)}
-                        className="p-1.5 rounded-lg text-[#1B5E20] hover:bg-[#E6F3E6] cursor-pointer"
+                        className="p-1.5 rounded-lg text-[#173D32] hover:bg-[#DCE7D9] cursor-pointer"
                         title="View Customer Details"
                         aria-label="View Customer Details"
                       >
@@ -478,7 +478,7 @@ export function AdminCustomersPage() {
               </tbody>
             </table>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100 text-xs text-[#5A645A]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100 text-xs text-[#4A554E]">
             <span>
               Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, totalCount)} of {totalCount} customers
             </span>
@@ -487,18 +487,18 @@ export function AdminCustomersPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 font-semibold text-[#143D18] disabled:opacity-40 cursor-pointer"
+                className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 font-semibold text-[#102B24] disabled:opacity-40 cursor-pointer"
               >
                 Previous
               </button>
-              <span className="font-semibold text-[#143D18]">
+              <span className="font-semibold text-[#102B24]">
                 Page {page} of {totalPages}
               </span>
               <button
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 font-semibold text-[#143D18] disabled:opacity-40 cursor-pointer"
+                className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 font-semibold text-[#102B24] disabled:opacity-40 cursor-pointer"
               >
                 Next
               </button>
@@ -518,9 +518,9 @@ export function AdminCustomersPage() {
           <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-4 sm:p-6 space-y-5 shadow-2xl">
             <div className="flex items-start justify-between gap-3 border-b border-gray-100 pb-3">
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-xs font-bold text-[#2E7D32]">{selectedCust.customer_code}</p>
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#143D18] break-words">{selectedCust.full_name}</h2>
-                <p className="text-xs text-[#5A645A] break-words">
+                <p className="font-mono text-xs font-bold text-[#173D32]">{selectedCust.customer_code}</p>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#102B24] break-words">{selectedCust.full_name}</h2>
+                <p className="text-xs text-[#4A554E] break-words">
                   {selectedCust.mobile} · {[selectedCust.house_no, selectedCust.street, selectedCust.village, selectedCust.city].filter(Boolean).join(', ')}
                 </p>
               </div>
@@ -539,30 +539,30 @@ export function AdminCustomersPage() {
             ) : (
               <div className="space-y-4">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="rounded-2xl bg-[#F2F8F2] p-3">
-                    <p className="text-[11px] text-[#5A645A]">Outstanding Balance</p>
-                    <p className="font-display text-lg font-bold text-[#1B5E20]">{formatCurrency(custDetails.balance)}</p>
+                  <div className="rounded-2xl bg-[#F8F5EC] p-3">
+                    <p className="text-[11px] text-[#4A554E]">Outstanding Balance</p>
+                    <p className="font-display text-lg font-bold text-[#173D32]">{formatCurrency(custDetails.balance)}</p>
                   </div>
-                  <div className="rounded-2xl bg-[#FAF6EE] p-3">
-                    <p className="text-[11px] text-[#5A645A]">Orders</p>
-                    <p className="font-display text-lg font-bold text-[#143D18]">{custDetails.orders.length}</p>
+                  <div className="rounded-2xl bg-[#F8F5EC] p-3">
+                    <p className="text-[11px] text-[#4A554E]">Orders</p>
+                    <p className="font-display text-lg font-bold text-[#102B24]">{custDetails.orders.length}</p>
                   </div>
-                  <div className="rounded-2xl bg-[#FAF6EE] p-3">
-                    <p className="text-[11px] text-[#5A645A]">Subscriptions</p>
-                    <p className="font-display text-lg font-bold text-[#143D18]">{custDetails.subs.length}</p>
+                  <div className="rounded-2xl bg-[#F8F5EC] p-3">
+                    <p className="text-[11px] text-[#4A554E]">Subscriptions</p>
+                    <p className="font-display text-lg font-bold text-[#102B24]">{custDetails.subs.length}</p>
                   </div>
-                  <div className="rounded-2xl bg-[#FAF6EE] p-3">
-                    <p className="text-[11px] text-[#5A645A]">Bills / Payments</p>
-                    <p className="font-display text-lg font-bold text-[#143D18]">
+                  <div className="rounded-2xl bg-[#F8F5EC] p-3">
+                    <p className="text-[11px] text-[#4A554E]">Bills / Payments</p>
+                    <p className="font-display text-lg font-bold text-[#102B24]">
                       {custDetails.bills.length} / {custDetails.pays.length}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-bold text-sm text-[#143D18] mb-2">Subscriptions</h3>
+                  <h3 className="font-bold text-sm text-[#102B24] mb-2">Subscriptions</h3>
                   {custDetails.subs.length === 0 ? (
-                    <p className="text-xs text-[#5A645A]">No subscriptions</p>
+                    <p className="text-xs text-[#4A554E]">No subscriptions</p>
                   ) : (
                     custDetails.subs.map((s) => (
                       <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 text-xs py-1.5 border-b border-gray-100">
@@ -574,9 +574,9 @@ export function AdminCustomersPage() {
                 </div>
 
                 <div>
-                  <h3 className="font-bold text-sm text-[#143D18] mb-2">Recent Invoices</h3>
+                  <h3 className="font-bold text-sm text-[#102B24] mb-2">Recent Invoices</h3>
                   {custDetails.bills.length === 0 ? (
-                    <p className="text-xs text-[#5A645A]">No invoices</p>
+                    <p className="text-xs text-[#4A554E]">No invoices</p>
                   ) : (
                     custDetails.bills.map((b) => (
                       <div key={b.id} className="flex flex-wrap items-center justify-between gap-2 text-xs py-1.5 border-b border-gray-100">

@@ -114,8 +114,8 @@ export function AdminDeliveriesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 no-print">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Daily Delivery Management</h1>
-          <p className="text-xs sm:text-sm text-[#5A645A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Daily Delivery Management</h1>
+          <p className="text-xs sm:text-sm text-[#4A554E]">
             Morning & Evening delivery route lists. Skipped/cancelled subscription deliveries are never billed.
           </p>
         </div>
@@ -124,7 +124,7 @@ export function AdminDeliveriesPage() {
             type="button"
             onClick={handleGenerate}
             disabled={generating}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F6C945] px-4 py-2 text-xs font-bold text-[#143D18] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#B8754B] px-4 py-2 text-xs font-bold text-white hover:bg-[#9E603A] cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${generating ? 'animate-spin' : ''}`} />
             Generate Route Sheet
@@ -132,7 +132,7 @@ export function AdminDeliveriesPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#143D18] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#173D32]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#102B24] cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" /> Print
           </button>
@@ -155,7 +155,7 @@ export function AdminDeliveriesPage() {
                 ])
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#143D18] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#173D32]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#102B24] disabled:opacity-50 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> CSV
           </button>
@@ -179,7 +179,7 @@ export function AdminDeliveriesPage() {
                 `deliveries-${selectedDate}.pdf`
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> PDF
           </button>
@@ -187,7 +187,7 @@ export function AdminDeliveriesPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 flex flex-wrap items-center gap-3 no-print">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 flex flex-wrap items-center gap-3 no-print">
         <input
           type="date"
           value={selectedDate}
@@ -201,7 +201,7 @@ export function AdminDeliveriesPage() {
               type="button"
               onClick={() => setShiftFilter(s)}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-bold capitalize cursor-pointer ${
-                shiftFilter === s ? 'bg-[#1B5E20] text-white' : 'text-[#5A645A]'
+                shiftFilter === s ? 'bg-[#173D32] text-white' : 'text-[#4A554E]'
               }`}
             >
               {s}
@@ -227,7 +227,7 @@ export function AdminDeliveriesPage() {
       </div>
 
       {/* Route Table */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-5">
         {loading ? (
           <LoadingSpinner />
         ) : filtered.length === 0 ? (
@@ -239,7 +239,7 @@ export function AdminDeliveriesPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-gray-200 text-[#5A645A]">
+              <thead className="border-b border-gray-200 text-[#4A554E]">
                 <tr>
                   <th className="py-2 pr-3">Customer</th>
                   <th className="py-2 pr-3">Address / Area</th>
@@ -253,20 +253,20 @@ export function AdminDeliveriesPage() {
                 {filtered.map((d) => (
                   <tr key={d.id}>
                     <td className="py-3 pr-3">
-                      <p className="font-bold text-[#143D18]">{d.customer_name}</p>
-                      <p className="text-xs text-[#5A645A]">{d.mobile}</p>
+                      <p className="font-bold text-[#102B24]">{d.customer_name}</p>
+                      <p className="text-xs text-[#4A554E]">{d.mobile}</p>
                     </td>
                     <td className="py-3 pr-3 max-w-xs">
-                      <p className="text-xs text-[#262A26]">{d.delivery_address}</p>
+                      <p className="text-xs text-[#292D29]">{d.delivery_address}</p>
                       {d.area_name && (
-                        <span className="inline-block mt-0.5 rounded bg-[#E6F3E6] px-2 py-0.5 text-[10px] font-bold text-[#143D18]">
+                        <span className="inline-block mt-0.5 rounded bg-[#DCE7D9] px-2 py-0.5 text-[10px] font-bold text-[#102B24]">
                           {d.area_name}
                         </span>
                       )}
                     </td>
                     <td className="py-3 pr-3">
                       <p className="font-semibold capitalize">{d.milk_type}</p>
-                      <p className="text-xs font-bold text-[#1B5E20]">{formatDeliveryQuantity(d)}</p>
+                      <p className="text-xs font-bold text-[#173D32]">{formatDeliveryQuantity(d)}</p>
                     </td>
                     <td className="py-3 pr-3 capitalize text-xs">
                       {d.shift} · <span className="font-semibold">{d.source_type}</span>
@@ -281,7 +281,7 @@ export function AdminDeliveriesPage() {
                             type="button"
                             disabled={updatingId === d.id}
                             onClick={() => handleStatusChange(d.id, 'delivered')}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#1B5E20] px-2.5 py-1.5 text-[11px] font-bold text-white disabled:opacity-50 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#173D32] px-2.5 py-1.5 text-[11px] font-bold text-white disabled:opacity-50 cursor-pointer"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" /> Delivered
                           </button>

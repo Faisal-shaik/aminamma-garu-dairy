@@ -87,10 +87,10 @@ export function AdminBillingPage() {
     <div className="space-y-6">
       <div className={previewInvoice ? 'space-y-6 no-print' : 'space-y-6'}>
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">
           Automatic Billing & Invoices
         </h1>
-        <p className="text-xs sm:text-sm text-[#5A645A]">
+        <p className="text-xs sm:text-sm text-[#4A554E]">
           Generates immutable invoices strictly from actual delivered subscription deliveries & orders using historical unit rates.
         </p>
       </div>
@@ -98,10 +98,10 @@ export function AdminBillingPage() {
       {/* Generate Invoice Form */}
       <form
         onSubmit={handleGenerate}
-        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4 shadow-xs"
+        className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4 shadow-xs"
       >
-        <h2 className="font-display text-lg font-bold text-[#143D18] flex items-center gap-2">
-          <PlusCircle className="h-5 w-5 text-[#1B5E20]" />
+        <h2 className="font-display text-lg font-bold text-[#102B24] flex items-center gap-2">
+          <PlusCircle className="h-5 w-5 text-[#173D32]" />
           Generate Customer Bill
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -180,7 +180,7 @@ export function AdminBillingPage() {
         <button
           type="submit"
           disabled={generating}
-          className="rounded-xl bg-[#1B5E20] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#143D18] cursor-pointer"
+          className="rounded-xl bg-[#173D32] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#102B24] cursor-pointer"
         >
           {generating ? 'Calculating & Finalizing...' : 'Generate Finalized Invoice'}
         </button>
@@ -189,9 +189,9 @@ export function AdminBillingPage() {
       {/* Invoices List */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-bold text-[#143D18]">Generated Invoices</h2>
+          <h2 className="font-display text-lg font-bold text-[#102B24]">Generated Invoices</h2>
           <div className="relative w-full sm:w-80">
-            <Search className="h-4 w-4 text-[#5A645A] absolute left-3 top-2.5" />
+            <Search className="h-4 w-4 text-[#4A554E] absolute left-3 top-2.5" />
             <input
               type="text"
               value={invoiceSearch}
@@ -205,7 +205,7 @@ export function AdminBillingPage() {
                 type="button"
                 onClick={() => setInvoiceSearch('')}
                 aria-label="Clear invoice search"
-                className="absolute right-2.5 top-2.5 text-[#5A645A] hover:text-[#143D18] cursor-pointer"
+                className="absolute right-2.5 top-2.5 text-[#4A554E] hover:text-[#102B24] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -220,26 +220,26 @@ export function AdminBillingPage() {
           filteredInvoices.map((inv) => (
             <div
               key={inv.id}
-              className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 flex flex-wrap items-center justify-between gap-4"
+              className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-5 flex flex-wrap items-center justify-between gap-4"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-sm font-bold text-[#143D18]">{inv.invoice_number}</span>
+                  <span className="font-mono text-sm font-bold text-[#102B24]">{inv.invoice_number}</span>
                   <StatusBadge status={inv.status} />
                 </div>
-                <p className="font-bold text-[#143D18]">
+                <p className="font-bold text-[#102B24]">
                   {inv.profiles?.full_name} ({inv.profiles?.mobile})
                 </p>
-                <p className="text-xs text-[#5A645A]">
+                <p className="text-xs text-[#4A554E]">
                   {formatDate(inv.billing_period_start)} – {formatDate(inv.billing_period_end)} · Items:{' '}
                   {inv.invoice_items?.length || 0}
                 </p>
-                <p className="text-xs text-[#5A645A]">
+                <p className="text-xs text-[#4A554E]">
                   Prev Bal: {formatCurrency(inv.previous_balance)} · Current Bill:{' '}
                   <strong>{formatCurrency(inv.current_bill_total)}</strong> · Total Payable:{' '}
                   <strong>{formatCurrency(inv.total_payable)}</strong> · Paid:{' '}
                   {formatCurrency(inv.amount_paid)} · Current Bill Due:{' '}
-                  <strong className="text-[#1B5E20]">{formatCurrency(inv.outstanding_balance)}</strong>
+                  <strong className="text-[#173D32]">{formatCurrency(inv.outstanding_balance)}</strong>
                 </p>
               </div>
 
@@ -247,14 +247,14 @@ export function AdminBillingPage() {
                 <button
                   type="button"
                   onClick={() => generateInvoicePdf(inv, settings)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" /> PDF Invoice
                 </button>
                 <button
                   type="button"
                   onClick={() => setPreviewInvoice(inv)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-bold text-[#143D18] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-bold text-[#102B24] cursor-pointer"
                 >
                   <Printer className="h-3.5 w-3.5" /> View / Print
                 </button>
@@ -292,7 +292,7 @@ export function AdminBillingPage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-4 py-2 text-xs font-bold text-white cursor-pointer"
                 >
                   <Printer className="h-3.5 w-3.5" /> Print Invoice
                 </button>
@@ -309,9 +309,9 @@ export function AdminBillingPage() {
 
             <div className="grid sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <p className="font-bold text-[#143D18] text-sm">{previewInvoice.profiles?.full_name}</p>
-                <p className="text-[#5A645A]">Mobile: {previewInvoice.profiles?.mobile}</p>
-                <p className="text-[#5A645A]">
+                <p className="font-bold text-[#102B24] text-sm">{previewInvoice.profiles?.full_name}</p>
+                <p className="text-[#4A554E]">Mobile: {previewInvoice.profiles?.mobile}</p>
+                <p className="text-[#4A554E]">
                   {[
                     previewInvoice.profiles?.house_no,
                     previewInvoice.profiles?.street,
@@ -324,17 +324,17 @@ export function AdminBillingPage() {
                 </p>
               </div>
               <div className="sm:text-right">
-                <p className="font-mono font-bold text-sm text-[#143D18]">{previewInvoice.invoice_number}</p>
-                <p className="text-[#5A645A]">
+                <p className="font-mono font-bold text-sm text-[#102B24]">{previewInvoice.invoice_number}</p>
+                <p className="text-[#4A554E]">
                   Period: {formatDate(previewInvoice.billing_period_start)} – {formatDate(previewInvoice.billing_period_end)}
                 </p>
-                <p className="text-[#5A645A] uppercase">Status: {previewInvoice.status}</p>
+                <p className="text-[#4A554E] uppercase">Status: {previewInvoice.status}</p>
               </div>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-y border-gray-200 bg-[#FAF6EE]">
+                <thead className="border-y border-gray-200 bg-[#F8F5EC]">
                   <tr>
                     <th className="py-2 px-2">Date</th>
                     <th className="py-2 px-2">Description</th>
@@ -362,7 +362,7 @@ export function AdminBillingPage() {
               <p>Previous Balance: {formatCurrency(previewInvoice.previous_balance)}</p>
               <p>Total Payable (Prev + Current): <strong>{formatCurrency(previewInvoice.total_payable)}</strong></p>
               <p>Payments Received: {formatCurrency(previewInvoice.amount_paid)}</p>
-              <p className="text-base font-bold text-[#1B5E20]">
+              <p className="text-base font-bold text-[#173D32]">
                 Current Bill Due: {formatCurrency(previewInvoice.outstanding_balance)}
               </p>
             </div>

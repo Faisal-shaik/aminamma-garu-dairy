@@ -143,8 +143,8 @@ export function AdminCollectionsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Daily Milk Collection</h1>
-          <p className="text-xs sm:text-sm text-[#5A645A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Daily Milk Collection</h1>
+          <p className="text-xs sm:text-sm text-[#4A554E]">
             Record morning & evening milk collected from our buffaloes and cows. Automatically updates stock.
           </p>
         </div>
@@ -152,14 +152,14 @@ export function AdminCollectionsPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#143D18] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#173D32]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#102B24] cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> CSV
           </button>
           <button
             type="button"
             onClick={handleExportPdf}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> PDF
           </button>
@@ -177,9 +177,9 @@ export function AdminCollectionsPage() {
           ['This Week', `${summaries.weeklyTotal.toFixed(1)} L`],
           ['This Month', `${summaries.monthlyTotal.toFixed(1)} L`],
         ].map(([label, val]) => (
-          <div key={label} className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-3.5 min-w-0">
-            <p className="text-[11px] font-medium text-[#5A645A]">{label}</p>
-            <p className="font-display text-lg font-bold text-[#143D18] mt-0.5">{val}</p>
+          <div key={label} className="rounded-2xl bg-[#FFFFFF] border border-[#173D32]/10 p-3.5 min-w-0">
+            <p className="text-[11px] font-medium text-[#4A554E]">{label}</p>
+            <p className="font-display text-lg font-bold text-[#102B24] mt-0.5">{val}</p>
           </div>
         ))}
       </div>
@@ -187,15 +187,15 @@ export function AdminCollectionsPage() {
       {/* Add / Edit Form */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4 shadow-xs"
+        className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4 shadow-xs"
       >
-        <h2 className="font-display text-lg font-bold text-[#143D18] flex items-center gap-2">
-          <Plus className="h-5 w-5 text-[#1B5E20]" />
+        <h2 className="font-display text-lg font-bold text-[#102B24] flex items-center gap-2">
+          <Plus className="h-5 w-5 text-[#173D32]" />
           {form.id ? 'Edit Collection Record' : 'Record New Milk Collection'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">Date *</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">Date *</label>
             <input
               type="date"
               required
@@ -205,7 +205,7 @@ export function AdminCollectionsPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">Shift *</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">Shift *</label>
             <select
               value={form.shift}
               onChange={(e) => setForm((f) => ({ ...f, shift: e.target.value }))}
@@ -216,7 +216,7 @@ export function AdminCollectionsPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">Milk Type *</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">Milk Type *</label>
             <select
               value={form.milk_type}
               onChange={(e) => setForm((f) => ({ ...f, milk_type: e.target.value }))}
@@ -227,7 +227,7 @@ export function AdminCollectionsPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">Quantity (Litres) *</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">Quantity (Litres) *</label>
             <input
               type="number"
               step="0.1"
@@ -240,7 +240,7 @@ export function AdminCollectionsPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">Fat % (If tested)</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">Fat % (If tested)</label>
             <input
               type="number"
               step="0.1"
@@ -253,7 +253,7 @@ export function AdminCollectionsPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">SNF % (If tested)</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">SNF % (If tested)</label>
             <input
               type="number"
               step="0.1"
@@ -288,7 +288,7 @@ export function AdminCollectionsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-[#1B5E20] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#143D18] cursor-pointer"
+            className="rounded-xl bg-[#173D32] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#102B24] cursor-pointer"
           >
             {saving ? 'Saving...' : form.id ? 'Update Record' : 'Save Collection'}
           </button>
@@ -317,7 +317,7 @@ export function AdminCollectionsPage() {
       </form>
 
       {/* Filters & Table */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-6 space-y-4">
         <div className="flex flex-wrap items-center gap-3">
           <input
             type="date"
@@ -341,7 +341,7 @@ export function AdminCollectionsPage() {
                 setFilterDate('');
                 setFilterMilkType('all');
               }}
-              className="text-xs font-bold text-[#1B5E20] hover:underline"
+              className="text-xs font-bold text-[#173D32] hover:underline"
             >
               Clear Filters
             </button>
@@ -355,7 +355,7 @@ export function AdminCollectionsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-gray-200 text-[#5A645A]">
+              <thead className="border-b border-gray-200 text-[#4A554E]">
                 <tr>
                   <th className="py-2.5 pr-4">Date</th>
                   <th className="py-2.5 pr-4">Shift</th>
@@ -372,11 +372,11 @@ export function AdminCollectionsPage() {
                   <tr key={r.id}>
                     <td className="py-3 pr-4 font-semibold">{formatDate(r.collection_date)}</td>
                     <td className="py-3 pr-4 capitalize">{r.shift}</td>
-                    <td className="py-3 pr-4 capitalize font-semibold text-[#143D18]">{r.milk_type}</td>
-                    <td className="py-3 pr-4 font-bold text-[#1B5E20]">{Number(r.quantity_litres).toFixed(2)} L</td>
+                    <td className="py-3 pr-4 capitalize font-semibold text-[#102B24]">{r.milk_type}</td>
+                    <td className="py-3 pr-4 font-bold text-[#173D32]">{Number(r.quantity_litres).toFixed(2)} L</td>
                     <td className="py-3 pr-4">{r.fat_percentage != null ? `${r.fat_percentage}%` : 'Not tested'}</td>
                     <td className="py-3 pr-4">{r.snf_percentage != null ? `${r.snf_percentage}%` : 'Not tested'}</td>
-                    <td className="py-3 pr-4 text-xs text-[#5A645A]">{r.quality_remarks || '—'}</td>
+                    <td className="py-3 pr-4 text-xs text-[#4A554E]">{r.quality_remarks || '—'}</td>
                     <td className="py-3 text-right space-x-2 whitespace-nowrap">
                       <button
                         type="button"
@@ -393,7 +393,7 @@ export function AdminCollectionsPage() {
                             notes: r.notes || '',
                           })
                         }
-                        className="p-1.5 rounded-lg text-[#1B5E20] hover:bg-[#E6F3E6] cursor-pointer"
+                        className="p-1.5 rounded-lg text-[#173D32] hover:bg-[#DCE7D9] cursor-pointer"
                       >
                         <Edit2 className="h-4 w-4" />
                       </button>

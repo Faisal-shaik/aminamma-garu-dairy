@@ -308,8 +308,8 @@ export function AdminReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 no-print">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Dairy Reports Center</h1>
-          <p className="text-xs sm:text-sm text-[#5A645A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Dairy Reports Center</h1>
+          <p className="text-xs sm:text-sm text-[#4A554E]">
             All 16 operational & financial reports powered by live database records.
           </p>
         </div>
@@ -317,7 +317,7 @@ export function AdminReportsPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#143D18] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#173D32]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#102B24] cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" /> Print
           </button>
@@ -325,7 +325,7 @@ export function AdminReportsPage() {
             type="button"
             disabled={loading || rows.length === 0}
             onClick={() => exportRowsToCsv(`${reportType}-${endDate}.csv`, headers, rows)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#143D18] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#173D32]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#102B24] disabled:opacity-50 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> Export CSV
           </button>
@@ -341,7 +341,7 @@ export function AdminReportsPage() {
                 `${reportType}-${endDate}.pdf`
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> Export PDF
           </button>
@@ -349,7 +349,7 @@ export function AdminReportsPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
         <div className="sm:col-span-2">
           <label className="block text-xs font-semibold mb-1">Report Type</label>
           <select
@@ -419,8 +419,8 @@ export function AdminReportsPage() {
       </div>
 
       {/* Report Table */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6">
-        <h2 className="font-display text-lg font-bold text-[#143D18] mb-4">{currentLabel}</h2>
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-6">
+        <h2 className="font-display text-lg font-bold text-[#102B24] mb-4">{currentLabel}</h2>
         {loading ? (
           <LoadingSpinner />
         ) : rows.length === 0 ? (
@@ -428,7 +428,7 @@ export function AdminReportsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-gray-200 text-[#5A645A]">
+              <thead className="border-b border-gray-200 text-[#4A554E]">
                 <tr>
                   {headers.map((h) => (
                     <th key={h} className="py-2 pr-4">{h}</th>

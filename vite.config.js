@@ -8,16 +8,24 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'googlee5c891f29586edbc.html'],
+      registerType: 'prompt',
+      includeAssets: [
+        'favicon.svg',
+        'icons/icon-192x192.png',
+        'icons/icon-512x512.png',
+        'googlee5c891f29586edbc.html',
+      ],
       manifest: {
+        id: '/',
         name: 'Aminamma Gari Dairy',
         short_name: 'Aminamma Dairy',
-        description: 'Pure Freshness, Straight from Our Farm to Your Home. Fresh Buffalo & Cow Milk Delivery and Dairy Management.',
-        theme_color: '#1B5E20',
-        background_color: '#FAF6EE',
+        description:
+          'Pure Freshness, Straight from Our Farm to Your Home. Fresh Buffalo & Cow Milk Delivery and Dairy Management.',
+        theme_color: '#173D32',
+        background_color: '#F8F5EC',
         display: 'standalone',
         orientation: 'portrait',
+        categories: ['food', 'shopping'],
         scope: '/',
         start_url: '/',
         icons: [
@@ -48,8 +56,11 @@ export default defineConfig({
         ],
       },
       workbox: {
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        cleanupOutdatedCaches: true,
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
+        globIgnores: ['images/**'],
+        navigateFallback: '/index.html',
         navigateFallbackDenylist: [
           /^\/robots\.txt$/,
           /^\/sitemap\.xml$/,
@@ -57,14 +68,28 @@ export default defineConfig({
         ],
         runtimeCaching: [
           {
+            urlPattern: ({ url, request }) =>
+              request.destination === 'image' && url.pathname.startsWith('/images/'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'dairy-local-images-v1',
+              expiration: {
+                maxEntries: 25,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             urlPattern: /^https:\/\/.*\.supabase\.co\/storage\/v1\/object\/public\/.*/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'dairy-media-cache',
+              cacheName: 'dairy-media-cache-v1',
               expiration: {
                 maxEntries: 60,
                 maxAgeSeconds: 60 * 60 * 24 * 7,
               },
+              cacheableResponse: { statuses: [0, 200] },
             },
           },
         ],

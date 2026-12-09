@@ -73,10 +73,10 @@ export function DairySettingsProvider({ children }) {
   const [settings, setSettings] = useState(defaultSettings);
   const [loading, setLoading] = useState(true);
 
-  const loadSettings = useCallback(async () => {
+  const loadSettings = useCallback(async ({ silent = false } = {}) => {
     if (!isSupabaseConfigured || !supabase) {
-      setLoading(false);
-      return;
+      if (!silent) setLoading(false);
+      return null;
     }
     try {
       let isAuthenticated = false;
@@ -108,13 +108,16 @@ export function DairySettingsProvider({ children }) {
         } catch {
           // Safe fallback if dairy_settings.social_links migration is not yet applied
         }
-        setSettings({ ...defaultSettings, ...data, social_links: mergedLinks });
+        const merged = { ...defaultSettings, ...data, social_links: mergedLinks };
+        setSettings(merged);
+        return merged;
       }
     } catch (err) {
       console.error('Failed to load dairy settings:', err);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
+    return null;
   }, []);
 
   useEffect(() => {

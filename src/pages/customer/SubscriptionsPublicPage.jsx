@@ -167,8 +167,8 @@ export function SubscriptionsPublicPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
-      <div className="rounded-3xl bg-[#143D18] text-white p-5 sm:p-8 lg:p-10 space-y-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6C945] px-3 py-1 text-xs font-bold text-[#143D18]">
+      <div className="rounded-3xl bg-[#102B24] text-white p-5 sm:p-8 lg:p-10 space-y-3">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B8754B] px-3 py-1 text-xs font-bold text-white">
           <CalendarSync className="h-3.5 w-3.5 shrink-0" />
           Daily, Weekly & Monthly Milk Subscriptions
         </span>
@@ -184,9 +184,9 @@ export function SubscriptionsPublicPage() {
       <div className="grid lg:grid-cols-3 gap-6 items-start">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-2 rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-8 space-y-5 shadow-xs min-w-0"
+          className="lg:col-span-2 rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-8 space-y-5 shadow-xs min-w-0"
         >
-          <h2 className="font-display text-xl font-bold text-[#143D18]">Configure Your Plan</h2>
+          <h2 className="font-display text-xl font-bold text-[#102B24]">Configure Your Plan</h2>
 
           {catalogError && (
             <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-800 flex items-center justify-between gap-3">
@@ -203,7 +203,7 @@ export function SubscriptionsPublicPage() {
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Milk Type</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Milk Type</label>
               <select
                 value={milkType}
                 onChange={(e) => {
@@ -220,7 +220,7 @@ export function SubscriptionsPublicPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Frequency</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Frequency</label>
               <select
                 value={frequency}
                 onChange={(e) => setFrequency(e.target.value)}
@@ -235,7 +235,7 @@ export function SubscriptionsPublicPage() {
 
           {frequency === 'weekly' && (
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-2">
+              <label className="block text-xs font-semibold text-[#102B24] mb-2">
                 Select Weekly Delivery Days
               </label>
               <div className="flex flex-wrap gap-2">
@@ -254,8 +254,8 @@ export function SubscriptionsPublicPage() {
                       }
                       className={`rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer ${
                         selected
-                          ? 'bg-[#1B5E20] text-white'
-                          : 'bg-[#FAF6EE] text-[#143D18] border border-[#1B5E20]/15'
+                          ? 'bg-[#173D32] text-white'
+                          : 'bg-[#F8F5EC] text-[#102B24] border border-[#173D32]/15'
                       }`}
                     >
                       {day.label}
@@ -267,7 +267,7 @@ export function SubscriptionsPublicPage() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-2">Quantity per Delivery</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-2">Quantity per Delivery</label>
             <div className="flex flex-wrap gap-2">
               {QTY_OPTIONS.map((q) => (
                 <button
@@ -279,8 +279,8 @@ export function SubscriptionsPublicPage() {
                   }}
                   className={`rounded-xl px-4 py-2 text-xs font-bold cursor-pointer ${
                     !customQty && dailyQuantity === q
-                      ? 'bg-[#1B5E20] text-white'
-                      : 'bg-[#FAF6EE] text-[#143D18] border border-[#1B5E20]/15'
+                      ? 'bg-[#173D32] text-white'
+                      : 'bg-[#F8F5EC] text-[#102B24] border border-[#173D32]/15'
                   }`}
                 >
                   {formatQuantity(q, 'litre')}
@@ -301,7 +301,7 @@ export function SubscriptionsPublicPage() {
 
           <div className="grid sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Delivery Shift</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Delivery Shift</label>
               <select
                 value={shift}
                 onChange={(e) => setShift(e.target.value)}
@@ -313,7 +313,7 @@ export function SubscriptionsPublicPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Start Date</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Start Date</label>
               <input
                 type="date"
                 value={startDate}
@@ -323,7 +323,7 @@ export function SubscriptionsPublicPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">End Date (Optional)</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">End Date (Optional)</label>
               <input
                 type="date"
                 value={endDate}
@@ -336,7 +336,7 @@ export function SubscriptionsPublicPage() {
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Delivery Address *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Delivery Address *</label>
               <textarea
                 rows={2}
                 required
@@ -347,7 +347,7 @@ export function SubscriptionsPublicPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Area / Route Name</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Area / Route Name</label>
               <input
                 type="text"
                 value={areaName}
@@ -357,7 +357,7 @@ export function SubscriptionsPublicPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Delivery Notes</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Delivery Notes</label>
               <input
                 type="text"
                 value={notes}
@@ -371,51 +371,51 @@ export function SubscriptionsPublicPage() {
           <button
             type="submit"
             disabled={submitting || loadingProducts || (user && !selectedProduct)}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1B5E20] py-3.5 text-sm font-bold text-white hover:bg-[#143D18] transition disabled:opacity-55 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#173D32] py-3.5 text-sm font-bold text-white hover:bg-[#102B24] transition disabled:opacity-55 cursor-pointer"
           >
             {user ? (submitting ? 'Submitting Request...' : 'Start Milk Subscription') : 'Sign In to Subscribe'}
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
 
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4 shadow-xs">
-          <h3 className="font-display text-lg font-bold text-[#143D18]">Plan Summary</h3>
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-6 space-y-4 shadow-xs">
+          <h3 className="font-display text-lg font-bold text-[#102B24]">Plan Summary</h3>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-[#5A645A]">Milk Type</span>
+              <span className="text-[#4A554E]">Milk Type</span>
               <span className="font-bold capitalize">{milkType} Milk</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#5A645A]">Current Rate / L</span>
+              <span className="text-[#4A554E]">Current Rate / L</span>
               <span className="font-bold">{unitPrice > 0 ? formatCurrency(unitPrice) : 'Set in Admin'}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#5A645A]">Qty / Shift</span>
+              <span className="text-[#4A554E]">Qty / Shift</span>
               <span className="font-bold">{formatQuantity(effectiveQty, 'litre')}</span>
             </div>
             <div className="flex justify-between pt-2 border-t border-gray-100">
-              <span className="font-semibold text-[#143D18]">Est. Cost / Delivery</span>
-              <span className="font-bold text-[#1B5E20]">
+              <span className="font-semibold text-[#102B24]">Est. Cost / Delivery</span>
+              <span className="font-bold text-[#173D32]">
                 {unitPrice > 0 ? formatCurrency(perDeliveryCost) : '—'}
               </span>
             </div>
           </div>
 
-          <ul className="space-y-2 pt-3 border-t border-gray-100 text-xs text-[#5A645A]">
+          <ul className="space-y-2 pt-3 border-t border-gray-100 text-xs text-[#4A554E]">
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#1B5E20] shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#173D32] shrink-0" />
               Zero subscription or membership fees — pay only for delivered milk.
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#1B5E20] shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#173D32] shrink-0" />
               Skipped or cancelled days are never billed.
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#1B5E20] shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#173D32] shrink-0" />
               Pause or resume anytime from your Customer Account.
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="h-4 w-4 text-[#1B5E20] shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#173D32] shrink-0" />
               Download monthly PDF statements anytime.
             </li>
           </ul>
@@ -423,7 +423,7 @@ export function SubscriptionsPublicPage() {
           {!user && (
             <Link
               to="/register"
-              className="block text-center rounded-xl border border-[#1B5E20] py-2.5 text-xs font-bold text-[#1B5E20] hover:bg-[#E6F3E6]"
+              className="block text-center rounded-xl border border-[#173D32] py-2.5 text-xs font-bold text-[#173D32] hover:bg-[#DCE7D9]"
             >
               New Customer? Register Free
             </Link>

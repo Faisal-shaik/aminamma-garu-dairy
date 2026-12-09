@@ -94,8 +94,8 @@ export function AdminInventoryPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Milk & Product Inventory</h1>
-          <p className="text-xs sm:text-sm text-[#5A645A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Milk & Product Inventory</h1>
+          <p className="text-xs sm:text-sm text-[#4A554E]">
             Track collected milk, subscription allocations, online order allocations, wastage & remaining stock.
           </p>
         </div>
@@ -103,7 +103,7 @@ export function AdminInventoryPage() {
           type="date"
           value={selectedDate}
           onChange={(e) => setSelectedDate(e.target.value)}
-          className="rounded-xl border border-[#1B5E20]/20 bg-white px-3.5 py-2 text-sm font-semibold"
+          className="rounded-xl border border-[#173D32]/20 bg-white px-3.5 py-2 text-sm font-semibold"
         />
       </div>
 
@@ -114,9 +114,9 @@ export function AdminInventoryPage() {
           ['Cow Milk', dailySummary.cow, 'litre'],
           ['Other Dairy Products', dailySummary.other, 'unit'],
         ].map(([title, data, unit]) => (
-          <div key={title} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 space-y-3 shadow-xs">
+          <div key={title} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-5 space-y-3 shadow-xs">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-[#143D18]">{title}</h2>
+              <h2 className="font-display text-lg font-bold text-[#102B24]">{title}</h2>
               {data.liveProductStock <= 10 && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
                   <AlertTriangle className="h-3 w-3" /> Low Stock
@@ -125,24 +125,24 @@ export function AdminInventoryPage() {
             </div>
             <div className="space-y-1.5 text-xs sm:text-sm">
               <div className="flex justify-between">
-                <span className="text-[#5A645A]">Collected ({formatDate(selectedDate)})</span>
+                <span className="text-[#4A554E]">Collected ({formatDate(selectedDate)})</span>
                 <span className="font-semibold">{data.collected.toFixed(2)} {unit}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5A645A]">Allocated to Subscriptions</span>
+                <span className="text-[#4A554E]">Allocated to Subscriptions</span>
                 <span className="font-semibold text-amber-700">-{data.subAlloc.toFixed(2)} {unit}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5A645A]">Allocated to Online Orders</span>
+                <span className="text-[#4A554E]">Allocated to Online Orders</span>
                 <span className="font-semibold text-sky-700">-{data.ordAlloc.toFixed(2)} {unit}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5A645A]">Wastage</span>
+                <span className="text-[#4A554E]">Wastage</span>
                 <span className="font-semibold text-red-600">-{data.wastage.toFixed(2)} {unit}</span>
               </div>
               <div className="flex justify-between pt-2 border-t border-gray-100 font-bold text-base">
-                <span className="text-[#143D18]">Remaining Live Stock</span>
-                <span className="text-[#1B5E20]">{data.liveProductStock.toFixed(2)} {unit}</span>
+                <span className="text-[#102B24]">Remaining Live Stock</span>
+                <span className="text-[#173D32]">{data.liveProductStock.toFixed(2)} {unit}</span>
               </div>
             </div>
           </div>
@@ -152,10 +152,10 @@ export function AdminInventoryPage() {
       {/* Record Wastage / Adjustment */}
       <form
         onSubmit={handleAdjustment}
-        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4"
+        className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4"
       >
-        <h2 className="font-display text-lg font-bold text-[#143D18] flex items-center gap-2">
-          <PlusCircle className="h-5 w-5 text-[#1B5E20]" />
+        <h2 className="font-display text-lg font-bold text-[#102B24] flex items-center gap-2">
+          <PlusCircle className="h-5 w-5 text-[#173D32]" />
           Record Milk Wastage or Stock Adjustment
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -233,15 +233,15 @@ export function AdminInventoryPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-xl bg-[#1B5E20] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#143D18] disabled:opacity-55 cursor-pointer"
+          className="rounded-xl bg-[#173D32] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#102B24] disabled:opacity-55 cursor-pointer"
         >
           {submitting ? 'Applying...' : 'Apply Stock Movement'}
         </button>
       </form>
 
       {/* Movement Log */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6">
-        <h2 className="font-display text-lg font-bold text-[#143D18] mb-4">Inventory Audit Movements</h2>
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6">
+        <h2 className="font-display text-lg font-bold text-[#102B24] mb-4">Inventory Audit Movements</h2>
         {loading ? (
           <LoadingSpinner />
         ) : movements.length === 0 ? (
@@ -249,7 +249,7 @@ export function AdminInventoryPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-gray-200 text-[#5A645A]">
+              <thead className="border-b border-gray-200 text-[#4A554E]">
                 <tr>
                   <th className="py-2 pr-4">Date</th>
                   <th className="py-2 pr-4">Shift</th>
@@ -274,7 +274,7 @@ export function AdminInventoryPage() {
                       {Number(m.quantity_change) >= 0 ? '+' : ''}
                       {formatQuantity(m.quantity_change, m.products?.unit_type || 'litre')}
                     </td>
-                    <td className="py-2.5 text-xs text-[#5A645A]">{m.notes || '—'}</td>
+                    <td className="py-2.5 text-xs text-[#4A554E]">{m.notes || '—'}</td>
                   </tr>
                 ))}
               </tbody>

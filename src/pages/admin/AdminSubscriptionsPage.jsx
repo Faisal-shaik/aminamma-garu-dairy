@@ -177,8 +177,8 @@ export function AdminSubscriptionsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Milk Subscriptions</h1>
-          <p className="text-xs sm:text-sm text-[#5A645A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Milk Subscriptions</h1>
+          <p className="text-xs sm:text-sm text-[#4A554E]">
             Approve customer requests, pause/resume plans, and generate daily route deliveries.
           </p>
         </div>
@@ -187,7 +187,7 @@ export function AdminSubscriptionsPage() {
             type="button"
             onClick={handleGenerateToday}
             disabled={generating}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F6C945] px-4 py-2 text-xs font-bold text-[#143D18] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#B8754B] px-4 py-2 text-xs font-bold text-white hover:bg-[#9E603A] cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${generating ? 'animate-spin' : ''}`} />
             Generate Today's Deliveries
@@ -195,7 +195,7 @@ export function AdminSubscriptionsPage() {
           <button
             type="button"
             onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-4 py-2 text-xs font-bold text-white cursor-pointer"
           >
             <Plus className="h-4 w-4" /> Create Subscription
           </button>
@@ -203,8 +203,8 @@ export function AdminSubscriptionsPage() {
       </div>
 
       {showCreate && (
-        <form onSubmit={handleCreate} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/15 p-6 space-y-4">
-          <h2 className="font-display text-lg font-bold text-[#143D18]">Create Customer Subscription</h2>
+        <form onSubmit={handleCreate} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/15 p-6 space-y-4">
+          <h2 className="font-display text-lg font-bold text-[#102B24]">Create Customer Subscription</h2>
           <div className="grid sm:grid-cols-3 gap-3">
             <div>
               <CustomerSearchSelect
@@ -328,7 +328,7 @@ export function AdminSubscriptionsPage() {
           <button
             type="submit"
             disabled={creating}
-            className="rounded-xl bg-[#1B5E20] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
+            className="rounded-xl bg-[#173D32] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
           >
             {creating ? 'Activating...' : 'Activate Subscription'}
           </button>
@@ -345,8 +345,8 @@ export function AdminSubscriptionsPage() {
               onClick={() => setStatusFilter(st)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold capitalize cursor-pointer ${
                 statusFilter === st
-                  ? 'bg-[#1B5E20] text-white'
-                  : 'bg-white border border-[#1B5E20]/15 text-[#143D18]'
+                  ? 'bg-[#173D32] text-white'
+                  : 'bg-white border border-[#173D32]/15 text-[#102B24]'
               }`}
             >
               {st.replace('_', ' ')}
@@ -354,7 +354,7 @@ export function AdminSubscriptionsPage() {
           ))}
         </div>
         <div className="relative w-full sm:w-72">
-          <Search className="h-4 w-4 text-[#5A645A] absolute left-3 top-2.5" />
+          <Search className="h-4 w-4 text-[#4A554E] absolute left-3 top-2.5" />
           <input
             type="text"
             value={subSearch}
@@ -368,7 +368,7 @@ export function AdminSubscriptionsPage() {
               type="button"
               onClick={() => setSubSearch('')}
               aria-label="Clear subscription search"
-              className="absolute right-2.5 top-2.5 text-[#5A645A] hover:text-[#143D18] cursor-pointer"
+              className="absolute right-2.5 top-2.5 text-[#4A554E] hover:text-[#102B24] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -383,19 +383,19 @@ export function AdminSubscriptionsPage() {
       ) : (
         <div className="space-y-3">
           {filteredSubs.map((sub) => (
-            <div key={sub.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div key={sub.id} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1 min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-[#2E7D32]">{sub.subscription_code}</span>
+                  <span className="font-mono text-xs font-bold text-[#173D32]">{sub.subscription_code}</span>
                   <StatusBadge status={sub.status} />
                 </div>
-                <p className="font-display font-bold text-[#143D18]">
+                <p className="font-display font-bold text-[#102B24]">
                   {sub.profiles?.full_name} ({sub.profiles?.mobile})
                 </p>
-                <p className="text-xs text-[#5A645A] capitalize">
+                <p className="text-xs text-[#4A554E] capitalize">
                   {sub.milk_type} Milk · {formatQuantity(sub.daily_quantity, 'litre')} · {sub.delivery_shift} shift · {sub.frequency} · Since {formatDate(sub.start_date)}
                 </p>
-                <p className="text-xs text-[#5A645A]">Address: {sub.delivery_address}</p>
+                <p className="text-xs text-[#4A554E]">Address: {sub.delivery_address}</p>
                 {sub.status === 'active' && sub.paused_from && (
                   <p className="text-xs font-semibold text-amber-800">
                     Scheduled Pause: {formatDate(sub.paused_from)}
@@ -415,7 +415,7 @@ export function AdminSubscriptionsPage() {
                     type="button"
                     disabled={actingId === sub.id}
                     onClick={() => handleAction(sub.id, 'approve')}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#1B5E20] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-xl bg-[#173D32] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
                   >
                     <Check className="h-3.5 w-3.5" /> Approve
                   </button>
@@ -435,7 +435,7 @@ export function AdminSubscriptionsPage() {
                     type="button"
                     disabled={actingId === sub.id}
                     onClick={() => handleAction(sub.id, 'resume')}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#1B5E20] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-xl bg-[#173D32] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 cursor-pointer"
                   >
                     <Play className="h-3.5 w-3.5" /> Resume
                   </button>
@@ -453,7 +453,7 @@ export function AdminSubscriptionsPage() {
                 <button
                   type="button"
                   onClick={() => openHistory(sub)}
-                  className="inline-flex items-center gap-1 rounded-xl border border-gray-200 px-3 py-1.5 text-xs font-semibold text-[#143D18] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-xl border border-gray-200 px-3 py-1.5 text-xs font-semibold text-[#102B24] cursor-pointer"
                 >
                   <History className="h-3.5 w-3.5" /> History
                 </button>
@@ -480,26 +480,26 @@ export function AdminSubscriptionsPage() {
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display text-lg font-bold text-[#143D18] min-w-0 break-all">
+              <h3 className="font-display text-lg font-bold text-[#102B24] min-w-0 break-all">
                 History: {historyModal.sub.subscription_code}
               </h3>
               <button
                 type="button"
                 onClick={() => setHistoryModal(null)}
-                className="px-3 py-1.5 rounded-xl hover:bg-gray-100 text-xs font-bold text-[#5A645A] shrink-0 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl hover:bg-gray-100 text-xs font-bold text-[#4A554E] shrink-0 cursor-pointer"
               >
                 Close
               </button>
             </div>
             {historyModal.list.length === 0 ? (
-              <p className="text-xs text-[#5A645A]">No changes recorded yet.</p>
+              <p className="text-xs text-[#4A554E]">No changes recorded yet.</p>
             ) : (
               <div className="space-y-2 max-h-72 overflow-y-auto">
                 {historyModal.list.map((h) => (
-                  <div key={h.id} className="rounded-xl bg-[#FAF6EE] p-3 text-xs">
-                    <p className="font-bold text-[#143D18] capitalize">{h.change_type.replace(/_/g, ' ')}</p>
-                    <p className="text-[#5A645A]">Effective: {formatDate(h.effective_date)}</p>
-                    {h.notes && <p className="text-[#5A645A] mt-0.5">{h.notes}</p>}
+                  <div key={h.id} className="rounded-xl bg-[#F8F5EC] p-3 text-xs">
+                    <p className="font-bold text-[#102B24] capitalize">{h.change_type.replace(/_/g, ' ')}</p>
+                    <p className="text-[#4A554E]">Effective: {formatDate(h.effective_date)}</p>
+                    {h.notes && <p className="text-[#4A554E] mt-0.5">{h.notes}</p>}
                   </div>
                 ))}
               </div>

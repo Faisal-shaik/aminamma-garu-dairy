@@ -292,10 +292,10 @@ export function AdminSettingsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Dairy Settings</h1>
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Dairy Settings</h1>
 
-      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-[#143D18]">Delivery, Pricing & Storefront Controls</h2>
+      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4">
+        <h2 className="font-display text-lg font-bold text-[#102B24]">Delivery, Pricing & Storefront Controls</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold mb-1">Default Delivery Charge (₹)</label>
@@ -359,7 +359,7 @@ export function AdminSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#1B5E20] px-6 py-2.5 text-sm font-bold text-white cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#173D32] px-6 py-2.5 text-sm font-bold text-white cursor-pointer"
         >
           <Save className="h-4 w-4" />
           {saving ? 'Saving...' : 'Save Settings'}
@@ -367,18 +367,18 @@ export function AdminSettingsPage() {
       </form>
 
       {/* Server-side Subscription Delivery Generation */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-3">
-        <h2 className="font-display text-lg font-bold text-[#143D18]">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-3">
+        <h2 className="font-display text-lg font-bold text-[#102B24]">
           Server-Side Subscription Delivery Scheduler
         </h2>
-        <p className="text-xs sm:text-sm text-[#5A645A] leading-relaxed">
-          Daily deliveries are generated via the idempotent <code className="bg-[#FAF6EE] px-1.5 py-0.5 rounded break-all">generate_daily_deliveries</code> PostgreSQL RPC and the <code className="bg-[#FAF6EE] px-1.5 py-0.5 rounded break-all">supabase/functions/generate-daily-deliveries</code> Edge Function (schedule via Supabase Cron / pg_cron so it runs automatically without any user browser open).
+        <p className="text-xs sm:text-sm text-[#4A554E] leading-relaxed">
+          Daily deliveries are generated via the idempotent <code className="bg-[#F8F5EC] px-1.5 py-0.5 rounded break-all">generate_daily_deliveries</code> PostgreSQL RPC and the <code className="bg-[#F8F5EC] px-1.5 py-0.5 rounded break-all">supabase/functions/generate-daily-deliveries</code> Edge Function (schedule via Supabase Cron / pg_cron so it runs automatically without any user browser open).
         </p>
         <button
           type="button"
           onClick={handleRunSubscriptionSync}
           disabled={runningCron}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#F6C945] px-5 py-2.5 text-xs font-bold text-[#143D18] cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#B8754B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#9E603A] cursor-pointer"
         >
           <RefreshCw className={`h-4 w-4 ${runningCron ? 'animate-spin' : ''}`} />
           Run Idempotent Sync for Today
@@ -389,48 +389,48 @@ export function AdminSettingsPage() {
       <AdminSocialLinksSection />
 
       {/* Admin Account Settings */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold text-[#143D18]">Admin Account Settings</h2>
-            <p className="text-xs sm:text-sm text-[#5A645A] mt-0.5">
+            <h2 className="font-display text-lg font-bold text-[#102B24]">Admin Account Settings</h2>
+            <p className="text-xs sm:text-sm text-[#4A554E] mt-0.5">
               Securely update the Supabase Auth login email for your active administrator account.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F3E6] px-3 py-1 text-xs font-semibold text-[#143D18]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#1B5E20]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE7D9] px-3 py-1 text-xs font-semibold text-[#102B24]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#173D32]" />
             {adminAuthCheck.authorized ? 'Active Administrator' : 'Restricted'}
           </span>
         </div>
 
-        <div className="rounded-2xl bg-[#FAF6EE] border border-[#1B5E20]/10 p-4 space-y-2">
-          <label htmlFor="current-admin-email" className="block text-xs font-semibold text-[#143D18]">
+        <div className="rounded-2xl bg-[#F8F5EC] border border-[#173D32]/10 p-4 space-y-2">
+          <label htmlFor="current-admin-email" className="block text-xs font-semibold text-[#102B24]">
             Current Login Email (Authenticated Session)
           </label>
           <div className="flex flex-col sm:flex-row sm:items-center gap-2">
             <div className="relative flex-1">
-              <Mail className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-2.5" />
+              <Mail className="h-4 w-4 text-[#4A554E] absolute left-3.5 top-2.5" />
               <input
                 id="current-admin-email"
                 type="email"
                 readOnly
                 value={currentAuthEmail || 'Not available'}
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 pl-10 pr-4 py-2 text-sm font-medium text-[#143D18] cursor-not-allowed"
+                className="w-full rounded-xl border border-gray-200 bg-gray-50 pl-10 pr-4 py-2 text-sm font-medium text-[#102B24] cursor-not-allowed"
               />
             </div>
             <button
               type="button"
               onClick={handleRefreshEmailStatus}
               disabled={refreshingEmailState}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#143D18] hover:bg-[#E6F3E6]/50 disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#173D32]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#102B24] hover:bg-[#DCE7D9]/50 disabled:opacity-60 cursor-pointer"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${refreshingEmailState ? 'animate-spin' : ''}`} />
               {refreshingEmailState ? 'Checking...' : 'Refresh Status'}
             </button>
           </div>
-          <p className="text-[11px] text-[#5A645A]">
+          <p className="text-[11px] text-[#4A554E]">
             Profile synchronization:{' '}
-            <strong className="text-[#143D18]">
+            <strong className="text-[#102B24]">
               {isProfileEmailSynced
                 ? 'Matched with authenticated login email'
                 : 'Will synchronize automatically once Auth email is verified'}
@@ -511,13 +511,13 @@ export function AdminSettingsPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[11px] text-[#5A645A]">
+            <p className="text-[11px] text-[#4A554E]">
               Requires email confirmation. Admin role, UUID, orders, customers, and billing records remain unchanged.
             </p>
             <button
               type="submit"
               disabled={!adminAuthCheck.authorized || updatingEmail}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1B5E20] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#143D18] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#173D32] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#102B24] disabled:opacity-60 cursor-pointer"
             >
               <Mail className="h-4 w-4" />
               {updatingEmail ? 'Sending Verification...' : 'Change Email'}

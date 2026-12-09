@@ -50,18 +50,18 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#143D18] flex items-center justify-center px-4 py-8 sm:py-12">
-      <div className="w-full max-w-md rounded-3xl bg-[#FFFDF8] p-5 sm:p-8 shadow-2xl border border-[#F6C945]/30">
+    <div className="min-h-screen bg-[#102B24] flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-md rounded-3xl bg-[#FFFFFF] p-5 sm:p-8 shadow-2xl border border-[#B8754B]/35">
         <div className="text-center mb-6">
           <div className="flex justify-center mb-3">
             <BrandLogo size="md" />
           </div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F3E6] px-3 py-1 text-xs font-bold text-[#143D18] mb-2">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#1B5E20]" />
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE7D9] px-3 py-1 text-xs font-bold text-[#102B24] mb-2">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#173D32]" />
             Protected Admin Portal
           </div>
-          <h1 className="font-display text-2xl font-bold text-[#143D18]">Administrator Sign In</h1>
-          <p className="text-xs text-[#5A645A] mt-1">
+          <h1 className="font-display text-2xl font-bold text-[#102B24]">Administrator Sign In</h1>
+          <p className="text-xs text-[#4A554E] mt-1">
             Manage milk collection, inventory, deliveries, subscriptions & billing.
           </p>
         </div>
@@ -79,31 +79,31 @@ export function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">Admin Email</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">Admin Email</label>
             <div className="relative">
-              <Mail className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-3" />
+              <Mail className="h-4 w-4 text-[#4A554E] absolute left-3.5 top-3" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@yourdomain.com"
-                className="w-full rounded-xl border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#173D32] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">Password</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">Password</label>
             <div className="relative">
-              <Lock className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-3" />
+              <Lock className="h-4 w-4 text-[#4A554E] absolute left-3.5 top-3" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#173D32] focus:outline-none"
               />
             </div>
           </div>
@@ -111,17 +111,17 @@ export function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-[#1B5E20] py-3 text-sm font-bold text-white hover:bg-[#143D18] transition disabled:opacity-60 cursor-pointer"
+            className="w-full rounded-xl bg-[#173D32] py-3 text-sm font-bold text-white hover:bg-[#102B24] transition disabled:opacity-60 cursor-pointer"
           >
             {submitting ? 'Authenticating...' : 'Sign In to Admin Portal'}
           </button>
         </form>
 
         <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-          <Link to="/forgot-password" className="font-semibold text-[#2E7D32] hover:underline">
+          <Link to="/forgot-password" className="font-semibold text-[#173D32] hover:underline">
             Reset Password
           </Link>
-          <Link to="/" className="font-semibold text-[#5A645A] hover:text-[#143D18]">
+          <Link to="/" className="font-semibold text-[#4A554E] hover:text-[#102B24]">
             ← Back to Storefront
           </Link>
         </div>

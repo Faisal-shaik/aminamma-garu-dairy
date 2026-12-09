@@ -1,11 +1,13 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useDairySettings } from './DairySettingsContext';
+import { detectCartLiveChanges } from '../utils/liveSyncHelpers';
 
 const CartContext = createContext(null);
 const CART_STORAGE_KEY = 'agd_cart_v1';
 
 export function CartProvider({ children }) {
   const { settings } = useDairySettings();
+  const [priceUpdateNotice, setPriceUpdateNotice] = useState(null);
 
   const [items, setItems] = useState(() => {
     try {
@@ -114,35 +116,33 @@ export function CartProvider({ children }) {
 
   const clearCart = useCallback(() => {
     setItems([]);
+    setPriceUpdateNotice(null);
+  }, []);
+
+  const dismissPriceUpdateNotice = useCallback(() => {
+    setPriceUpdateNotice(null);
   }, []);
 
   // Sync live product pricing, bounds & availability into cart items when fetched
   const syncWithLiveProducts = useCallback((liveProducts) => {
-    if (!Array.isArray(liveProducts)) return;
-    const map = new Map(liveProducts.map((p) => [p.id, p]));
-    setItems((prev) =>
-      prev.map((item) => {
-        const live = map.get(item.product_id);
-        if (!live) {
-          return {
-            ...item,
-            is_available: false,
-            available_stock: 0,
-          };
-        }
-        return {
-          ...item,
-          name: live.name,
-          name_te: live.name_te,
-          price_per_unit: Number(live.price_per_unit),
-          available_stock: Number(live.available_stock),
-          is_available: live.is_available,
-          image_url: live.image_url,
-          min_quantity: Number(live.min_quantity || 0.25),
-          max_quantity: Number(live.max_quantity || 20),
-        };
-      })
-    );
+    if (!Array.isArray(liveProducts)) return { priceChanges: [], availabilityChanges: [] };
+    let detected = { priceChanges: [], availabilityChanges: [] };
+    setItems((prev) => {
+      const res = detectCartLiveChanges(prev, liveProducts);
+      detected = {
+        priceChanges: res.priceChanges,
+        availabilityChanges: res.availabilityChanges,
+      };
+      if (res.priceChanges.length > 0 || res.availabilityChanges.length > 0) {
+        setPriceUpdateNotice({
+          priceChanges: res.priceChanges,
+          availabilityChanges: res.availabilityChanges,
+          updatedAt: Date.now(),
+        });
+      }
+      return res.nextItems;
+    });
+    return detected;
   }, []);
 
   const subtotal = items.reduce(
@@ -174,6 +174,8 @@ export function CartProvider({ children }) {
         removeItem,
         clearCart,
         syncWithLiveProducts,
+        priceUpdateNotice,
+        dismissPriceUpdateNotice,
       }}
     >
       {children}

@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, MapPin, Navigation, ShieldCheck, Copy, AlertTriangle, MessageCircle, Smartphone } from 'lucide-react';
+import { CheckCircle2, MapPin, Navigation, ShieldCheck, Copy, AlertTriangle, MessageCircle, Smartphone, RefreshCw } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { useLiveSync } from '../../context/LiveSyncContext';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDairySettings } from '../../context/DairySettingsContext';
 import { placeOrder } from '../../services/orderService';
-import { getProducts } from '../../services/catalogService';
 import { getCustomerAddresses } from '../../services/financeService';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { formatCurrency, formatQuantity, formatDbError, isSafeHttpUrl, buildWhatsAppUrl } from '../../utils/formatters';
@@ -49,7 +49,8 @@ const checkoutSchema = z.object({
 });
 
 export function CheckoutPage() {
-  const { items, subtotal, deliveryCharge, total, clearCart, syncWithLiveProducts } = useCart();
+  const { items, subtotal, deliveryCharge, total, clearCart, syncWithLiveProducts, priceUpdateNotice, dismissPriceUpdateNotice } = useCart();
+  const { refreshStorefrontData } = useLiveSync();
   const { profile, isActive } = useAuth();
   const { toast } = useToast();
   const { t } = useLanguage();
@@ -94,15 +95,15 @@ export function CheckoutPage() {
 
   useEffect(() => {
     let active = true;
-    getProducts()
-      .then((live) => {
-        if (active) syncWithLiveProducts(live);
-      })
-      .catch(() => {});
+    refreshStorefrontData({ silent: true }).then((data) => {
+      if (active && Array.isArray(data?.products)) {
+        syncWithLiveProducts(data.products);
+      }
+    });
     return () => {
       active = false;
     };
-  }, [syncWithLiveProducts]);
+  }, [refreshStorefrontData, syncWithLiveProducts]);
 
   useEffect(() => {
     if (profile?.id) {
@@ -242,33 +243,33 @@ export function CheckoutPage() {
 
     return (
       <div className="max-w-2xl mx-auto px-4 py-8 sm:py-12">
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/15 p-5 sm:p-8 text-center shadow-sm space-y-5">
-          <div className="mx-auto h-16 w-16 rounded-full bg-emerald-100 text-[#1B5E20] flex items-center justify-center">
+        <div className="rounded-3xl bg-white border border-[#173D32]/12 p-5 sm:p-8 text-center shadow-sm space-y-5">
+          <div className="mx-auto h-16 w-16 rounded-full bg-[#DCE7D9] text-[#173D32] flex items-center justify-center">
             <CheckCircle2 className="h-9 w-9" />
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Order Confirmed!</h1>
-          <p className="text-sm text-[#5A645A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Order Confirmed!</h1>
+          <p className="text-sm text-[#4A554E]">
             Thank you for ordering from Aminamma Gari Dairy. Your order total verified by our server is{' '}
-            <strong className="text-[#1B5E20]">{formatCurrency(confirmation.total_amount)}</strong>.
+            <strong className="text-[#173D32]">{formatCurrency(confirmation.total_amount)}</strong>.
           </p>
 
-          <div className="rounded-2xl bg-[#F2F8F2] border border-[#1B5E20]/15 p-4 sm:p-5 text-left space-y-2.5">
+          <div className="rounded-2xl bg-[#F8F5EC] border border-[#173D32]/12 p-4 sm:p-5 text-left space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#5A645A]">Order ID</span>
-              <span className="font-mono text-sm font-bold text-[#143D18] break-all">{confirmation.order_number}</span>
+              <span className="text-xs font-semibold text-[#4A554E]">Order ID</span>
+              <span className="font-mono text-sm font-bold text-[#102B24] break-all">{confirmation.order_number}</span>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#5A645A]">Payment Method</span>
-              <span className="text-xs font-bold uppercase text-[#143D18]">
+              <span className="text-xs font-semibold text-[#4A554E]">Payment Method</span>
+              <span className="text-xs font-bold uppercase text-[#102B24]">
                 {isUpiOrder ? 'UPI (Manual Verification)' : 'Cash on Delivery'}
               </span>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#5A645A]">Payment Status</span>
+              <span className="text-xs font-semibold text-[#4A554E]">Payment Status</span>
               <StatusBadge status={confirmation.payment_status || 'unpaid'} />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#5A645A]">Private Tracking Token</span>
+              <span className="text-xs font-semibold text-[#4A554E]">Private Tracking Token</span>
               <button
                 type="button"
                 onClick={async () => {
@@ -280,23 +281,23 @@ export function CheckoutPage() {
                     toast.info('Please copy your tracking token manually from above.');
                   }
                 }}
-                className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#1B5E20] hover:underline cursor-pointer break-all text-left"
+                className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#173D32] hover:underline cursor-pointer break-all text-left"
               >
                 {confirmation.lookup_token}
                 <Copy className="h-3.5 w-3.5 shrink-0" />
               </button>
             </div>
-            <p className="text-[11px] text-[#5A645A] pt-1">
+            <p className="text-[11px] text-[#4A554E] pt-1">
               Save your Order ID and Tracking Token to track guest orders anytime.
             </p>
           </div>
 
           {isUpiOrder && (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-left space-y-3">
+            <div className="rounded-2xl border border-[#B8754B]/40 bg-[#F5E7DC]/70 p-5 text-left space-y-3">
               <div className="flex items-start gap-2.5">
-                <Smartphone className="h-5 w-5 text-amber-800 shrink-0 mt-0.5" />
-                <div className="space-y-1 text-xs text-amber-950">
-                  <p className="font-bold text-sm">UPI Payment & Verification</p>
+                <Smartphone className="h-5 w-5 text-[#8F5430] shrink-0 mt-0.5" />
+                <div className="space-y-1 text-xs text-[#292D29]">
+                  <p className="font-bold text-sm text-[#102B24]">UPI Payment &amp; Verification</p>
                   <p>
                     Online payment gateway auto-verification is not active yet. Your order remains{' '}
                     <strong>Unpaid</strong> until the dairy verifies your UPI transfer.
@@ -305,9 +306,9 @@ export function CheckoutPage() {
               </div>
               {upiPayUrl ? (
                 <div className="space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3.5 py-2 border border-amber-200 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3.5 py-2 border border-[#B8754B]/30 text-xs">
                     <span className="min-w-0 break-all">
-                      Dairy UPI ID: <strong className="font-mono text-[#143D18] break-all">{settings.upi_id}</strong>
+                      Dairy UPI ID: <strong className="font-mono text-[#102B24] break-all">{settings.upi_id}</strong>
                     </span>
                     <button
                       type="button"
@@ -320,7 +321,7 @@ export function CheckoutPage() {
                           toast.info('Copy the UPI ID manually above.');
                         }
                       }}
-                      className="font-bold text-[#1B5E20] hover:underline cursor-pointer"
+                      className="font-bold text-[#173D32] hover:underline cursor-pointer"
                     >
                       Copy UPI ID
                     </button>
@@ -328,7 +329,7 @@ export function CheckoutPage() {
                   <div className="flex flex-wrap gap-2">
                     <a
                       href={upiPayUrl}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-4 py-2 text-xs font-bold text-white hover:bg-[#143D18]"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-4 py-2 text-xs font-bold text-white hover:bg-[#102B24]"
                     >
                       <Smartphone className="h-3.5 w-3.5" /> Pay via UPI App
                     </a>
@@ -349,7 +350,7 @@ export function CheckoutPage() {
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs text-amber-900">
+                  <p className="text-xs text-[#292D29]">
                     Pay via UPI at delivery or message us on WhatsApp to receive the dairy UPI QR/ID.
                   </p>
                   <a
@@ -373,13 +374,13 @@ export function CheckoutPage() {
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
               to={`/track-order?order=${encodeURIComponent(confirmation.order_number)}&token=${encodeURIComponent(confirmation.lookup_token)}`}
-              className="rounded-2xl bg-[#1B5E20] px-6 py-3 text-sm font-bold text-white hover:bg-[#143D18]"
+              className="rounded-2xl bg-[#173D32] px-6 py-3 text-sm font-bold text-white hover:bg-[#102B24] transition"
             >
               Track Order Live
             </Link>
             <Link
               to="/products"
-              className="rounded-2xl border border-[#1B5E20]/20 bg-white px-6 py-3 text-sm font-bold text-[#143D18]"
+              className="rounded-2xl border border-[#173D32]/20 bg-[#F8F5EC] px-6 py-3 text-sm font-bold text-[#102B24] hover:bg-[#DCE7D9] transition"
             >
               Continue Shopping
             </Link>
@@ -392,8 +393,8 @@ export function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="max-w-xl mx-auto px-4 py-16 text-center space-y-4">
-        <h1 className="font-display text-2xl font-bold text-[#143D18]">No items in cart</h1>
-        <Link to="/products" className="inline-flex rounded-2xl bg-[#1B5E20] px-6 py-3 text-sm font-bold text-white">
+        <h1 className="font-display text-2xl font-bold text-[#102B24]">No items in cart</h1>
+        <Link to="/products" className="inline-flex rounded-2xl bg-[#173D32] px-6 py-3 text-sm font-bold text-white hover:bg-[#102B24]">
           Browse Dairy Products
         </Link>
       </div>
@@ -401,15 +402,50 @@ export function CheckoutPage() {
   }
 
   const fieldCls =
-    'w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none';
+    'w-full min-w-0 rounded-xl border border-[#173D32]/20 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#173D32] focus:outline-none';
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">{t('checkout.title')}</h1>
+      <div>
+        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B8754B]">Secure Order Checkout</span>
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24] mt-1">{t('checkout.title')}</h1>
+      </div>
+
+      {priceUpdateNotice && (priceUpdateNotice.priceChanges?.length > 0 || priceUpdateNotice.availabilityChanges?.length > 0) && (
+        <div
+          role="status"
+          className="rounded-2xl border border-[#B8754B]/45 bg-[#F5E7DC] p-4 text-xs sm:text-sm text-[#102B24] flex flex-wrap items-start justify-between gap-3"
+        >
+          <div className="flex items-start gap-2.5 min-w-0 flex-1">
+            <RefreshCw className="h-4 w-4 text-[#8F5430] shrink-0 mt-0.5" />
+            <div className="space-y-1 min-w-0">
+              <p className="font-bold">Cart updated with latest dairy prices &amp; stock before checkout</p>
+              {priceUpdateNotice.priceChanges?.map((chg) => (
+                <p key={chg.product_id} className="text-xs text-[#292D29]">
+                  {chg.name}: {formatCurrency(chg.oldPrice)} →{' '}
+                  <strong className="text-[#173D32]">{formatCurrency(chg.newPrice)}</strong>
+                </p>
+              ))}
+              {priceUpdateNotice.availabilityChanges?.map((chg) => (
+                <p key={chg.product_id} className="text-xs text-red-700 font-semibold">
+                  {chg.name}: {chg.reason === 'low_stock' ? 'available stock is now below your selected quantity' : 'currently unavailable'}
+                </p>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={dismissPriceUpdateNotice}
+            className="text-xs font-bold text-[#8F5430] hover:underline cursor-pointer shrink-0"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {savedAddresses.length > 0 && (
-        <div className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#2E7D32] mb-2">
+        <div className="rounded-2xl bg-white border border-[#173D32]/12 p-4 shadow-xs">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#B8754B] mb-2">
             Use Saved Address
           </p>
           <div className="flex flex-wrap gap-2">
@@ -418,7 +454,7 @@ export function CheckoutPage() {
                 key={addr.id}
                 type="button"
                 onClick={() => applySavedAddress(addr)}
-                className="rounded-xl border border-[#1B5E20]/20 bg-[#FAF6EE] px-3 py-2 text-xs font-semibold text-[#143D18] hover:bg-[#E6F3E6] text-left cursor-pointer"
+                className="rounded-xl border border-[#173D32]/20 bg-[#F8F5EC] px-3 py-2 text-xs font-semibold text-[#102B24] hover:bg-[#DCE7D9] text-left cursor-pointer transition"
               >
                 {addr.label}: {addr.house_no}, {addr.street}, {addr.city}
               </button>
@@ -428,79 +464,79 @@ export function CheckoutPage() {
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} className="grid lg:grid-cols-3 gap-6 items-start">
-        <div className="lg:col-span-2 rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-5 min-w-0">
-          <h2 className="font-display text-xl font-bold text-[#143D18]">Contact & Delivery Address</h2>
+        <div className="lg:col-span-2 rounded-3xl bg-white border border-[#173D32]/12 p-4 sm:p-6 space-y-5 min-w-0 shadow-xs">
+          <h2 className="font-display text-xl font-bold text-[#102B24]">Contact &amp; Delivery Address</h2>
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Full Name *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Full Name *</label>
               <input {...register('customer_name')} className={fieldCls} />
               {errors.customer_name && <p className="text-xs text-red-600 mt-1">{errors.customer_name.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Mobile Number *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Mobile Number *</label>
               <input {...register('mobile')} placeholder="10-digit mobile" className={fieldCls} />
               {errors.mobile && <p className="text-xs text-red-600 mt-1">{errors.mobile.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Alternative Number (Optional)</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Alternative Number (Optional)</label>
               <input {...register('alt_mobile')} className={fieldCls} />
               {errors.alt_mobile && <p className="text-xs text-red-600 mt-1">{errors.alt_mobile.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">House / Door No. *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">House / Door No. *</label>
               <input {...register('house_no')} className={fieldCls} />
               {errors.house_no && <p className="text-xs text-red-600 mt-1">{errors.house_no.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Street / Colony *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Street / Colony *</label>
               <input {...register('street')} className={fieldCls} />
               {errors.street && <p className="text-xs text-red-600 mt-1">{errors.street.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Village / Area</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Village / Area</label>
               <input {...register('village')} className={fieldCls} />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Town / Mandal</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Town / Mandal</label>
               <input {...register('town')} className={fieldCls} />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">City *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">City *</label>
               <input {...register('city')} className={fieldCls} />
               {errors.city && <p className="text-xs text-red-600 mt-1">{errors.city.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">District *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">District *</label>
               <input {...register('district')} className={fieldCls} />
               {errors.district && <p className="text-xs text-red-600 mt-1">{errors.district.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">State *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">State *</label>
               <input {...register('state')} className={fieldCls} />
               {errors.state && <p className="text-xs text-red-600 mt-1">{errors.state.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Pincode *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Pincode *</label>
               <input {...register('pincode')} placeholder="6-digit pincode" className={fieldCls} />
               {errors.pincode && <p className="text-xs text-red-600 mt-1">{errors.pincode.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Nearby Landmark</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Nearby Landmark</label>
               <input {...register('landmark')} className={fieldCls} />
             </div>
           </div>
 
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <label className="text-xs font-semibold text-[#143D18] flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-[#1B5E20]" />
+              <label className="text-xs font-semibold text-[#102B24] flex items-center gap-1">
+                <MapPin className="h-3.5 w-3.5 text-[#173D32]" />
                 Google Maps Location Link (Optional)
               </label>
               <button
                 type="button"
                 onClick={handleUseCurrentLocation}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#1B5E20] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#173D32] hover:underline cursor-pointer"
               >
                 <Navigation className="h-3 w-3" />
                 Use My GPS Location
@@ -517,7 +553,7 @@ export function CheckoutPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-1">Delivery Instructions</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-1">Delivery Instructions</label>
             <textarea
               {...register('delivery_instructions')}
               rows={2}
@@ -528,14 +564,14 @@ export function CheckoutPage() {
 
           <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Preferred Delivery Date *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Preferred Delivery Date *</label>
               <input type="date" min={todayStr} {...register('preferred_delivery_date')} className={fieldCls} />
               {errors.preferred_delivery_date && (
                 <p className="text-xs text-red-600 mt-1">{errors.preferred_delivery_date.message}</p>
               )}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#143D18] mb-1">Preferred Shift *</label>
+              <label className="block text-xs font-semibold text-[#102B24] mb-1">Preferred Shift *</label>
               <select {...register('preferred_delivery_shift')} className={fieldCls}>
                 <option value="morning">Morning ({settings.morning_shift_label})</option>
                 <option value="evening">Evening ({settings.evening_shift_label})</option>
@@ -544,19 +580,19 @@ export function CheckoutPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#143D18] mb-2">{t('checkout.paymentMethod')}</label>
+            <label className="block text-xs font-semibold text-[#102B24] mb-2">{t('checkout.paymentMethod')}</label>
             <div className="grid sm:grid-cols-2 gap-3">
-              <label className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-white p-3.5 cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl border border-[#173D32]/20 bg-[#F8F5EC]/50 p-3.5 cursor-pointer hover:bg-[#DCE7D9]/40 transition">
                 <input type="radio" value="cod" {...register('payment_method')} />
-                <span className="text-sm font-semibold text-[#143D18]">{t('checkout.cod')}</span>
+                <span className="text-sm font-semibold text-[#102B24]">{t('checkout.cod')}</span>
               </label>
-              <label className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-white p-3.5 cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl border border-[#173D32]/20 bg-[#F8F5EC]/50 p-3.5 cursor-pointer hover:bg-[#DCE7D9]/40 transition">
                 <input type="radio" value="upi" {...register('payment_method')} />
-                <span className="text-sm font-semibold text-[#143D18]">{t('checkout.upi')}</span>
+                <span className="text-sm font-semibold text-[#102B24]">{t('checkout.upi')}</span>
               </label>
             </div>
             {selectedPaymentMethod === 'upi' && (
-              <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-950">
+              <div className="mt-2.5 rounded-xl border border-[#B8754B]/40 bg-[#F5E7DC]/70 p-3 text-xs text-[#292D29]">
                 Online payment gateway auto-checkout is not enabled yet. Placing this order records it as{' '}
                 <strong>Unpaid</strong> for UPI payment on delivery or manual verification
                 {settings.upi_id ? ` (${settings.upi_id})` : ''}.
@@ -566,18 +602,18 @@ export function CheckoutPage() {
         </div>
 
         {/* Order Review */}
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4 shadow-xs">
-          <h2 className="font-display text-xl font-bold text-[#143D18]">Review Items</h2>
+        <div className="rounded-3xl bg-white border border-[#173D32]/12 p-6 space-y-4 shadow-xs">
+          <h2 className="font-display text-xl font-bold text-[#102B24]">Review Items</h2>
           <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
             {items.map((item) => (
               <div key={item.product_id} className="flex justify-between text-xs border-b border-gray-100 pb-2">
                 <div>
-                  <p className="font-bold text-[#143D18]">{item.name}</p>
-                  <p className="text-[#5A645A]">
+                  <p className="font-bold text-[#102B24]">{item.name}</p>
+                  <p className="text-[#4A554E]">
                     {formatQuantity(item.quantity, item.unit_type)} × {formatCurrency(item.price_per_unit)}
                   </p>
                 </div>
-                <span className="font-bold text-[#143D18]">
+                <span className="font-bold text-[#102B24]">
                   {formatCurrency(Number(item.quantity) * Number(item.price_per_unit))}
                 </span>
               </div>
@@ -585,22 +621,22 @@ export function CheckoutPage() {
           </div>
 
           <div className="space-y-2 text-sm pt-2">
-            <div className="flex justify-between text-[#5A645A]">
+            <div className="flex justify-between text-[#4A554E]">
               <span>{t('cart.subtotal')}</span>
               <span>{formatCurrency(subtotal)}</span>
             </div>
-            <div className="flex justify-between text-[#5A645A]">
+            <div className="flex justify-between text-[#4A554E]">
               <span>{t('cart.deliveryCharge')}</span>
               <span>{deliveryCharge === 0 ? t('cart.freeDelivery') : formatCurrency(deliveryCharge)}</span>
             </div>
-            <div className="flex justify-between font-bold text-base text-[#143D18] pt-2 border-t border-gray-200">
+            <div className="flex justify-between font-bold text-base text-[#102B24] pt-2 border-t border-gray-200">
               <span>{t('cart.total')}</span>
-              <span className="text-[#1B5E20]">{formatCurrency(total)}</span>
+              <span className="text-[#173D32]">{formatCurrency(total)}</span>
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#F2F8F2] p-3 text-[11px] text-[#143D18] flex items-start gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#1B5E20] shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-[#DCE7D9]/55 p-3 text-[11px] text-[#102B24] flex items-start gap-2">
+            <ShieldCheck className="h-4 w-4 text-[#173D32] shrink-0 mt-0.5" />
             <span>Prices and stock availability are verified securely on the server before confirmation.</span>
           </div>
 
@@ -614,7 +650,7 @@ export function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-2xl bg-[#1B5E20] py-3.5 text-sm font-bold text-white hover:bg-[#143D18] transition disabled:opacity-60 cursor-pointer"
+            className="w-full rounded-2xl bg-[#173D32] py-3.5 text-sm font-bold text-white hover:bg-[#102B24] transition disabled:opacity-60 cursor-pointer shadow-xs"
           >
             {submitting
               ? t('checkout.placingOrder')

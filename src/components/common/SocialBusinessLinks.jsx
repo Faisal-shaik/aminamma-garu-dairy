@@ -41,12 +41,12 @@ export function SocialBusinessLinks({ variant = 'dark', className = '', showHead
 
   const isLight = variant === 'light';
   const headingCls = isLight
-    ? 'text-xs font-bold uppercase tracking-wide text-[#5A645A]'
-    : 'text-xs font-bold uppercase tracking-wide text-[#F6C945]';
+    ? 'text-xs font-bold uppercase tracking-wide text-[#4A554E]'
+    : 'text-xs font-bold uppercase tracking-wide text-[#E8B890]';
 
   const linkCls = isLight
-    ? 'inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-3 py-2 text-xs font-bold text-[#143D18] hover:bg-[#E6F3E6] transition'
-    : 'inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:border-[#F6C945]/60 hover:text-[#F6C945] transition';
+    ? 'inline-flex items-center gap-1.5 rounded-xl border border-[#173D32]/20 bg-white px-3 py-2 text-xs font-bold text-[#102B24] hover:bg-[#DCE7D9]/55 transition'
+    : 'inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:border-[#B8754B] hover:text-[#E8B890] transition';
 
   return (
     <div className={`space-y-2 ${className}`}>

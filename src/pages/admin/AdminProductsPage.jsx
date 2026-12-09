@@ -135,8 +135,8 @@ export function AdminProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Products & Pricing</h1>
-          <p className="text-xs sm:text-sm text-[#5A645A]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Products & Pricing</h1>
+          <p className="text-xs sm:text-sm text-[#4A554E]">
             Manage dynamic milk rates, stock availability, quality notes & product images.
           </p>
         </div>
@@ -146,7 +146,7 @@ export function AdminProductsPage() {
             setForm({ ...EMPTY_FORM, category_id: categories[0]?.id || '' });
             setShowForm((v) => !v);
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#143D18] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#102B24] cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           {showForm ? 'Close Form' : 'Add Product'}
@@ -156,9 +156,9 @@ export function AdminProductsPage() {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/15 p-6 space-y-4 shadow-sm"
+          className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/15 p-6 space-y-4 shadow-sm"
         >
-          <h2 className="font-display text-lg font-bold text-[#143D18]">
+          <h2 className="font-display text-lg font-bold text-[#102B24]">
             {form.id ? 'Edit Product' : 'Add New Product'}
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -256,7 +256,7 @@ export function AdminProductsPage() {
             <div>
               <label className="block text-xs font-semibold mb-1">Product Image Upload</label>
               <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                <label className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#1B5E20]/25 bg-white px-3 py-2 text-xs font-bold text-[#143D18] cursor-pointer shrink-0">
+                <label className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#173D32]/25 bg-white px-3 py-2 text-xs font-bold text-[#102B24] cursor-pointer shrink-0">
                   <Upload className="h-3.5 w-3.5" />
                   {uploading ? 'Uploading...' : 'Upload Image'}
                   <input
@@ -294,7 +294,7 @@ export function AdminProductsPage() {
             />
           </div>
 
-          <div className="flex flex-wrap gap-5 text-xs font-semibold text-[#143D18]">
+          <div className="flex flex-wrap gap-5 text-xs font-semibold text-[#102B24]">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
@@ -332,7 +332,7 @@ export function AdminProductsPage() {
           <button
             type="submit"
             disabled={saving || uploading}
-            className="rounded-xl bg-[#1B5E20] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#143D18] disabled:opacity-55 cursor-pointer"
+            className="rounded-xl bg-[#173D32] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#102B24] disabled:opacity-55 cursor-pointer"
           >
             {saving ? 'Saving...' : form.id ? 'Update Product' : 'Create Product'}
           </button>
@@ -346,7 +346,7 @@ export function AdminProductsPage() {
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {products.map((p) => (
-            <div key={p.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 overflow-hidden flex flex-col">
+            <div key={p.id} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 overflow-hidden flex flex-col">
               <img
                 src={p.image_url || '/images/buffalo-milk.png'}
                 alt={p.name}
@@ -355,10 +355,10 @@ export function AdminProductsPage() {
               <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                 <div>
                   <div className="flex justify-between items-start gap-2">
-                    <h3 className="font-display font-bold text-[#143D18] min-w-0 break-words">{p.name}</h3>
-                    <span className="font-bold text-[#1B5E20] shrink-0 whitespace-nowrap">{formatCurrency(p.price_per_unit)}/{p.unit_type}</span>
+                    <h3 className="font-display font-bold text-[#102B24] min-w-0 break-words">{p.name}</h3>
+                    <span className="font-bold text-[#173D32] shrink-0 whitespace-nowrap">{formatCurrency(p.price_per_unit)}/{p.unit_type}</span>
                   </div>
-                  <p className="text-xs text-[#5A645A] mt-1">
+                  <p className="text-xs text-[#4A554E] mt-1">
                     {p.categories?.name} · Stock: {formatQuantity(p.available_stock, p.unit_type)}
                   </p>
                 </div>
@@ -374,7 +374,7 @@ export function AdminProductsPage() {
                     <button
                       type="button"
                       onClick={() => startEdit(p)}
-                      className="p-2 rounded-xl text-[#1B5E20] hover:bg-[#E6F3E6] cursor-pointer"
+                      className="p-2 rounded-xl text-[#173D32] hover:bg-[#DCE7D9] cursor-pointer"
                     >
                       <Edit2 className="h-4 w-4" />
                     </button>

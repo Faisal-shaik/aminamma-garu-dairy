@@ -209,7 +209,7 @@ export function CustomerSearchSelect({
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       {label && (
-        <label htmlFor={inputId} className="block text-xs font-semibold mb-1 text-[#143D18]">
+        <label htmlFor={inputId} className="block text-xs font-semibold mb-1 text-[#102B24]">
           {label}
           {required ? ' *' : ''}
         </label>
@@ -217,7 +217,7 @@ export function CustomerSearchSelect({
 
       <div
         className={`flex items-center justify-between gap-2 rounded-xl border bg-white px-3 py-2 text-sm transition ${
-          open ? 'border-[#1B5E20] ring-2 ring-[#1B5E20]/15' : 'border-gray-200'
+          open ? 'border-[#173D32] ring-2 ring-[#173D32]/15' : 'border-gray-200'
         } ${disabled ? 'opacity-60 pointer-events-none bg-gray-50' : 'cursor-pointer'}`}
         onClick={() => {
           if (!disabled) setOpen((v) => !v);
@@ -226,9 +226,9 @@ export function CustomerSearchSelect({
         <div className="flex-1 min-w-0">
           {displaySummary ? (
             <div className="flex items-center gap-2 min-w-0">
-              <span className="truncate font-semibold text-[#143D18]">{displaySummary}</span>
+              <span className="truncate font-semibold text-[#102B24]">{displaySummary}</span>
               {resolvedSelected?.email && (
-                <span className="hidden sm:inline truncate text-xs text-[#5A645A]">
+                <span className="hidden sm:inline truncate text-xs text-[#4A554E]">
                   ({resolvedSelected.email})
                 </span>
               )}
@@ -250,7 +250,7 @@ export function CustomerSearchSelect({
               <X className="h-3.5 w-3.5" />
             </button>
           )}
-          <ChevronDown className={`h-4 w-4 text-[#5A645A] transition ${open ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`h-4 w-4 text-[#4A554E] transition ${open ? 'rotate-180' : ''}`} />
         </div>
       </div>
 
@@ -268,11 +268,11 @@ export function CustomerSearchSelect({
 
       {open && (
         <div
-          className="absolute left-0 right-0 sm:min-w-72 z-40 mt-1.5 rounded-2xl border border-[#1B5E20]/20 bg-white shadow-xl overflow-hidden"
+          className="absolute left-0 right-0 sm:min-w-72 z-40 mt-1.5 rounded-2xl border border-[#173D32]/20 bg-white shadow-xl overflow-hidden"
           onKeyDown={handleKeyDown}
         >
-          <div className="p-2.5 border-b border-gray-100 bg-[#FAF6EE]/70 flex items-center gap-2">
-            <Search className="h-4 w-4 text-[#5A645A] shrink-0" />
+          <div className="p-2.5 border-b border-gray-100 bg-[#F8F5EC]/70 flex items-center gap-2">
+            <Search className="h-4 w-4 text-[#4A554E] shrink-0" />
             <input
               id={inputId}
               type="text"
@@ -287,7 +287,7 @@ export function CustomerSearchSelect({
                 setActiveIndex(-1);
               }}
               placeholder={placeholder}
-              className="w-full min-w-0 bg-transparent text-base sm:text-sm text-[#143D18] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-base sm:text-sm text-[#102B24] focus:outline-none"
             />
             {searchText && (
               <button
@@ -316,18 +316,18 @@ export function CustomerSearchSelect({
                   setSearchText('');
                   onChange?.(allValue, null);
                 }}
-                className={`w-full text-left px-3.5 py-2.5 text-xs font-bold flex items-center justify-between hover:bg-[#F2F8F2] cursor-pointer ${
-                  hasAllSelected ? 'bg-[#E6F3E6] text-[#143D18]' : 'text-[#5A645A]'
+                className={`w-full text-left px-3.5 py-2.5 text-xs font-bold flex items-center justify-between hover:bg-[#F8F5EC] cursor-pointer ${
+                  hasAllSelected ? 'bg-[#DCE7D9] text-[#102B24]' : 'text-[#4A554E]'
                 }`}
               >
                 <span>{allLabel}</span>
-                {hasAllSelected && <Check className="h-3.5 w-3.5 text-[#1B5E20]" />}
+                {hasAllSelected && <Check className="h-3.5 w-3.5 text-[#173D32]" />}
               </button>
             )}
 
             {loading ? (
-              <div className="px-4 py-5 flex items-center justify-center gap-2 text-xs text-[#5A645A]">
-                <Loader2 className="h-4 w-4 animate-spin text-[#1B5E20]" />
+              <div className="px-4 py-5 flex items-center justify-center gap-2 text-xs text-[#4A554E]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#173D32]" />
                 <span>Loading customers...</span>
               </div>
             ) : errorMsg ? (
@@ -345,7 +345,7 @@ export function CustomerSearchSelect({
                 </button>
               </div>
             ) : rows.length === 0 ? (
-              <div className="px-4 py-5 text-center text-xs text-[#5A645A]">No customers found</div>
+              <div className="px-4 py-5 text-center text-xs text-[#4A554E]">No customers found</div>
             ) : (
               rows.map((c, idx) => {
                 const isSelected = c.id === value;
@@ -360,19 +360,19 @@ export function CustomerSearchSelect({
                     onClick={() => handleSelectCustomer(c)}
                     className={`w-full text-left px-3.5 py-2.5 transition flex items-start justify-between gap-2 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#E6F3E6]'
+                        ? 'bg-[#DCE7D9]'
                         : idx === activeIndex
-                          ? 'bg-[#F2F8F2]'
-                          : 'hover:bg-[#FAF6EE]'
+                          ? 'bg-[#F8F5EC]'
+                          : 'hover:bg-[#F8F5EC]'
                     }`}
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-semibold text-xs sm:text-sm text-[#143D18] truncate">
+                        <span className="font-semibold text-xs sm:text-sm text-[#102B24] truncate">
                           {c.full_name}
                         </span>
                         {c.customer_code && (
-                          <span className="font-mono text-[10px] font-bold text-[#2E7D32] bg-[#E6F3E6] px-1.5 py-0.5 rounded">
+                          <span className="font-mono text-[10px] font-bold text-[#173D32] bg-[#DCE7D9] px-1.5 py-0.5 rounded">
                             {c.customer_code}
                           </span>
                         )}
@@ -386,12 +386,12 @@ export function CustomerSearchSelect({
                           </span>
                         ) : null}
                       </div>
-                      <p className="text-[11px] text-[#5A645A] truncate">
+                      <p className="text-[11px] text-[#4A554E] truncate">
                         {c.mobile}
                         {c.email ? ` · ${c.email}` : ''}
                       </p>
                     </div>
-                    {isSelected && <Check className="h-4 w-4 text-[#1B5E20] shrink-0 mt-0.5" />}
+                    {isSelected && <Check className="h-4 w-4 text-[#173D32] shrink-0 mt-0.5" />}
                   </button>
                 );
               })
@@ -399,7 +399,7 @@ export function CustomerSearchSelect({
           </div>
 
           {!loading && !errorMsg && totalCount > pageSize && (
-            <div className="px-3 py-2 border-t border-gray-100 bg-[#FAF6EE]/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5A645A]">
+            <div className="px-3 py-2 border-t border-gray-100 bg-[#F8F5EC]/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4A554E]">
               <span>
                 Page {page} of {totalPages} ({totalCount} customers)
               </span>

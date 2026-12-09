@@ -73,7 +73,9 @@ describe('Full QA Audit & Remediation Regression Tests', () => {
 
   it('preserves mobile logout, XSS URL checks, reset recovery session checks, and admin billing/report fixes', () => {
     const customerLayout = fs.readFileSync(path.join(ROOT, 'src/layouts/CustomerLayout.jsx'), 'utf8');
-    const cartCtx = fs.readFileSync(path.join(ROOT, 'src/context/CartContext.jsx'), 'utf8');
+    const cartCtx =
+      fs.readFileSync(path.join(ROOT, 'src/context/CartContext.jsx'), 'utf8') +
+      fs.readFileSync(path.join(ROOT, 'src/utils/liveSyncHelpers.js'), 'utf8');
     const aboutPage = fs.readFileSync(path.join(ROOT, 'src/pages/customer/AboutDairyPage.jsx'), 'utf8');
     const resetPage = fs.readFileSync(path.join(ROOT, 'src/pages/auth/ResetPasswordPage.jsx'), 'utf8');
     const dashboardPage = fs.readFileSync(path.join(ROOT, 'src/pages/admin/AdminDashboardPage.jsx'), 'utf8');

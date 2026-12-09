@@ -83,17 +83,17 @@ export function AdminDairyInfoPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Dairy Information</h1>
-        <p className="text-xs sm:text-sm text-[#5A645A]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Dairy Information</h1>
+        <p className="text-xs sm:text-sm text-[#4A554E]">
           Update your farm story, hygiene practices, contact phone, WhatsApp number, and dairy photos.
         </p>
-        <p className="mt-1 text-xs text-[#2E7D32] font-medium">
+        <p className="mt-1 text-xs text-[#173D32] font-medium">
           Storefront verified contacts always include: {DAIRY_CONTACT_NUMBERS.join(', ')} · Farm coordinates:{' '}
           {DAIRY_COORDINATES.dms} ({DAIRY_COORDINATES.decimal})
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-6 space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold mb-1">Business Name</label>
@@ -161,7 +161,7 @@ export function AdminDairyInfoPage() {
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4 pt-2">
-          <label className="inline-flex items-center gap-2 rounded-xl border border-[#1B5E20]/20 bg-white px-4 py-2.5 text-xs font-bold cursor-pointer">
+          <label className="inline-flex items-center gap-2 rounded-xl border border-[#173D32]/20 bg-white px-4 py-2.5 text-xs font-bold cursor-pointer">
             <Upload className="h-4 w-4" /> {uploading ? 'Uploading...' : 'Upload Hero Banner Photo'}
             <input
               type="file"
@@ -170,7 +170,7 @@ export function AdminDairyInfoPage() {
               className="hidden"
             />
           </label>
-          <label className="inline-flex items-center gap-2 rounded-xl border border-[#1B5E20]/20 bg-white px-4 py-2.5 text-xs font-bold cursor-pointer">
+          <label className="inline-flex items-center gap-2 rounded-xl border border-[#173D32]/20 bg-white px-4 py-2.5 text-xs font-bold cursor-pointer">
             <Upload className="h-4 w-4" /> {uploading ? 'Uploading...' : 'Upload Farm Story Photo'}
             <input
               type="file"
@@ -184,7 +184,7 @@ export function AdminDairyInfoPage() {
         <button
           type="submit"
           disabled={saving || uploading}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#1B5E20] px-6 py-2.5 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#173D32] px-6 py-2.5 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
         >
           <Save className="h-4 w-4" />
           {saving ? 'Saving...' : 'Save Dairy Information'}

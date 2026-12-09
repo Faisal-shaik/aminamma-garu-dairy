@@ -107,10 +107,10 @@ export function AdminPromotionsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Promotions & Offers</h1>
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Promotions & Offers</h1>
 
-      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-[#143D18]">
+      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-6 space-y-4">
+        <h2 className="font-display text-lg font-bold text-[#102B24]">
           {form.id ? 'Edit Offer' : 'Add Promotional Offer'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -152,7 +152,7 @@ export function AdminPromotionsPage() {
             onChange={(e) => setForm((f) => ({ ...f, end_date: e.target.value }))}
             className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           />
-          <label className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1B5E20]/20 bg-white px-3 py-2 text-xs font-bold cursor-pointer">
+          <label className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#173D32]/20 bg-white px-3 py-2 text-xs font-bold cursor-pointer">
             <Upload className="h-3.5 w-3.5" />
             {uploading ? 'Uploading...' : 'Upload Banner Image'}
             <input
@@ -185,7 +185,7 @@ export function AdminPromotionsPage() {
           <button
             type="submit"
             disabled={saving || uploading}
-            className="rounded-xl bg-[#1B5E20] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
+            className="rounded-xl bg-[#173D32] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-55 cursor-pointer"
           >
             {saving ? 'Saving...' : form.id ? 'Update Offer' : 'Publish Offer'}
           </button>
@@ -208,11 +208,11 @@ export function AdminPromotionsPage() {
           <EmptyState icon={Megaphone} title="No promotions yet" description="Create an offer above to highlight on the homepage." />
         ) : (
           promos.map((p) => (
-            <div key={p.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div key={p.id} className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0 flex-1">
-                <h3 className="font-display font-bold text-[#143D18]">{p.title}</h3>
-                <p className="text-xs text-[#5A645A]">{p.description}</p>
-                <p className="text-[11px] text-[#5A645A] mt-1">
+                <h3 className="font-display font-bold text-[#102B24]">{p.title}</h3>
+                <p className="text-xs text-[#4A554E]">{p.description}</p>
+                <p className="text-[11px] text-[#4A554E] mt-1">
                   {formatDate(p.start_date)} – {p.end_date ? formatDate(p.end_date) : 'Ongoing'} ·{' '}
                   {p.is_active ? 'Active' : 'Inactive'}
                 </p>
@@ -228,7 +228,7 @@ export function AdminPromotionsPage() {
                     })
                   }
                   aria-label={`Edit promotion ${p.title}`}
-                  className="p-2 rounded-lg text-[#1B5E20] hover:bg-[#E6F3E6] cursor-pointer"
+                  className="p-2 rounded-lg text-[#173D32] hover:bg-[#DCE7D9] cursor-pointer"
                 >
                   <Edit2 className="h-4 w-4" />
                 </button>

@@ -46,13 +46,13 @@ export function AdminLedgerPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Customer Ledger</h1>
-        <p className="text-xs sm:text-sm text-[#5A645A]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">Customer Ledger</h1>
+        <p className="text-xs sm:text-sm text-[#4A554E]">
           Traceable double-entry ledger of every invoice charge, payment, and running balance.
         </p>
       </div>
 
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="w-full lg:flex-1 min-w-0 max-w-md">
           <CustomerSearchSelect
             label="Select Customer"
@@ -69,8 +69,8 @@ export function AdminLedgerPage() {
 
         <div className="flex flex-wrap items-center gap-4">
           <div className="text-left sm:text-right">
-            <p className="text-xs text-[#5A645A]">Current Outstanding Balance</p>
-            <p className="font-display text-2xl font-bold text-[#1B5E20]">{formatCurrency(balance)}</p>
+            <p className="text-xs text-[#4A554E]">Current Outstanding Balance</p>
+            <p className="font-display text-2xl font-bold text-[#173D32]">{formatCurrency(balance)}</p>
           </div>
           {selectedCust?.mobile && selectedCust.mobile !== 'DELETED' && balance > 0 && (
             <a
@@ -88,7 +88,7 @@ export function AdminLedgerPage() {
         </div>
       </div>
 
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6">
+      <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-6">
         {loading ? (
           <LoadingSpinner />
         ) : entries.length === 0 ? (
@@ -96,7 +96,7 @@ export function AdminLedgerPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-gray-200 text-[#5A645A]">
+              <thead className="border-b border-gray-200 text-[#4A554E]">
                 <tr>
                   <th className="py-2 pr-4">Date</th>
                   <th className="py-2 pr-4">Type</th>
@@ -118,7 +118,7 @@ export function AdminLedgerPage() {
                     <td className="py-2.5 pr-4 text-emerald-700 font-semibold">
                       {Number(e.credit_amount) > 0 ? formatCurrency(e.credit_amount) : '—'}
                     </td>
-                    <td className="py-2.5 text-right font-bold text-[#143D18]">{formatCurrency(e.balance_after)}</td>
+                    <td className="py-2.5 text-right font-bold text-[#102B24]">{formatCurrency(e.balance_after)}</td>
                   </tr>
                 ))}
               </tbody>

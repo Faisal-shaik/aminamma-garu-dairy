@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-dairy-green-900: #143D18;
-  --color-dairy-green-800: #1B5E20;
-  --color-dairy-green-700: #256D29;
-  --color-dairy-green-600: #2E7D32;
-  --color-dairy-green-500: #3E9142;
-  --color-dairy-green-100: #E6F3E6;
-  --color-dairy-green-50: #F2F8F2;
+  --color-dairy-green-900: #102B24;
+  --color-dairy-green-800: #173D32;
+  --color-dairy-green-700: #1F4E40;
+  --color-dairy-green-600: #296351;
+  --color-dairy-green-500: #3A7A65;
+  --color-dairy-green-100: #DCE7D9;
+  --color-dairy-green-50: #F1F6EE;
 
-  --color-dairy-cream: #FAF6EE;
-  --color-dairy-cream-dark: #F1E9D8;
-  --color-dairy-paper: #FFFDF8;
+  --color-dairy-cream: #F8F5EC;
+  --color-dairy-cream-dark: #EDE7D7;
+  --color-dairy-paper: #FFFFFF;
 
-  --color-dairy-gold: #F6C945;
-  --color-dairy-gold-soft: #FEF3C7;
-  --color-dairy-gold-dark: #B47B00;
+  --color-dairy-gold: #B8754B;
+  --color-dairy-gold-soft: #F5E7DC;
+  --color-dairy-gold-dark: #8F5430;
 
-  --color-dairy-charcoal: #262A26;
-  --color-dairy-muted: #5A645A;
+  --color-dairy-charcoal: #292D29;
+  --color-dairy-muted: #4A554E;
 
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
@@ -108,12 +108,12 @@
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF6EE;
+  background: #F8F5EC;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C5D6C5;
+  background: #DCE7D9;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2E7D32;
+  background: #173D32;
 }

@@ -48,7 +48,7 @@ import {
 } from '../../utils/formatters';
 import { isDeletedCustomerProfile } from '../../services/financeService';
 
-const CHART_COLORS = ['#1B5E20', '#F6C945', '#2E7D32', '#B47B00'];
+const CHART_COLORS = ['#173D32', '#B8754B', '#2E5A4C', '#8F5430'];
 
 export function AdminDashboardPage() {
   const { toast } = useToast();
@@ -239,47 +239,47 @@ export function AdminDashboardPage() {
   if (loading) return <LoadingSpinner fullScreen label="Loading live dairy metrics..." />;
 
   const kpiCards = [
-    { label: 'Total Customers', value: stats.totalCustomers, icon: Users, color: 'text-[#1B5E20] bg-[#E6F3E6]' },
+    { label: 'Total Customers', value: stats.totalCustomers, icon: Users, color: 'text-[#173D32] bg-[#DCE7D9]' },
     { label: 'Active Subscriptions', value: stats.activeSubscriptions, icon: CalendarSync, color: 'text-emerald-700 bg-emerald-100' },
     { label: 'Total Products', value: stats.totalProducts, icon: Package, color: 'text-amber-800 bg-amber-100' },
     { label: "Today's Milk Collection", value: `${stats.todayCollectionLitres.toFixed(1)} L`, icon: Milk, color: 'text-sky-700 bg-sky-100' },
-    { label: "Today's Milk Sales", value: formatCurrency(stats.todaySalesAmount), icon: Receipt, color: 'text-[#1B5E20] bg-[#E6F3E6]' },
+    { label: "Today's Milk Sales", value: formatCurrency(stats.todaySalesAmount), icon: Receipt, color: 'text-[#173D32] bg-[#DCE7D9]' },
     { label: "Today's Orders", value: stats.todayOrdersCount, icon: ShoppingCart, color: 'text-indigo-700 bg-indigo-100' },
     { label: "Today's Deliveries", value: `${stats.completedDeliveriesToday} / ${stats.todayDeliveriesCount}`, icon: Truck, color: 'text-purple-700 bg-purple-100' },
     { label: 'Pending Orders', value: stats.pendingOrdersCount, icon: ShoppingCart, color: 'text-amber-700 bg-amber-100' },
-    { label: 'Monthly Revenue', value: formatCurrency(stats.monthlyRevenue), icon: Receipt, color: 'text-[#143D18] bg-[#F6C945]/40' },
+    { label: 'Monthly Revenue', value: formatCurrency(stats.monthlyRevenue), icon: Receipt, color: 'text-[#8F5430] bg-[#B8754B]/15' },
     { label: 'Payments Collected (Mo)', value: formatCurrency(stats.monthlyPayments), icon: CreditCard, color: 'text-emerald-800 bg-emerald-100' },
     { label: 'Outstanding Balances', value: formatCurrency(stats.outstandingBalances), icon: Wallet, color: 'text-red-700 bg-red-100' },
-    { label: 'Available Milk Stock', value: `${stats.availableMilkStock.toFixed(1)} L`, icon: Milk, color: 'text-[#1B5E20] bg-[#E6F3E6]' },
+    { label: 'Available Milk Stock', value: `${stats.availableMilkStock.toFixed(1)} L`, icon: Milk, color: 'text-[#173D32] bg-[#DCE7D9]' },
   ];
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#102B24]">
             Dairy Business Dashboard
           </h1>
-          <p className="text-xs sm:text-sm text-[#5A645A]">
+          <p className="text-xs sm:text-sm text-[#4A554E]">
             Real-time collection, inventory, deliveries, orders & billing from Supabase.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
             to="/admin/collections"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1B5E20] px-4 py-2 text-xs font-bold text-white hover:bg-[#143D18]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#173D32] px-4 py-2 text-xs font-bold text-white hover:bg-[#102B24]"
           >
             <PlusCircle className="h-4 w-4" /> Record Collection
           </Link>
           <Link
             to="/admin/deliveries"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F6C945] px-4 py-2 text-xs font-bold text-[#143D18]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#B8754B] px-4 py-2 text-xs font-bold text-white hover:bg-[#9E603A]"
           >
             <Truck className="h-4 w-4" /> Today's Deliveries
           </Link>
           <Link
             to="/admin/billing"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-white px-4 py-2 text-xs font-bold text-[#143D18]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#173D32]/20 bg-white px-4 py-2 text-xs font-bold text-[#102B24]"
           >
             Generate Bills
           </Link>
@@ -306,11 +306,11 @@ export function AdminDashboardPage() {
           return (
             <div
               key={card.label}
-              className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 shadow-xs flex items-start justify-between gap-3 min-w-0"
+              className="rounded-2xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 shadow-xs flex items-start justify-between gap-3 min-w-0"
             >
               <div className="min-w-0">
-                <p className="text-xs font-medium text-[#5A645A]">{card.label}</p>
-                <p className="font-display text-xl sm:text-2xl font-bold text-[#143D18] mt-1">
+                <p className="text-xs font-medium text-[#4A554E]">{card.label}</p>
+                <p className="font-display text-xl sm:text-2xl font-bold text-[#102B24] mt-1">
                   {card.value}
                 </p>
               </div>
@@ -324,8 +324,8 @@ export function AdminDashboardPage() {
 
       {/* Charts */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 shadow-xs min-w-0">
-          <h2 className="font-display text-lg font-bold text-[#143D18] mb-4">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 shadow-xs min-w-0">
+          <h2 className="font-display text-lg font-bold text-[#102B24] mb-4">
             Daily Milk Collection (Last 7 Days - Litres)
           </h2>
           <div className="h-64">
@@ -335,15 +335,15 @@ export function AdminDashboardPage() {
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="buffalo" name="Buffalo Milk (L)" fill="#1B5E20" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="cow" name="Cow Milk (L)" fill="#F6C945" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="buffalo" name="Buffalo Milk (L)" fill="#173D32" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="cow" name="Cow Milk (L)" fill="#B8754B" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 shadow-xs min-w-0">
-          <h2 className="font-display text-lg font-bold text-[#143D18] mb-4">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 shadow-xs min-w-0">
+          <h2 className="font-display text-lg font-bold text-[#102B24] mb-4">
             Online Sales & Payment Collections (Last 7 Days - ₹)
           </h2>
           <div className="h-64">
@@ -353,8 +353,8 @@ export function AdminDashboardPage() {
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Line type="monotone" dataKey="sales" name="Order Sales (₹)" stroke="#1B5E20" strokeWidth={2.5} />
-                <Line type="monotone" dataKey="payments" name="Payments (₹)" stroke="#B47B00" strokeWidth={2.5} />
+                <Line type="monotone" dataKey="sales" name="Order Sales (₹)" stroke="#173D32" strokeWidth={2.5} />
+                <Line type="monotone" dataKey="payments" name="Payments (₹)" stroke="#8F5430" strokeWidth={2.5} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -363,23 +363,23 @@ export function AdminDashboardPage() {
 
       {/* Bottom Operational Lists */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 space-y-3 min-w-0">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display font-bold text-[#143D18]">Recent Orders</h3>
-            <Link to="/admin/orders" className="text-xs font-bold text-[#1B5E20] shrink-0">View all</Link>
+            <h3 className="font-display font-bold text-[#102B24]">Recent Orders</h3>
+            <Link to="/admin/orders" className="text-xs font-bold text-[#173D32] shrink-0">View all</Link>
           </div>
           {recentOrders.length === 0 ? (
-            <p className="text-xs text-[#5A645A]">No orders placed yet.</p>
+            <p className="text-xs text-[#4A554E]">No orders placed yet.</p>
           ) : (
             <div className="space-y-2.5">
               {recentOrders.map((ord) => (
                 <div key={ord.id} className="flex items-center justify-between gap-2 text-xs border-b border-gray-100 pb-2">
                   <div className="min-w-0">
-                    <p className="font-bold text-[#143D18] truncate">{ord.customer_name}</p>
-                    <p className="text-[#5A645A] font-mono truncate">{ord.order_number}</p>
+                    <p className="font-bold text-[#102B24] truncate">{ord.customer_name}</p>
+                    <p className="text-[#4A554E] font-mono truncate">{ord.order_number}</p>
                   </div>
                   <div className="text-right space-y-1 shrink-0">
-                    <p className="font-bold text-[#1B5E20]">{formatCurrency(ord.total_amount)}</p>
+                    <p className="font-bold text-[#173D32]">{formatCurrency(ord.total_amount)}</p>
                     <StatusBadge status={ord.order_status} />
                   </div>
                 </div>
@@ -388,20 +388,20 @@ export function AdminDashboardPage() {
           )}
         </div>
 
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 space-y-3 min-w-0">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display font-bold text-[#143D18]">Pending Deliveries Today</h3>
-            <Link to="/admin/deliveries" className="text-xs font-bold text-[#1B5E20] shrink-0">Route sheet</Link>
+            <h3 className="font-display font-bold text-[#102B24]">Pending Deliveries Today</h3>
+            <Link to="/admin/deliveries" className="text-xs font-bold text-[#173D32] shrink-0">Route sheet</Link>
           </div>
           {upcomingDeliveries.length === 0 ? (
-            <p className="text-xs text-[#5A645A]">No pending deliveries for today.</p>
+            <p className="text-xs text-[#4A554E]">No pending deliveries for today.</p>
           ) : (
             <div className="space-y-2.5">
               {upcomingDeliveries.map((del) => (
                 <div key={del.id} className="flex items-center justify-between gap-2 text-xs border-b border-gray-100 pb-2">
                   <div className="min-w-0">
-                    <p className="font-bold text-[#143D18] truncate">{del.customer_name}</p>
-                    <p className="text-[#5A645A] capitalize truncate">
+                    <p className="font-bold text-[#102B24] truncate">{del.customer_name}</p>
+                    <p className="text-[#4A554E] capitalize truncate">
                       {del.shift} · {del.milk_type} ({formatDeliveryQuantity(del)})
                     </p>
                   </div>
@@ -414,35 +414,35 @@ export function AdminDashboardPage() {
           )}
         </div>
 
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 space-y-3 min-w-0">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display font-bold text-[#143D18]">Recent Payments</h3>
-            <Link to="/admin/payments" className="text-xs font-bold text-[#1B5E20] shrink-0">View all</Link>
+            <h3 className="font-display font-bold text-[#102B24]">Recent Payments</h3>
+            <Link to="/admin/payments" className="text-xs font-bold text-[#173D32] shrink-0">View all</Link>
           </div>
           {recentPayments.length === 0 ? (
-            <p className="text-xs text-[#5A645A]">No recorded payments yet.</p>
+            <p className="text-xs text-[#4A554E]">No recorded payments yet.</p>
           ) : (
             <div className="space-y-2.5">
               {recentPayments.map((p) => (
                 <div key={p.id} className="flex items-center justify-between gap-2 text-xs border-b border-gray-100 pb-2">
                   <div className="min-w-0">
-                    <p className="font-bold text-[#143D18] truncate">{p.profiles?.full_name || 'Customer'}</p>
-                    <p className="text-[#5A645A]">{formatDate(p.payment_date)} · {p.payment_method?.toUpperCase()}</p>
+                    <p className="font-bold text-[#102B24] truncate">{p.profiles?.full_name || 'Customer'}</p>
+                    <p className="text-[#4A554E]">{formatDate(p.payment_date)} · {p.payment_method?.toUpperCase()}</p>
                   </div>
-                  <span className="font-bold text-[#1B5E20] shrink-0">{formatCurrency(p.amount)}</span>
+                  <span className="font-bold text-[#173D32] shrink-0">{formatCurrency(p.amount)}</span>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 space-y-3 min-w-0">
+        <div className="rounded-3xl bg-[#FFFFFF] border border-[#173D32]/10 p-4 sm:p-5 space-y-3 min-w-0">
           <div className="flex items-center justify-between">
-            <h3 className="font-display font-bold text-[#143D18]">Product Sales Breakdown</h3>
-            <Link to="/admin/reports" className="text-xs font-bold text-[#1B5E20]">Reports</Link>
+            <h3 className="font-display font-bold text-[#102B24]">Product Sales Breakdown</h3>
+            <Link to="/admin/reports" className="text-xs font-bold text-[#173D32]">Reports</Link>
           </div>
           {productSalesChart.length === 0 ? (
-            <p className="text-xs text-[#5A645A]">No recorded product sales yet.</p>
+            <p className="text-xs text-[#4A554E]">No recorded product sales yet.</p>
           ) : (
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
