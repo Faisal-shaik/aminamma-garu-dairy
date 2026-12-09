@@ -1,6 +1,7 @@
 import { ShieldCheck, Droplets, Truck, Phone, MapPin, Mail, MessageCircle } from 'lucide-react';
 import { useDairySettings } from '../../context/DairySettingsContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { SocialBusinessLinks } from '../../components/common/SocialBusinessLinks';
 import { buildWhatsAppUrl } from '../../utils/formatters';
 import {
   DAIRY_COORDINATES,
@@ -91,6 +92,7 @@ export function AboutDairyPage() {
               <strong>{SELLING_LOCATION_COORDINATES.name}</strong> — Open Google Maps below for shop directions
             </span>
           </p>
+          <SocialBusinessLinks variant="dark" className="pt-2" />
         </div>
         <div className="flex flex-wrap gap-3 md:justify-end">
           <a

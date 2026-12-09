@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { normalizeSocialBusinessLinks } from '../utils/socialLinks';
 
 const defaultSettings = {
   business_name: 'Aminamma Gari Dairy',
@@ -30,6 +31,7 @@ const defaultSettings = {
   hero_image_url: '/images/hero-dairy.png',
   farm_image_url: '/images/farm-story.png',
   show_stock_to_customers: true,
+  social_links: [],
 };
 
 export const PUBLIC_DAIRY_SETTINGS_COLUMNS = [
@@ -93,7 +95,20 @@ export function DairySettingsProvider({ children }) {
         .limit(1)
         .maybeSingle();
       if (!error && data) {
-        setSettings({ ...defaultSettings, ...data });
+        let mergedLinks = [];
+        try {
+          const { data: linkRow, error: linkErr } = await supabase
+            .from('dairy_settings')
+            .select('social_links')
+            .limit(1)
+            .maybeSingle();
+          if (!linkErr && linkRow && Array.isArray(linkRow.social_links)) {
+            mergedLinks = normalizeSocialBusinessLinks(linkRow.social_links);
+          }
+        } catch {
+          // Safe fallback if dairy_settings.social_links migration is not yet applied
+        }
+        setSettings({ ...defaultSettings, ...data, social_links: mergedLinks });
       }
     } catch (err) {
       console.error('Failed to load dairy settings:', err);

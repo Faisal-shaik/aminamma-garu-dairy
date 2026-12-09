@@ -1,6 +1,7 @@
 import { supabase, requireSupabase } from '../lib/supabase';
 import { getTodayIST } from '../utils/istDate';
 import { dedupeCustomers, normalizeCustomerSearchQuery } from '../utils/customerSearch';
+import { normalizeSocialBusinessLinks } from '../utils/socialLinks';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -430,5 +431,29 @@ export async function updateDairySettings(id, updates) {
     .select()
     .single();
   if (error) throw error;
+  return data;
+}
+
+export async function updateSocialBusinessLinks(id, links) {
+  const sb = requireSupabase();
+  const sanitized = normalizeSocialBusinessLinks(links);
+  const { data, error } = await sb
+    .from('dairy_settings')
+    .update({ social_links: sanitized })
+    .eq('id', id)
+    .select('id, social_links')
+    .single();
+  if (error) {
+    const code = String(error.code || '');
+    const msg = String(error.message || '');
+    if (code === '42703' || code === 'PGRST204' || /social_links/i.test(msg)) {
+      const schemaErr = new Error(
+        'Database column dairy_settings.social_links does not exist yet. Approve and run the additive SQL migration first.'
+      );
+      schemaErr.code = 'MISSING_SOCIAL_LINKS_COLUMN';
+      throw schemaErr;
+    }
+    throw error;
+  }
   return data;
 }

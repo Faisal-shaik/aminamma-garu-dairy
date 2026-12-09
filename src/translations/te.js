@@ -20,6 +20,19 @@ export const te = {
     sellingLocation: 'అమ్మినమ్మ గారి డెయిరీ – ప్రోడక్ట్ విక్రయ కేంద్రం',
     openGoogleMaps: 'Google Maps దిశలు తెరవండి',
   },
+  social: {
+    sectionTitle: 'సోషల్ మీడియా & వ్యాపార లింక్‌లు',
+    followConnect: 'మమ్మల్ని అనుసరించండి',
+    visitLink: 'లింక్ తెరవండి',
+    platforms: {
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp_business: 'WhatsApp Business',
+      youtube: 'YouTube',
+      google_maps_profile: 'Google బిజినెస్ ప్రొఫైల్',
+      other: 'వ్యాపార లింక్',
+    },
+  },
   home: {
     heroBadge: 'పొలం నుండి నేరుగా ఇంటికి పాల డెలివరీ',
     heroTitle: 'మా పొలం నుండి మీ ఇంటికి స్వచ్ఛమైన తాజాదనం.',

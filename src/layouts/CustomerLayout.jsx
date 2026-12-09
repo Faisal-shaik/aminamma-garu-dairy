@@ -20,6 +20,7 @@ import {
 import { BrandLogo } from '../components/common/BrandLogo';
 import { LanguageSwitcher } from '../components/common/LanguageSwitcher';
 import { LocationMenu } from '../components/common/LocationMenu';
+import { SocialBusinessLinks } from '../components/common/SocialBusinessLinks';
 import { SetupBanner } from '../components/common/SetupBanner';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -303,6 +304,7 @@ export function CustomerLayout() {
             <p className="text-sm text-emerald-100/80 max-w-md leading-relaxed">
               {settings.story_content}
             </p>
+            <SocialBusinessLinks variant="dark" className="pt-2" />
           </div>
           <div className="space-y-2.5">
             <h4 className="font-display font-bold text-[#F6C945]">Quick Links</h4>

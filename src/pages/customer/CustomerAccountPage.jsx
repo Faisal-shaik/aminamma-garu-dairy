@@ -45,6 +45,7 @@ import { StatusBadge } from '../../components/common/StatusBadge';
 import { OrderTimeline } from '../../components/orders/OrderTimeline';
 import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
+import { SocialBusinessLinks } from '../../components/common/SocialBusinessLinks';
 import { generateInvoicePdf, generatePaymentReceiptPdf } from '../../utils/invoicePdf';
 import {
   formatCurrency,
@@ -1223,6 +1224,7 @@ export function CustomerAccountPage() {
                       <MessageCircle className="h-4 w-4" /> Message on WhatsApp
                     </a>
                   </div>
+                  <SocialBusinessLinks variant="light" className="pt-3 border-t border-[#1B5E20]/10" />
                 </div>
               )}
             </>

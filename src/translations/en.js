@@ -20,6 +20,19 @@ export const en = {
     sellingLocation: 'Aminamma Gari Dairy – Product Selling Location',
     openGoogleMaps: 'Open Google Maps Directions',
   },
+  social: {
+    sectionTitle: 'Social Media & Business Links',
+    followConnect: 'Follow & Connect',
+    visitLink: 'Open link',
+    platforms: {
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp_business: 'WhatsApp Business',
+      youtube: 'YouTube',
+      google_maps_profile: 'Google Business Profile',
+      other: 'Business Link',
+    },
+  },
   home: {
     heroBadge: 'Direct Farm-to-Home Milk Delivery',
     heroTitle: 'Pure Freshness, Straight from Our Farm to Your Home.',

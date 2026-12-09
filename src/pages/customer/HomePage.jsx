@@ -19,6 +19,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useDairySettings } from '../../context/DairySettingsContext';
 import { getProducts, getPromotions } from '../../services/catalogService';
 import { ProductCard } from '../../components/products/ProductCard';
+import { SocialBusinessLinks } from '../../components/common/SocialBusinessLinks';
 import { LoadingSpinner, EmptyState } from '../../components/common/LoadingSpinner';
 import { buildWhatsAppUrl, formatDate } from '../../utils/formatters';
 import {
@@ -434,6 +435,7 @@ export function HomePage() {
             <MessageCircle className="h-4 w-4" />
             Chat on WhatsApp
           </a>
+          <SocialBusinessLinks variant="dark" className="pt-1" />
         </div>
       </section>
     </div>

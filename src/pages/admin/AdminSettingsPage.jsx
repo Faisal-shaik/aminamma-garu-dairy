@@ -24,6 +24,7 @@ import {
   validateAdminEmailChange,
 } from '../../utils/adminEmailChange';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
+import { AdminSocialLinksSection } from '../../components/admin/AdminSocialLinksSection';
 import { PRODUCTION_APP_URL, validateQrTargetUrl } from '../../utils/qrConfig';
 
 export function AdminSettingsPage() {
@@ -383,6 +384,9 @@ export function AdminSettingsPage() {
           Run Idempotent Sync for Today
         </button>
       </div>
+
+      {/* Social Media & Business Links */}
+      <AdminSocialLinksSection />
 
       {/* Admin Account Settings */}
       <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
