@@ -31,8 +31,8 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl bg-white border border-[#1B5E20]/10 p-6 sm:p-8 shadow-sm">
+    <div className="min-h-[75vh] flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-md rounded-3xl bg-white border border-[#1B5E20]/10 p-5 sm:p-8 shadow-sm">
         <h1 className="font-display text-2xl font-bold text-[#143D18]">Reset Your Password</h1>
         <p className="text-sm text-[#5A645A] mt-1">
           Enter your registered email and we will send you a password recovery link.
@@ -46,7 +46,7 @@ export function ForgotPasswordPage() {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="relative">
               <label htmlFor="forgot-password-email" className="sr-only">Email address</label>
-              <Mail className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-3" />
+              <Mail className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-3.5 sm:top-3" />
               <input
                 id="forgot-password-email"
                 type="email"
@@ -54,13 +54,13 @@ export function ForgotPasswordPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 pl-10 pr-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#1B5E20] py-2.5 text-sm font-bold text-white hover:bg-[#143D18] disabled:opacity-60 cursor-pointer"
+              className="w-full rounded-xl bg-[#1B5E20] py-3 text-sm font-bold text-white hover:bg-[#143D18] disabled:opacity-60 cursor-pointer"
             >
               {loading ? 'Sending...' : 'Send Reset Link'}
             </button>

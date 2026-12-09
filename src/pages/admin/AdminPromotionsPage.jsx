@@ -109,45 +109,50 @@ export function AdminPromotionsPage() {
     <div className="space-y-6">
       <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Promotions & Offers</h1>
 
-      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
+      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
         <h2 className="font-display text-lg font-bold text-[#143D18]">
           {form.id ? 'Edit Offer' : 'Add Promotional Offer'}
         </h2>
-        <div className="grid sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <input
             required
+            aria-label="Offer Title in English"
             placeholder="Offer Title (EN) *"
             value={form.title}
             onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           />
           <input
+            aria-label="Offer Title in Telugu"
             placeholder="Offer Title (TE)"
             value={form.title_te}
             onChange={(e) => setForm((f) => ({ ...f, title_te: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           />
           <input
+            aria-label="Promo Code"
             placeholder="Promo Code (optional)"
             value={form.promo_code}
             onChange={(e) => setForm((f) => ({ ...f, promo_code: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           />
           <input
             type="date"
             required
+            aria-label="Offer Start Date"
             value={form.start_date}
             onChange={(e) => setForm((f) => ({ ...f, start_date: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           />
           <input
             type="date"
+            aria-label="Offer End Date"
             min={form.start_date || undefined}
             value={form.end_date || ''}
             onChange={(e) => setForm((f) => ({ ...f, end_date: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           />
-          <label className="inline-flex items-center gap-2 rounded-xl border border-[#1B5E20]/20 bg-white px-3 py-2 text-xs font-bold cursor-pointer">
+          <label className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1B5E20]/20 bg-white px-3 py-2 text-xs font-bold cursor-pointer">
             <Upload className="h-3.5 w-3.5" />
             {uploading ? 'Uploading...' : 'Upload Banner Image'}
             <input
@@ -203,8 +208,8 @@ export function AdminPromotionsPage() {
           <EmptyState icon={Megaphone} title="No promotions yet" description="Create an offer above to highlight on the homepage." />
         ) : (
           promos.map((p) => (
-            <div key={p.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 flex flex-wrap items-center justify-between gap-4">
-              <div>
+            <div key={p.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0 flex-1">
                 <h3 className="font-display font-bold text-[#143D18]">{p.title}</h3>
                 <p className="text-xs text-[#5A645A]">{p.description}</p>
                 <p className="text-[11px] text-[#5A645A] mt-1">

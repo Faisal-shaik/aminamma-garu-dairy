@@ -294,7 +294,7 @@ export function AdminSettingsPage() {
     <div className="space-y-6">
       <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Dairy Settings</h1>
 
-      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
+      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
         <h2 className="font-display text-lg font-bold text-[#143D18]">Delivery, Pricing & Storefront Controls</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
@@ -367,12 +367,12 @@ export function AdminSettingsPage() {
       </form>
 
       {/* Server-side Subscription Delivery Generation */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-3">
+      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-3">
         <h2 className="font-display text-lg font-bold text-[#143D18]">
           Server-Side Subscription Delivery Scheduler
         </h2>
-        <p className="text-xs sm:text-sm text-[#5A645A]">
-          Daily deliveries are generated via the idempotent <code className="bg-[#FAF6EE] px-1.5 py-0.5 rounded">generate_daily_deliveries</code> PostgreSQL RPC and the <code className="bg-[#FAF6EE] px-1.5 py-0.5 rounded">supabase/functions/generate-daily-deliveries</code> Edge Function (schedule via Supabase Cron / pg_cron so it runs automatically without any user browser open).
+        <p className="text-xs sm:text-sm text-[#5A645A] leading-relaxed">
+          Daily deliveries are generated via the idempotent <code className="bg-[#FAF6EE] px-1.5 py-0.5 rounded break-all">generate_daily_deliveries</code> PostgreSQL RPC and the <code className="bg-[#FAF6EE] px-1.5 py-0.5 rounded break-all">supabase/functions/generate-daily-deliveries</code> Edge Function (schedule via Supabase Cron / pg_cron so it runs automatically without any user browser open).
         </p>
         <button
           type="button"
@@ -389,7 +389,7 @@ export function AdminSettingsPage() {
       <AdminSocialLinksSection />
 
       {/* Admin Account Settings */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
+      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-lg font-bold text-[#143D18]">Admin Account Settings</h2>
@@ -439,7 +439,7 @@ export function AdminSettingsPage() {
         </div>
 
         {pendingAuthNewEmail && (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs sm:text-sm text-amber-900 space-y-1.5">
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs sm:text-sm text-amber-900 space-y-1.5 break-words">
             <div className="flex items-center gap-2 font-bold">
               <Clock className="h-4 w-4 text-amber-700 shrink-0" />
               <span>Verification Pending for {pendingAuthNewEmail}</span>

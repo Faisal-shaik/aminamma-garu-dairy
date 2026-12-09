@@ -167,7 +167,7 @@ export function AdminCollectionsPage() {
       </div>
 
       {/* Summary Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
         {[
           ['Today Total', `${summaries.todayTotal.toFixed(1)} L`],
           ['Buffalo Today', `${summaries.todayBuffalo.toFixed(1)} L`],
@@ -177,7 +177,7 @@ export function AdminCollectionsPage() {
           ['This Week', `${summaries.weeklyTotal.toFixed(1)} L`],
           ['This Month', `${summaries.monthlyTotal.toFixed(1)} L`],
         ].map(([label, val]) => (
-          <div key={label} className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-3.5">
+          <div key={label} className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-3.5 min-w-0">
             <p className="text-[11px] font-medium text-[#5A645A]">{label}</p>
             <p className="font-display text-lg font-bold text-[#143D18] mt-0.5">{val}</p>
           </div>
@@ -187,13 +187,13 @@ export function AdminCollectionsPage() {
       {/* Add / Edit Form */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4 shadow-xs"
+        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4 shadow-xs"
       >
         <h2 className="font-display text-lg font-bold text-[#143D18] flex items-center gap-2">
           <Plus className="h-5 w-5 text-[#1B5E20]" />
           {form.id ? 'Edit Collection Record' : 'Record New Milk Collection'}
         </h2>
-        <div className="grid sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div>
             <label className="block text-xs font-semibold text-[#143D18] mb-1">Date *</label>
             <input

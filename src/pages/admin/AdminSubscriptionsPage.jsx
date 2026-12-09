@@ -383,8 +383,8 @@ export function AdminSubscriptionsPage() {
       ) : (
         <div className="space-y-3">
           {filteredSubs.map((sub) => (
-            <div key={sub.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 flex flex-wrap items-center justify-between gap-4">
-              <div className="space-y-1">
+            <div key={sub.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="space-y-1 min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-[#2E7D32]">{sub.subscription_code}</span>
                   <StatusBadge status={sub.status} />
@@ -477,16 +477,16 @@ export function AdminSubscriptionsPage() {
       )}
 
       {historyModal && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-[#143D18]">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-display text-lg font-bold text-[#143D18] min-w-0 break-all">
                 History: {historyModal.sub.subscription_code}
               </h3>
               <button
                 type="button"
                 onClick={() => setHistoryModal(null)}
-                className="text-xs font-bold text-[#5A645A]"
+                className="px-3 py-1.5 rounded-xl hover:bg-gray-100 text-xs font-bold text-[#5A645A] shrink-0 cursor-pointer"
               >
                 Close
               </button>

@@ -451,7 +451,7 @@ export function CustomerAccountPage() {
           </h1>
           <p className="text-xs text-emerald-100/80 mt-0.5">{profile?.mobile || user?.email}</p>
         </div>
-        <div className="rounded-2xl bg-white/10 px-5 py-3 text-right">
+        <div className="rounded-2xl bg-white/10 px-5 py-3 text-left sm:text-right shrink-0">
           <p className="text-xs text-emerald-100">Current Pending Balance</p>
           <p className="font-display text-2xl font-bold text-[#F6C945]">{formatCurrency(balance)}</p>
         </div>
@@ -459,7 +459,7 @@ export function CustomerAccountPage() {
 
       <div className="grid lg:grid-cols-4 gap-6 items-start">
         {/* Sidebar / Horizontal Tab Bar */}
-        <aside className="lg:col-span-1 flex lg:flex-col gap-1.5 overflow-x-auto pb-2 lg:pb-0">
+        <aside className="lg:col-span-1 min-w-0 flex lg:flex-col gap-1.5 overflow-x-auto pb-2 lg:pb-0">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
@@ -483,7 +483,7 @@ export function CustomerAccountPage() {
         </aside>
 
         {/* Tab Body */}
-        <section className="lg:col-span-3">
+        <section className="lg:col-span-3 min-w-0">
           {loading ? (
             <LoadingSpinner label="Loading your account data..." />
           ) : (
@@ -493,7 +493,7 @@ export function CustomerAccountPage() {
                 <div className="space-y-6">
                   <form
                     onSubmit={handleSaveProfile}
-                    className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4"
+                    className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4"
                   >
                     <h2 className="font-display text-xl font-bold text-[#143D18]">{t('customer.myProfile')}</h2>
                     <div className="grid sm:grid-cols-2 gap-4">
@@ -567,7 +567,7 @@ export function CustomerAccountPage() {
               {/* 2. Addresses */}
               {activeTabKey === 'addresses' && (
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="font-display text-xl font-bold text-[#143D18]">{t('customer.myAddresses')}</h2>
                     <button
                       type="button"
@@ -581,7 +581,7 @@ export function CustomerAccountPage() {
                   {showAddrForm && (
                     <form
                       onSubmit={handleSaveAddress}
-                      className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/15 p-6 grid sm:grid-cols-2 gap-3"
+                      className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/15 p-4 sm:p-6 grid sm:grid-cols-2 gap-3"
                     >
                       {[
                         ['label', 'Label (Home/Work)', true],
@@ -599,7 +599,7 @@ export function CustomerAccountPage() {
                           placeholder={label}
                           value={addrForm[key]}
                           onChange={(e) => setAddrForm((a) => ({ ...a, [key]: e.target.value }))}
-                          className="rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-sm"
+                          className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-base sm:text-sm"
                         />
                       ))}
                       <div className="sm:col-span-2 flex justify-end gap-2">
@@ -626,15 +626,16 @@ export function CustomerAccountPage() {
                   ) : (
                     <div className="grid sm:grid-cols-2 gap-4">
                       {addresses.map((addr) => (
-                        <div key={addr.id} className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 space-y-2">
-                          <div className="flex items-center justify-between">
+                        <div key={addr.id} className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
                             <span className="rounded-full bg-[#E6F3E6] px-2.5 py-0.5 text-xs font-bold text-[#143D18]">
                               {addr.label}
                             </span>
                             <button
                               type="button"
                               onClick={() => setAddrDeleteTarget(addr)}
-                              className="text-red-500 hover:text-red-700 cursor-pointer"
+                              aria-label={`Delete ${addr.label || 'saved'} address`}
+                              className="p-2 rounded-xl text-red-500 hover:bg-red-50 hover:text-red-700 cursor-pointer"
                               title="Delete Saved Address"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -704,7 +705,7 @@ export function CustomerAccountPage() {
               {/* 4. Subscriptions */}
               {activeTabKey === 'subscriptions' && (
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="font-display text-xl font-bold text-[#143D18]">{t('customer.mySubscriptions')}</h2>
                     <Link
                       to="/subscriptions"
@@ -1051,16 +1052,16 @@ export function CustomerAccountPage() {
                         <tbody className="divide-y divide-gray-100">
                           {deliveries.map((del) => (
                             <tr key={del.id}>
-                              <td className="py-2.5 pr-4 font-semibold">{formatDate(del.delivery_date)}</td>
-                              <td className="py-2.5 pr-4 capitalize">{del.shift}</td>
-                              <td className="py-2.5 pr-4 capitalize">{del.milk_type}</td>
-                              <td className="py-2.5 pr-4">{formatQuantity(del.quantity, 'litre')}</td>
-                              <td className="py-2.5 pr-4 font-semibold">
+                              <td className="py-2.5 pr-4 font-semibold whitespace-nowrap">{formatDate(del.delivery_date)}</td>
+                              <td className="py-2.5 pr-4 capitalize whitespace-nowrap">{del.shift}</td>
+                              <td className="py-2.5 pr-4 capitalize whitespace-nowrap">{del.milk_type}</td>
+                              <td className="py-2.5 pr-4 whitespace-nowrap">{formatQuantity(del.quantity, 'litre')}</td>
+                              <td className="py-2.5 pr-4 font-semibold whitespace-nowrap">
                                 {del.status === 'skipped' || del.status === 'cancelled'
                                   ? '₹0.00 (Not Billed)'
                                   : formatCurrency(del.line_amount)}
                               </td>
-                              <td className="py-2.5"><StatusBadge status={del.status} /></td>
+                              <td className="py-2.5 whitespace-nowrap"><StatusBadge status={del.status} /></td>
                             </tr>
                           ))}
                         </tbody>
@@ -1155,15 +1156,15 @@ export function CustomerAccountPage() {
 
               {/* 8. Pending Balance */}
               {activeTabKey === 'balance' && (
-                <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-8 text-center space-y-4">
+                <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 sm:p-8 text-center space-y-4">
                   <Wallet className="h-10 w-10 text-[#1B5E20] mx-auto" />
                   <h2 className="font-display text-2xl font-bold text-[#143D18]">{t('customer.pendingBalance')}</h2>
-                  <p className="font-display text-4xl font-bold text-[#1B5E20]">{formatCurrency(balance)}</p>
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-[#1B5E20]">{formatCurrency(balance)}</p>
                   <p className="text-xs text-[#5A645A] max-w-md mx-auto">
                     Calculated from all finalized invoices minus recorded payments. Contact the dairy to settle via Cash, UPI, or Bank Transfer.
                   </p>
                   {settings.upi_id && (
-                    <p className="inline-block rounded-xl bg-[#FEF3C7] px-4 py-2 text-xs font-bold text-[#143D18]">
+                    <p className="inline-block max-w-full break-all rounded-xl bg-[#FEF3C7] px-4 py-2 text-xs font-bold text-[#143D18]">
                       Dairy UPI ID: {settings.upi_id}
                     </p>
                   )}
@@ -1172,7 +1173,7 @@ export function CustomerAccountPage() {
 
               {/* 9. Contact Dairy */}
               {activeTabKey === 'contact' && (
-                <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 sm:p-8 space-y-4">
+                <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 sm:p-8 space-y-4">
                   <h2 className="font-display text-xl font-bold text-[#143D18]">{t('customer.contactDairy')}</h2>
                   <p className="text-sm text-[#5A645A]">
                     Need help with delivery timings, quantity changes, or billing? Reach Aminamma Gari Dairy directly.
@@ -1190,7 +1191,7 @@ export function CustomerAccountPage() {
                         </a>
                       ))}
                     </div>
-                    {settings.contact_email && <p><strong>Email:</strong> {settings.contact_email}</p>}
+                    {settings.contact_email && <p className="break-all"><strong>Email:</strong> {settings.contact_email}</p>}
                     <p className="text-xs text-[#5A645A]">
                       <strong>Our Locations:</strong> Dairy Farm &amp; {SELLING_LOCATION_COORDINATES.name}
                     </p>
@@ -1266,17 +1267,17 @@ export function CustomerAccountPage() {
           role="dialog"
           aria-modal="true"
           aria-label="Delete your account confirmation"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/45 p-4 backdrop-blur-xs"
         >
           <form
             onSubmit={handleDeleteOwnAccount}
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-red-200 space-y-4"
+            className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-4 sm:p-6 shadow-xl border border-red-200 space-y-4"
           >
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-700">
                 <AlertTriangle className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <h3 className="font-display text-lg font-bold text-[#143D18]">Delete Your Account?</h3>
                 <p className="mt-1.5 text-sm text-[#5A645A] leading-relaxed">
                   This action cannot be undone. Your login and saved addresses will be permanently
@@ -1294,10 +1295,10 @@ export function CustomerAccountPage() {
                 onChange={(e) => setDeleteConfirmText(e.target.value)}
                 placeholder="DELETE"
                 disabled={deletingAccount}
-                className="w-full rounded-xl border border-gray-200 px-3.5 py-2 text-sm font-mono"
+                className="w-full rounded-xl border border-gray-200 px-3.5 py-2 text-base sm:text-sm font-mono"
               />
             </div>
-            <div className="flex items-center justify-end gap-2.5">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(false)}

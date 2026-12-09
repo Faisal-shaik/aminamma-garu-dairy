@@ -68,7 +68,7 @@ export function HomePage() {
       : settings.story_content;
 
   return (
-    <div className="space-y-16 pb-16">
+    <div className="space-y-12 sm:space-y-16 pb-12 sm:pb-16">
       {/* 1. Hero Banner */}
       <section className="relative overflow-hidden bg-[#143D18] text-white">
         <div className="absolute inset-0 opacity-25">
@@ -80,10 +80,10 @@ export function HomePage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#143D18] via-[#143D18]/90 to-[#143D18]/45" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
-          <div className="space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#F6C945]/20 border border-[#F6C945]/40 px-4 py-1.5 text-xs font-bold text-[#F6C945]">
-              <Droplets className="h-3.5 w-3.5" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+          <div className="space-y-5 sm:space-y-6 animate-fade-up min-w-0">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F6C945]/20 border border-[#F6C945]/40 px-3.5 py-1.5 text-xs font-bold text-[#F6C945]">
+              <Droplets className="h-3.5 w-3.5 shrink-0" />
               {t('home.heroBadge')}
             </span>
             <h1 className="font-display text-3xl sm:text-5xl font-bold leading-tight text-[#FFFDF8]">
@@ -92,17 +92,17 @@ export function HomePage() {
             <p className="text-sm sm:text-base text-emerald-100/90 max-w-xl leading-relaxed">
               {t('home.heroSubtitle')}
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#F6C945] px-6 py-3.5 text-sm font-bold text-[#143D18] shadow-md hover:bg-amber-300 transition"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#F6C945] px-6 py-3.5 text-sm font-bold text-[#143D18] shadow-md hover:bg-amber-300 transition"
               >
                 {t('home.shopNow')}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/subscriptions"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 backdrop-blur-xs px-6 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/30 bg-white/10 backdrop-blur-xs px-6 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition"
               >
                 <CalendarSync className="h-4 w-4 text-[#F6C945]" />
                 {t('home.startSubscription')}
@@ -146,16 +146,17 @@ export function HomePage() {
             {promotions.map((promo) => (
               <div
                 key={promo.id}
-                className="rounded-3xl bg-gradient-to-br from-[#FEF3C7] to-[#FFFDF8] border border-[#F6C945] p-6 flex flex-col sm:flex-row gap-4 items-center shadow-xs"
+                className="rounded-3xl bg-gradient-to-br from-[#FEF3C7] to-[#FFFDF8] border border-[#F6C945] p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center shadow-xs"
               >
                 {promo.banner_image_url && (
                   <img
                     src={promo.banner_image_url}
                     alt={promo.title}
-                    className="h-24 w-24 rounded-2xl object-cover shrink-0"
+                    loading="lazy"
+                    className="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl object-cover shrink-0"
                   />
                 )}
-                <div className="flex-1">
+                <div className="flex-1 min-w-0 w-full">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-display text-lg font-bold text-[#143D18]">
                       {language === 'te' && promo.title_te ? promo.title_te : promo.title}
@@ -247,7 +248,7 @@ export function HomePage() {
 
       {/* 4. Daily Milk Subscription Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#1B5E20] text-white p-8 sm:p-12 grid lg:grid-cols-3 gap-6 items-center shadow-lg">
+        <div className="rounded-3xl bg-[#1B5E20] text-white p-6 sm:p-10 lg:p-12 grid lg:grid-cols-3 gap-6 items-center shadow-lg">
           <div className="lg:col-span-2 space-y-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6C945] px-3 py-1 text-xs font-bold text-[#143D18]">
               <CalendarSync className="h-3.5 w-3.5" />
@@ -312,7 +313,7 @@ export function HomePage() {
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="p-7 sm:p-10 space-y-5">
+          <div className="p-5 sm:p-8 lg:p-10 space-y-5 min-w-0">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">
               {settings.story_title || t('home.dairyStoryTitle')}
             </h2>
@@ -347,7 +348,7 @@ export function HomePage() {
 
       {/* 7. Customer Testimonials (Sample placeholder note) & Contact */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-7 space-y-5">
+        <div className="lg:col-span-2 rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 sm:p-7 space-y-5 min-w-0">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <h2 className="font-display text-2xl font-bold text-[#143D18]">
               {t('home.testimonialsTitle')}
@@ -375,7 +376,7 @@ export function HomePage() {
         </div>
 
         {/* Contact Card */}
-        <div className="rounded-3xl bg-[#143D18] text-white p-7 flex flex-col justify-between space-y-5">
+        <div className="rounded-3xl bg-[#143D18] text-white p-5 sm:p-7 flex flex-col justify-between space-y-5 min-w-0">
           <div className="space-y-3">
             <h2 className="font-display text-2xl font-bold text-[#F6C945]">
               {t('home.contactTitle')}

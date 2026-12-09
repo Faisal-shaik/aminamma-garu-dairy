@@ -141,8 +141,8 @@ export function AdminQrCodePage() {
       )}
 
       <div className="grid lg:grid-cols-2 gap-6 items-start">
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4 no-print">
-          <div className="flex items-center justify-between gap-2">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4 no-print min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <label htmlFor="qr-target-url" className="block text-xs font-bold text-[#143D18]">
               Deployed Customer Application URL
             </label>
@@ -204,11 +204,11 @@ export function AdminQrCodePage() {
         </div>
 
         {/* Printable Promotional Poster */}
-        <div className="rounded-3xl bg-[#FFFDF8] border-4 border-[#1B5E20] p-8 text-center space-y-5 shadow-md print:shadow-none print:max-w-lg print:mx-auto">
+        <div className="rounded-3xl bg-[#FFFDF8] border-4 border-[#1B5E20] p-4 sm:p-8 text-center space-y-5 shadow-md print:shadow-none print:max-w-lg print:mx-auto min-w-0">
           <div className="flex justify-center">
             <BrandLogo size="lg" showTagline />
           </div>
-          <div className="rounded-2xl bg-[#1B5E20] text-white py-4 px-5 space-y-1">
+          <div className="rounded-2xl bg-[#1B5E20] text-white py-4 px-4 sm:px-5 space-y-1">
             <p className="font-display text-lg sm:text-xl font-bold text-[#F6C945]">
               Scan to Order Fresh Milk from Aminamma Gari Dairy
             </p>
@@ -221,8 +221,8 @@ export function AdminQrCodePage() {
           </div>
 
           {urlCheck.valid && qrDataUrl ? (
-            <div className="inline-block rounded-3xl border-2 border-[#1B5E20]/20 bg-white p-4 shadow-xs">
-              <img src={qrDataUrl} alt="Aminamma Gari Dairy QR Code" className="h-60 w-60 mx-auto" />
+            <div className="inline-block max-w-full rounded-3xl border-2 border-[#1B5E20]/20 bg-white p-3 sm:p-4 shadow-xs">
+              <img src={qrDataUrl} alt="Aminamma Gari Dairy QR Code" className="h-44 w-44 sm:h-60 sm:w-60 max-w-full mx-auto" />
             </div>
           ) : (
             <div className="rounded-2xl border-2 border-dashed border-red-200 bg-red-50/50 py-12 px-4 text-xs font-semibold text-red-700">

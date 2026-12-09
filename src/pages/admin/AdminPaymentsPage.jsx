@@ -117,12 +117,12 @@ export function AdminPaymentsPage() {
       </div>
 
       {/* Record Payment Form */}
-      <form onSubmit={handleRecordPayment} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
+      <form onSubmit={handleRecordPayment} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
         <h2 className="font-display text-lg font-bold text-[#143D18] flex items-center gap-2">
           <PlusCircle className="h-5 w-5 text-[#1B5E20]" />
           Record Customer Payment
         </h2>
-        <div className="grid sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="sm:col-span-2">
             <CustomerSearchSelect
               label="Customer *"

@@ -241,33 +241,33 @@ export function CheckoutPage() {
     const whatsappContact = getPrimaryWhatsAppNumber(settings.whatsapp_number);
 
     return (
-      <div className="max-w-2xl mx-auto px-4 py-12">
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/15 p-8 text-center shadow-sm space-y-5">
+      <div className="max-w-2xl mx-auto px-4 py-8 sm:py-12">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/15 p-5 sm:p-8 text-center shadow-sm space-y-5">
           <div className="mx-auto h-16 w-16 rounded-full bg-emerald-100 text-[#1B5E20] flex items-center justify-center">
             <CheckCircle2 className="h-9 w-9" />
           </div>
-          <h1 className="font-display text-3xl font-bold text-[#143D18]">Order Confirmed!</h1>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Order Confirmed!</h1>
           <p className="text-sm text-[#5A645A]">
             Thank you for ordering from Aminamma Gari Dairy. Your order total verified by our server is{' '}
             <strong className="text-[#1B5E20]">{formatCurrency(confirmation.total_amount)}</strong>.
           </p>
 
-          <div className="rounded-2xl bg-[#F2F8F2] border border-[#1B5E20]/15 p-5 text-left space-y-2.5">
-            <div className="flex items-center justify-between">
+          <div className="rounded-2xl bg-[#F2F8F2] border border-[#1B5E20]/15 p-4 sm:p-5 text-left space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[#5A645A]">Order ID</span>
-              <span className="font-mono text-sm font-bold text-[#143D18]">{confirmation.order_number}</span>
+              <span className="font-mono text-sm font-bold text-[#143D18] break-all">{confirmation.order_number}</span>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[#5A645A]">Payment Method</span>
               <span className="text-xs font-bold uppercase text-[#143D18]">
                 {isUpiOrder ? 'UPI (Manual Verification)' : 'Cash on Delivery'}
               </span>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[#5A645A]">Payment Status</span>
               <StatusBadge status={confirmation.payment_status || 'unpaid'} />
             </div>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[#5A645A]">Private Tracking Token</span>
               <button
                 type="button"
@@ -280,10 +280,10 @@ export function CheckoutPage() {
                     toast.info('Please copy your tracking token manually from above.');
                   }
                 }}
-                className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#1B5E20] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#1B5E20] hover:underline cursor-pointer break-all text-left"
               >
                 {confirmation.lookup_token}
-                <Copy className="h-3.5 w-3.5" />
+                <Copy className="h-3.5 w-3.5 shrink-0" />
               </button>
             </div>
             <p className="text-[11px] text-[#5A645A] pt-1">
@@ -306,8 +306,8 @@ export function CheckoutPage() {
               {upiPayUrl ? (
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3.5 py-2 border border-amber-200 text-xs">
-                    <span>
-                      Dairy UPI ID: <strong className="font-mono text-[#143D18]">{settings.upi_id}</strong>
+                    <span className="min-w-0 break-all">
+                      Dairy UPI ID: <strong className="font-mono text-[#143D18] break-all">{settings.upi_id}</strong>
                     </span>
                     <button
                       type="button"
@@ -401,11 +401,11 @@ export function CheckoutPage() {
   }
 
   const fieldCls =
-    'w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none';
+    'w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none';
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <h1 className="font-display text-3xl font-bold text-[#143D18]">{t('checkout.title')}</h1>
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">{t('checkout.title')}</h1>
 
       {savedAddresses.length > 0 && (
         <div className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4">
@@ -418,7 +418,7 @@ export function CheckoutPage() {
                 key={addr.id}
                 type="button"
                 onClick={() => applySavedAddress(addr)}
-                className="rounded-xl border border-[#1B5E20]/20 bg-[#FAF6EE] px-3 py-2 text-xs font-semibold text-[#143D18] hover:bg-[#E6F3E6] cursor-pointer"
+                className="rounded-xl border border-[#1B5E20]/20 bg-[#FAF6EE] px-3 py-2 text-xs font-semibold text-[#143D18] hover:bg-[#E6F3E6] text-left cursor-pointer"
               >
                 {addr.label}: {addr.house_no}, {addr.street}, {addr.city}
               </button>
@@ -428,7 +428,7 @@ export function CheckoutPage() {
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} className="grid lg:grid-cols-3 gap-6 items-start">
-        <div className="lg:col-span-2 rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-5">
+        <div className="lg:col-span-2 rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-5 min-w-0">
           <h2 className="font-display text-xl font-bold text-[#143D18]">Contact & Delivery Address</h2>
 
           <div className="grid sm:grid-cols-2 gap-4">
@@ -492,7 +492,7 @@ export function CheckoutPage() {
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
               <label className="text-xs font-semibold text-[#143D18] flex items-center gap-1">
                 <MapPin className="h-3.5 w-3.5 text-[#1B5E20]" />
                 Google Maps Location Link (Optional)

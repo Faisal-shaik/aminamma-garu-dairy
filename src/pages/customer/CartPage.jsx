@@ -80,62 +80,64 @@ export function CartPage() {
               return (
                 <div
                   key={item.product_id}
-                  className={`rounded-2xl bg-[#FFFDF8] border p-4 flex flex-col sm:flex-row sm:items-center gap-4 ${
+                  className={`rounded-2xl bg-[#FFFDF8] border p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4 ${
                     unavailable ? 'border-red-300 bg-red-50/40' : 'border-[#1B5E20]/10'
                   }`}
                 >
-                  <img
-                    src={
-                      item.image_url ||
-                      (item.milk_type === 'buffalo'
-                        ? '/images/buffalo-milk.png'
-                        : item.milk_type === 'cow'
-                        ? '/images/cow-milk.png'
-                        : '/images/dairy-products.png')
-                    }
-                    alt={name}
-                    className="h-20 w-20 rounded-xl object-cover shrink-0"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-display font-bold text-[#143D18] truncate">{name}</h3>
-                    <p className="text-xs text-[#5A645A]">
-                      {formatCurrency(item.price_per_unit)} per {item.unit_type}
-                    </p>
-                    {unavailable && (
-                      <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-red-700">
-                        <AlertTriangle className="h-3.5 w-3.5" />
-                        Unavailable or exceeds stock ({item.available_stock} {item.unit_type})
+                  <div className="flex items-start sm:items-center gap-3.5 flex-1 min-w-0">
+                    <img
+                      src={
+                        item.image_url ||
+                        (item.milk_type === 'buffalo'
+                          ? '/images/buffalo-milk.png'
+                          : item.milk_type === 'cow'
+                          ? '/images/cow-milk.png'
+                          : '/images/dairy-products.png')
+                      }
+                      alt={name}
+                      className="h-16 w-16 sm:h-20 sm:w-20 rounded-xl object-cover shrink-0"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-display font-bold text-sm sm:text-base text-[#143D18] break-words">{name}</h3>
+                      <p className="text-xs text-[#5A645A]">
+                        {formatCurrency(item.price_per_unit)} per {item.unit_type}
                       </p>
-                    )}
+                      {unavailable && (
+                        <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-red-700">
+                          <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                          <span>Unavailable or exceeds stock ({item.available_stock} {item.unit_type})</span>
+                        </p>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="flex items-center justify-between sm:justify-end gap-4">
-                    <div className="flex items-center gap-2 rounded-xl border border-[#1B5E20]/20 bg-white px-2 py-1">
+                  <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3 pt-2 border-t border-gray-100 sm:border-t-0 sm:pt-0">
+                    <div className="flex items-center gap-1 rounded-xl border border-[#1B5E20]/20 bg-white px-1.5 py-1">
                       <button
                         type="button"
                         onClick={() => {
                           const next = Number((item.quantity - step).toFixed(3));
                           updateQuantity(item.product_id, next < minQty ? 0 : next);
                         }}
-                        className="p-1 text-[#143D18] hover:bg-[#E6F3E6] rounded-lg cursor-pointer"
+                        className="p-2 text-[#143D18] hover:bg-[#E6F3E6] rounded-lg cursor-pointer"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
-                      <span className="text-xs font-bold min-w-14 text-center">
+                      <span className="text-xs font-bold min-w-12 text-center">
                         {formatQuantity(item.quantity, item.unit_type)}
                       </span>
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.product_id, Number((item.quantity + step).toFixed(3)))}
-                        className="p-1 text-[#143D18] hover:bg-[#E6F3E6] rounded-lg cursor-pointer"
+                        className="p-2 text-[#143D18] hover:bg-[#E6F3E6] rounded-lg cursor-pointer"
                         aria-label="Increase quantity"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                     </div>
 
-                    <p className="font-display font-bold text-[#1B5E20] min-w-20 text-right">
+                    <p className="font-display font-bold text-[#1B5E20] min-w-16 text-right">
                       {formatCurrency(Number(item.price_per_unit) * Number(item.quantity))}
                     </p>
 

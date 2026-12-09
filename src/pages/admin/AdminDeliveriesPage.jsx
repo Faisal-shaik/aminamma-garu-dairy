@@ -212,8 +212,9 @@ export function AdminDeliveriesPage() {
           type="text"
           value={areaSearch}
           onChange={(e) => setAreaSearch(e.target.value)}
+          aria-label="Filter deliveries by area"
           placeholder="Filter by area..."
-          className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+          className="w-full sm:w-auto min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-base sm:text-sm"
         />
         <input
           type="search"
@@ -221,7 +222,7 @@ export function AdminDeliveriesPage() {
           onChange={(e) => setSearch(e.target.value)}
           aria-label="Search deliveries by customer name, mobile, or address"
           placeholder="Search customer, mobile, ID, or address..."
-          className="flex-1 min-w-48 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+          className="w-full sm:w-auto sm:flex-1 sm:min-w-48 min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-base sm:text-sm"
         />
       </div>
 

@@ -52,8 +52,8 @@ export function AdminLedgerPage() {
         </p>
       </div>
 
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex-1 min-w-0 w-full sm:min-w-64 max-w-md">
+      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="w-full lg:flex-1 min-w-0 max-w-md">
           <CustomerSearchSelect
             label="Select Customer"
             includeDeleted

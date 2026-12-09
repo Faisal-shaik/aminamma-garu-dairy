@@ -349,8 +349,8 @@ export function AdminReportsPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 grid sm:grid-cols-2 lg:grid-cols-5 gap-3 no-print">
-        <div className="lg:col-span-2">
+      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+        <div className="sm:col-span-2">
           <label className="block text-xs font-semibold mb-1">Report Type</label>
           <select
             value={reportType}

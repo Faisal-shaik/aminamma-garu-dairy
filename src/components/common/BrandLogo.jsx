@@ -10,7 +10,7 @@ export function BrandLogo({ showTagline = false, light = false, size = 'md' }) {
   };
 
   return (
-    <div className="inline-flex items-center gap-3 select-none">
+    <div className="inline-flex items-center gap-2 sm:gap-3 select-none min-w-0 max-w-full">
       <div
         className={`${iconSizes[size] || iconSizes.md} rounded-2xl bg-[#1B5E20] p-1.5 shadow-sm ring-1 ring-[#F6C945]/40 flex items-center justify-center shrink-0`}
       >
@@ -34,16 +34,16 @@ export function BrandLogo({ showTagline = false, light = false, size = 'md' }) {
           <path d="M41.5 17C44.5 16 47.5 17.5 47.5 20.5C44.5 21.5 41.5 20 41.5 17Z" fill="#F6C945" />
         </svg>
       </div>
-      <div className="leading-tight">
+      <div className="leading-tight min-w-0">
         <span
-          className={`block font-display font-bold tracking-tight ${
-            size === 'lg' ? 'text-xl sm:text-2xl' : size === 'sm' ? 'text-base' : 'text-lg'
+          className={`block font-display font-bold tracking-tight truncate ${
+            size === 'lg' ? 'text-xl sm:text-2xl' : size === 'sm' ? 'text-sm sm:text-base' : 'text-base sm:text-lg'
           } ${light ? 'text-white' : 'text-[#143D18]'}`}
         >
           {t('brandName')}
         </span>
         {showTagline && (
-          <span className={`block text-xs mt-0.5 ${light ? 'text-emerald-100/90' : 'text-[#5A645A]'}`}>
+          <span className={`block text-xs mt-0.5 leading-snug ${light ? 'text-emerald-100/90' : 'text-[#5A645A]'}`}>
             {t('tagline')}
           </span>
         )}

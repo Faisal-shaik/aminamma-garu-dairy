@@ -91,21 +91,21 @@ export function AdminOrdersPage() {
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="w-full sm:w-auto flex flex-wrap items-center gap-2">
           <input
             type="search"
             aria-label="Search orders by number, name, or mobile"
             placeholder="Search order #, name, mobile..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs"
+            className="w-full sm:w-56 rounded-xl border border-gray-200 bg-white px-3 py-2 text-base sm:text-xs"
           />
           <input
             type="date"
             aria-label="Filter by delivery date"
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs"
+            className="w-full sm:w-auto rounded-xl border border-gray-200 bg-white px-3 py-2 text-base sm:text-xs"
           />
         </div>
       </div>
@@ -117,9 +117,9 @@ export function AdminOrdersPage() {
       ) : (
         <div className="space-y-4">
           {filteredOrders.map((ord) => (
-            <div key={ord.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
+            <div key={ord.id} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="space-y-1">
+                <div className="space-y-1 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-sm font-bold text-[#143D18]">{ord.order_number}</span>
                     <StatusBadge status={ord.order_status} />

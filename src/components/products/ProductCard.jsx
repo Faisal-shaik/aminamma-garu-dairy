@@ -89,7 +89,7 @@ export function ProductCard({ product }) {
       : '/images/dairy-products.png';
 
   return (
-    <div className="group flex flex-col rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 shadow-xs hover:shadow-md transition-all overflow-hidden">
+    <div className="group flex flex-col rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 shadow-xs hover:shadow-lg hover:border-[#1B5E20]/20 transition-all duration-300 overflow-hidden">
       <Link to={`/products/${product.id}`} className="relative aspect-[4/3] overflow-hidden bg-[#F2F8F2]">
         <img
           src={product.image_url || fallbackImg}
@@ -97,34 +97,37 @@ export function ProductCard({ product }) {
           className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
           loading="lazy"
         />
-        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          {categoryName && (
-            <span className="rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold text-[#143D18] shadow-xs">
-              {categoryName}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/25 to-transparent" />
+        <div className="absolute top-3 inset-x-3 flex items-start justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5 min-w-0">
+            {categoryName && (
+              <span className="rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[11px] font-bold text-[#143D18] shadow-xs max-w-full truncate">
+                {categoryName}
+              </span>
+            )}
+            <span className="rounded-full bg-[#1B5E20]/90 px-2.5 py-1 text-[11px] font-semibold text-[#F6C945] capitalize">
+              {t(`product.${product.milk_type}`, product.milk_type)}
             </span>
-          )}
-          <span className="rounded-full bg-[#1B5E20]/90 px-2.5 py-1 text-[11px] font-semibold text-[#F6C945] capitalize">
-            {t(`product.${product.milk_type}`, product.milk_type)}
-          </span>
-        </div>
-        <div className="absolute top-3 right-3">
-          {product.is_available && Number(product.available_stock) > 0 ? (
-            <span className="rounded-full bg-emerald-600/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs">
-              {t('product.available')}
-            </span>
-          ) : (
-            <span className="rounded-full bg-red-600/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs">
-              {t('product.outOfStock')}
-            </span>
-          )}
+          </div>
+          <div className="shrink-0">
+            {product.is_available && Number(product.available_stock) > 0 ? (
+              <span className="rounded-full bg-emerald-600/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs whitespace-nowrap">
+                {t('product.available')}
+              </span>
+            ) : (
+              <span className="rounded-full bg-red-600/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs whitespace-nowrap">
+                {t('product.outOfStock')}
+              </span>
+            )}
+          </div>
         </div>
       </Link>
 
-      <div className="flex-1 p-5 flex flex-col justify-between gap-4">
-        <div>
-          <div className="flex items-start justify-between gap-2">
-            <Link to={`/products/${product.id}`}>
-              <h3 className="font-display text-lg font-bold text-[#143D18] group-hover:text-[#2E7D32] transition leading-snug">
+      <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex items-start justify-between gap-2.5">
+            <Link to={`/products/${product.id}`} className="min-w-0 flex-1">
+              <h3 className="font-display text-base sm:text-lg font-bold text-[#143D18] group-hover:text-[#2E7D32] transition leading-snug break-words">
                 {displayName}
               </h3>
             </Link>
@@ -180,7 +183,7 @@ export function ProductCard({ product }) {
                     setCustomMode(false);
                     setSelectedQty(preset.value);
                   }}
-                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  className={`rounded-xl px-3 min-h-9 py-1.5 text-xs font-semibold transition cursor-pointer ${
                     active
                       ? 'bg-[#1B5E20] text-white shadow-xs'
                       : 'bg-[#FAF6EE] text-[#143D18] border border-[#1B5E20]/15 hover:bg-[#E6F3E6]'
@@ -194,7 +197,7 @@ export function ProductCard({ product }) {
               <button
                 type="button"
                 onClick={() => setCustomMode((v) => !v)}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                className={`rounded-xl px-3 min-h-9 py-1.5 text-xs font-semibold transition cursor-pointer ${
                   customMode
                     ? 'bg-[#F6C945] text-[#143D18]'
                     : 'bg-[#FAF6EE] text-[#5A645A] border border-[#1B5E20]/15 hover:bg-[#E6F3E6]'
@@ -214,7 +217,7 @@ export function ProductCard({ product }) {
                 max={Math.min(Number(product.max_quantity || 20), Number(product.available_stock || 20))}
                 value={customVal}
                 onChange={(e) => setCustomVal(e.target.value)}
-                className="w-28 rounded-lg border border-[#1B5E20]/25 bg-white px-2.5 py-1.5 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none"
+                className="w-28 rounded-xl border border-[#1B5E20]/25 bg-white px-3 py-1.5 text-base sm:text-xs font-semibold focus:border-[#1B5E20] focus:outline-none"
               />
               <span className="text-xs text-[#5A645A]">{product.unit_type}</span>
             </div>
@@ -226,24 +229,24 @@ export function ProductCard({ product }) {
               {t('product.unavailable')}
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-2 pt-1">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 pt-1">
               <button
                 type="button"
                 onClick={handleAdd}
                 disabled={!canOrder}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#1B5E20] bg-white px-3 py-2.5 text-xs font-bold text-[#1B5E20] hover:bg-[#E6F3E6] transition disabled:opacity-50 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-[#1B5E20] bg-white px-3 min-h-10 py-2 text-xs font-bold text-[#1B5E20] hover:bg-[#E6F3E6] transition disabled:opacity-50 cursor-pointer"
               >
-                {addedFeedback ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
-                {addedFeedback ? 'Added' : t('product.addToCart')}
+                {addedFeedback ? <Check className="h-4 w-4 shrink-0" /> : <ShoppingCart className="h-4 w-4 shrink-0" />}
+                <span>{addedFeedback ? 'Added' : t('product.addToCart')}</span>
               </button>
               <button
                 type="button"
                 onClick={handleBuyNow}
                 disabled={!canOrder}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1B5E20] px-3 py-2.5 text-xs font-bold text-white hover:bg-[#143D18] transition disabled:opacity-50 cursor-pointer"
+                className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1B5E20] px-3 min-h-10 py-2 text-xs font-bold text-white hover:bg-[#143D18] transition disabled:opacity-50 cursor-pointer"
               >
-                <Zap className="h-4 w-4 text-[#F6C945]" />
-                {t('product.buyNow')}
+                <Zap className="h-4 w-4 text-[#F6C945] shrink-0" />
+                <span>{t('product.buyNow')}</span>
               </button>
             </div>
           )}

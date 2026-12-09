@@ -22,18 +22,20 @@ export function AboutDairyPage() {
       : settings.story_content;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8 sm:space-y-10">
       <div className="rounded-3xl overflow-hidden bg-[#FFFDF8] border border-[#1B5E20]/10 grid lg:grid-cols-2 shadow-xs">
-        <img
-          src={settings.farm_image_url || '/images/farm-story.png'}
-          alt="Aminamma Gari Dairy Farm"
-          className="h-full min-h-[280px] w-full object-cover"
-        />
-        <div className="p-8 sm:p-10 space-y-4">
+        <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
+          <img
+            src={settings.farm_image_url || '/images/farm-story.png'}
+            alt="Aminamma Gari Dairy Farm"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="p-5 sm:p-8 lg:p-10 space-y-4 min-w-0">
           <span className="inline-block rounded-full bg-[#E6F3E6] px-3 py-1 text-xs font-bold text-[#143D18]">
             {settings.business_name}
           </span>
-          <h1 className="font-display text-3xl font-bold text-[#143D18]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">
             {settings.story_title || t('home.dairyStoryTitle')}
           </h1>
           <p className="text-sm sm:text-base text-[#5A645A] leading-relaxed">{storyText}</p>
@@ -58,8 +60,8 @@ export function AboutDairyPage() {
         </div>
       </div>
 
-      <div className="rounded-3xl bg-[#143D18] text-white p-8 grid md:grid-cols-2 gap-6 items-center">
-        <div className="space-y-3">
+      <div className="rounded-3xl bg-[#143D18] text-white p-5 sm:p-8 grid md:grid-cols-2 gap-6 items-center">
+        <div className="space-y-3 min-w-0">
           <h2 className="font-display text-2xl font-bold text-[#F6C945]">Dairy Contact & Location</h2>
           <div className="flex items-start gap-2 text-sm">
             <Phone className="h-4 w-4 text-[#F6C945] shrink-0 mt-1" />
@@ -76,8 +78,8 @@ export function AboutDairyPage() {
             </div>
           </div>
           {settings.contact_email && (
-            <p className="flex items-center gap-2 text-sm">
-              <Mail className="h-4 w-4 text-[#F6C945]" /> {settings.contact_email}
+            <p className="flex items-center gap-2 text-sm min-w-0 break-all">
+              <Mail className="h-4 w-4 text-[#F6C945] shrink-0" /> {settings.contact_email}
             </p>
           )}
           <p className="flex items-start gap-2 text-xs text-emerald-100/90">

@@ -268,7 +268,7 @@ export function CustomerSearchSelect({
 
       {open && (
         <div
-          className="absolute left-0 right-0 z-40 mt-1.5 rounded-2xl border border-[#1B5E20]/20 bg-white shadow-xl overflow-hidden"
+          className="absolute left-0 right-0 sm:min-w-72 z-40 mt-1.5 rounded-2xl border border-[#1B5E20]/20 bg-white shadow-xl overflow-hidden"
           onKeyDown={handleKeyDown}
         >
           <div className="p-2.5 border-b border-gray-100 bg-[#FAF6EE]/70 flex items-center gap-2">
@@ -287,7 +287,7 @@ export function CustomerSearchSelect({
                 setActiveIndex(-1);
               }}
               placeholder={placeholder}
-              className="w-full bg-transparent text-sm text-[#143D18] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-base sm:text-sm text-[#143D18] focus:outline-none"
             />
             {searchText && (
               <button
@@ -331,10 +331,10 @@ export function CustomerSearchSelect({
                 <span>Loading customers...</span>
               </div>
             ) : errorMsg ? (
-              <div className="px-4 py-4 text-xs text-red-700 bg-red-50 flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5">
+              <div className="px-4 py-4 text-xs text-red-700 bg-red-50 flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5 min-w-0 break-words">
                   <AlertCircle className="h-4 w-4 shrink-0" />
-                  {errorMsg}
+                  <span className="min-w-0 break-words">{errorMsg}</span>
                 </span>
                 <button
                   type="button"
@@ -399,7 +399,7 @@ export function CustomerSearchSelect({
           </div>
 
           {!loading && !errorMsg && totalCount > pageSize && (
-            <div className="px-3 py-2 border-t border-gray-100 bg-[#FAF6EE]/70 flex items-center justify-between text-[11px] text-[#5A645A]">
+            <div className="px-3 py-2 border-t border-gray-100 bg-[#FAF6EE]/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5A645A]">
               <span>
                 Page {page} of {totalPages} ({totalCount} customers)
               </span>

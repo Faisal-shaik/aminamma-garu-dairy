@@ -55,8 +55,8 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl bg-white border border-[#1B5E20]/10 p-6 sm:p-8 shadow-sm">
+    <div className="min-h-[75vh] flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-md rounded-3xl bg-white border border-[#1B5E20]/10 p-5 sm:p-8 shadow-sm">
         <h1 className="font-display text-2xl font-bold text-[#143D18]">Set New Password</h1>
         {!session ? (
           <div className="mt-4 space-y-4">
@@ -65,7 +65,7 @@ export function ResetPasswordPage() {
             </p>
             <Link
               to="/forgot-password"
-              className="inline-flex w-full items-center justify-center rounded-xl bg-[#1B5E20] py-2.5 text-sm font-bold text-white hover:bg-[#143D18]"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-[#1B5E20] py-3 text-sm font-bold text-white hover:bg-[#143D18]"
             >
               Request New Reset Link
             </Link>
@@ -79,7 +79,7 @@ export function ResetPasswordPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter new password"
-              className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+              className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
             />
             <input
               type="password"
@@ -88,12 +88,12 @@ export function ResetPasswordPage() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm new password"
-              className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+              className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#1B5E20] py-2.5 text-sm font-bold text-white hover:bg-[#143D18] disabled:opacity-60 cursor-pointer"
+              className="w-full rounded-xl bg-[#1B5E20] py-3 text-sm font-bold text-white hover:bg-[#143D18] disabled:opacity-60 cursor-pointer"
             >
               {loading ? 'Updating...' : 'Update Password'}
             </button>

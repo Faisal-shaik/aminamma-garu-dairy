@@ -166,13 +166,13 @@ export function SubscriptionsPublicPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="rounded-3xl bg-[#143D18] text-white p-8 sm:p-10 space-y-3">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      <div className="rounded-3xl bg-[#143D18] text-white p-5 sm:p-8 lg:p-10 space-y-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6C945] px-3 py-1 text-xs font-bold text-[#143D18]">
-          <CalendarSync className="h-3.5 w-3.5" />
+          <CalendarSync className="h-3.5 w-3.5 shrink-0" />
           Daily, Weekly & Monthly Milk Subscriptions
         </span>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold">
+        <h1 className="font-display text-2xl sm:text-4xl font-bold">
           Subscribe to Fresh Morning & Evening Milk
         </h1>
         <p className="text-sm sm:text-base text-emerald-100/90 max-w-2xl">
@@ -184,7 +184,7 @@ export function SubscriptionsPublicPage() {
       <div className="grid lg:grid-cols-3 gap-6 items-start">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-2 rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 sm:p-8 space-y-5 shadow-xs"
+          className="lg:col-span-2 rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-8 space-y-5 shadow-xs min-w-0"
         >
           <h2 className="font-display text-xl font-bold text-[#143D18]">Configure Your Plan</h2>
 
@@ -212,7 +212,7 @@ export function SubscriptionsPublicPage() {
                   const match = products.find((p) => p.milk_type === type);
                   setSelectedProductId(match ? match.id : '');
                 }}
-                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm"
               >
                 <option value="buffalo">Buffalo Milk</option>
                 <option value="cow">Cow Milk</option>
@@ -224,7 +224,7 @@ export function SubscriptionsPublicPage() {
               <select
                 value={frequency}
                 onChange={(e) => setFrequency(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm"
               >
                 <option value="daily">Daily</option>
                 <option value="weekly">Weekly</option>
@@ -294,7 +294,7 @@ export function SubscriptionsPublicPage() {
                 value={customQty}
                 onChange={(e) => setCustomQty(e.target.value)}
                 placeholder="Custom (L)"
-                className="w-28 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs"
+                className="w-28 rounded-xl border border-gray-200 bg-white px-3 py-2 text-base sm:text-xs"
               />
             </div>
           </div>
@@ -305,7 +305,7 @@ export function SubscriptionsPublicPage() {
               <select
                 value={shift}
                 onChange={(e) => setShift(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm"
               >
                 <option value="morning">Morning ({settings.morning_shift_label})</option>
                 <option value="evening">Evening ({settings.evening_shift_label})</option>
@@ -319,7 +319,7 @@ export function SubscriptionsPublicPage() {
                 value={startDate}
                 min={getTodayIST()}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
             <div>
@@ -329,7 +329,7 @@ export function SubscriptionsPublicPage() {
                 value={endDate}
                 min={startDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
           </div>
@@ -343,7 +343,7 @@ export function SubscriptionsPublicPage() {
                 value={deliveryAddress}
                 onChange={(e) => setDeliveryAddress(e.target.value)}
                 placeholder="House No, Street, Village/Area, City, Pincode"
-                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
             <div>
@@ -353,7 +353,7 @@ export function SubscriptionsPublicPage() {
                 value={areaName}
                 onChange={(e) => setAreaName(e.target.value)}
                 placeholder="Colony or Village name"
-                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
             <div>
@@ -363,7 +363,7 @@ export function SubscriptionsPublicPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Gate hook / ring bell"
-                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm"
               />
             </div>
           </div>

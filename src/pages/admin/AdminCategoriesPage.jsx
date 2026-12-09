@@ -79,11 +79,11 @@ export function AdminCategoriesPage() {
     <div className="space-y-6">
       <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Product Categories</h1>
 
-      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4">
+      <form onSubmit={handleSave} className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4">
         <h2 className="font-display text-lg font-bold text-[#143D18]">
           {form.id ? 'Edit Category' : 'Add New Category'}
         </h2>
-        <div className="grid sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <input
             type="text"
             required
@@ -142,7 +142,7 @@ export function AdminCategoriesPage() {
         </div>
       </form>
 
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6">
+      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6">
         {loading ? (
           <LoadingSpinner />
         ) : categories.length === 0 ? (
@@ -150,14 +150,14 @@ export function AdminCategoriesPage() {
         ) : (
           <div className="divide-y divide-gray-100">
             {categories.map((c) => (
-              <div key={c.id} className="py-3 flex items-center justify-between gap-3">
-                <div>
-                  <p className="font-bold text-[#143D18]">
+              <div key={c.id} className="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="font-bold text-[#143D18] break-words">
                     {c.name} {c.name_te ? `(${c.name_te})` : ''}
                   </p>
-                  <p className="text-xs text-[#5A645A]">{c.description}</p>
+                  <p className="text-xs text-[#5A645A] break-words">{c.description}</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() =>

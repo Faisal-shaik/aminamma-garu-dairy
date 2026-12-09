@@ -16,7 +16,7 @@ export function LoadingSpinner({ label = 'Loading...', fullScreen = false }) {
 
 export function EmptyState({ icon: Icon, title, description, action }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[#1B5E20]/20 bg-[#FFFDF8] p-8 sm:p-10 text-center">
+    <div className="rounded-2xl border border-dashed border-[#1B5E20]/20 bg-[#FFFDF8] p-5 sm:p-10 text-center">
       {Icon && (
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F3E6] text-[#1B5E20]">
           <Icon className="h-6 w-6" />

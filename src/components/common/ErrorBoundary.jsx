@@ -26,8 +26,8 @@ export class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-[70vh] flex items-center justify-center px-4 py-12 bg-[#FAF6EE]">
-          <div className="w-full max-w-md rounded-3xl bg-[#FFFDF8] border border-red-200 p-8 text-center shadow-sm space-y-4">
+        <div className="min-h-[70vh] flex items-center justify-center px-4 py-10 bg-[#FAF6EE]">
+          <div className="w-full max-w-md rounded-3xl bg-[#FFFDF8] border border-red-200 p-5 sm:p-8 text-center shadow-sm space-y-4">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-700">
               <AlertTriangle className="h-6 w-6" />
             </div>

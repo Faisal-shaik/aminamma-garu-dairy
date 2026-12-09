@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ShoppingCart, Zap, ShieldCheck, CalendarSync } from 'lucide-react';
+import { ArrowLeft, ShoppingCart, Zap, ShieldCheck, CalendarSync, AlertCircle } from 'lucide-react';
 import { getProductById } from '../../services/catalogService';
 import { useLanguage } from '../../context/LanguageContext';
 import { useCart } from '../../context/CartContext';
@@ -93,8 +93,8 @@ export function ProductDetailsPage() {
         Back to Products
       </Link>
 
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 overflow-hidden grid md:grid-cols-2 shadow-sm">
-        <div className="bg-[#F2F8F2] aspect-[4/3] md:aspect-auto">
+      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 overflow-hidden grid md:grid-cols-2 shadow-sm items-stretch">
+        <div className="bg-[#F2F8F2] aspect-[4/3] md:aspect-auto md:flex md:items-center md:justify-center overflow-hidden">
           <img
             src={product.image_url || fallbackImg}
             alt={displayName}
@@ -102,7 +102,7 @@ export function ProductDetailsPage() {
           />
         </div>
 
-        <div className="p-6 sm:p-10 space-y-5">
+        <div className="p-5 sm:p-8 lg:p-10 space-y-5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             {product.categories?.name && (
               <span className="rounded-full bg-[#E6F3E6] px-3 py-1 text-xs font-bold text-[#143D18]">
@@ -112,9 +112,18 @@ export function ProductDetailsPage() {
             <span className="rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-bold text-[#B47B00] capitalize">
               {t(`product.${product.milk_type}`, product.milk_type)}
             </span>
+            {product.is_available && Number(product.available_stock) > 0 ? (
+              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+                {t('product.available')}
+              </span>
+            ) : (
+              <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700">
+                {t('product.outOfStock')}
+              </span>
+            )}
           </div>
 
-          <h1 className="font-display text-3xl font-bold text-[#143D18]">{displayName}</h1>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18] break-words">{displayName}</h1>
 
           <div className="flex items-baseline gap-2">
             <span className="font-display text-3xl font-bold text-[#1B5E20]">
@@ -206,34 +215,41 @@ export function ProductDetailsPage() {
                     setCustomMode(true);
                     setCustomDraft(e.target.value);
                   }}
-                  className="w-28 rounded-xl border border-[#1B5E20]/25 bg-white px-3 py-2 text-sm font-bold"
+                  className="w-28 rounded-xl border border-[#1B5E20]/25 bg-white px-3 py-2 text-base sm:text-sm font-bold"
                 />
               </div>
             )}
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-3 pt-2">
-            <button
-              type="button"
-              onClick={handleAdd}
-              disabled={!canOrder}
-              className="flex items-center justify-center gap-2 rounded-2xl border-2 border-[#1B5E20] bg-white py-3.5 text-sm font-bold text-[#1B5E20] hover:bg-[#E6F3E6] transition disabled:opacity-50 cursor-pointer"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              {t('product.addToCart')}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (handleAdd()) navigate('/checkout');
-              }}
-              disabled={!canOrder}
-              className="flex items-center justify-center gap-2 rounded-2xl bg-[#1B5E20] py-3.5 text-sm font-bold text-white hover:bg-[#143D18] transition disabled:opacity-50 cursor-pointer"
-            >
-              <Zap className="h-4 w-4 text-[#F6C945]" />
-              {t('product.buyNow')}
-            </button>
-          </div>
+          {!product.is_available || Number(product.available_stock) <= 0 ? (
+            <div className="flex items-center gap-2 rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-semibold text-red-700">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{t('product.unavailable')}</span>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button
+                type="button"
+                onClick={handleAdd}
+                disabled={!canOrder}
+                className="flex items-center justify-center gap-2 rounded-2xl border-2 border-[#1B5E20] bg-white px-4 py-3.5 text-sm font-bold text-[#1B5E20] hover:bg-[#E6F3E6] transition disabled:opacity-50 cursor-pointer"
+              >
+                <ShoppingCart className="h-4 w-4 shrink-0" />
+                {t('product.addToCart')}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (handleAdd()) navigate('/checkout');
+                }}
+                disabled={!canOrder}
+                className="flex items-center justify-center gap-2 rounded-2xl bg-[#1B5E20] px-4 py-3.5 text-sm font-bold text-white hover:bg-[#143D18] transition disabled:opacity-50 cursor-pointer"
+              >
+                <Zap className="h-4 w-4 text-[#F6C945] shrink-0" />
+                {t('product.buyNow')}
+              </button>
+            </div>
+          )}
 
           {product.is_subscription_eligible && (
             <Link

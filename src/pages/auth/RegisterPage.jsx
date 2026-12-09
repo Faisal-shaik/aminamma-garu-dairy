@@ -52,8 +52,8 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl bg-white border border-[#1B5E20]/10 p-6 sm:p-8 shadow-sm">
+    <div className="min-h-[80vh] flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-md rounded-3xl bg-white border border-[#1B5E20]/10 p-5 sm:p-8 shadow-sm">
         <div className="text-center mb-6">
           <div className="flex justify-center mb-3">
             <BrandLogo size="md" />
@@ -71,7 +71,7 @@ export function RegisterPage() {
               type="text"
               {...register('fullName')}
               placeholder="e.g., Lakshmi Narayana"
-              className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 px-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+              className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 px-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
             />
             {errors.fullName && <p className="text-xs text-red-600 mt-1">{errors.fullName.message}</p>}
           </div>
@@ -82,7 +82,7 @@ export function RegisterPage() {
               type="tel"
               {...register('mobile')}
               placeholder="10-digit mobile number"
-              className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 px-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+              className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 px-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
             />
             {errors.mobile && <p className="text-xs text-red-600 mt-1">{errors.mobile.message}</p>}
           </div>
@@ -93,7 +93,7 @@ export function RegisterPage() {
               type="email"
               {...register('email')}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 px-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+              className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 px-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
             />
             {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>}
           </div>
@@ -104,7 +104,7 @@ export function RegisterPage() {
               type="password"
               {...register('password')}
               placeholder="Minimum 6 characters"
-              className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 px-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+              className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 px-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
             />
             {errors.password && <p className="text-xs text-red-600 mt-1">{errors.password.message}</p>}
           </div>

@@ -300,13 +300,13 @@ export function AdminDashboardPage() {
       )}
 
       {/* KPI Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
         {kpiCards.map((card) => {
           const Icon = card.icon;
           return (
             <div
               key={card.label}
-              className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 shadow-xs flex items-start justify-between gap-3"
+              className="rounded-2xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 shadow-xs flex items-start justify-between gap-3 min-w-0"
             >
               <div className="min-w-0">
                 <p className="text-xs font-medium text-[#5A645A]">{card.label}</p>
@@ -324,7 +324,7 @@ export function AdminDashboardPage() {
 
       {/* Charts */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 shadow-xs">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 shadow-xs min-w-0">
           <h2 className="font-display text-lg font-bold text-[#143D18] mb-4">
             Daily Milk Collection (Last 7 Days - Litres)
           </h2>
@@ -342,7 +342,7 @@ export function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 shadow-xs">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 shadow-xs min-w-0">
           <h2 className="font-display text-lg font-bold text-[#143D18] mb-4">
             Online Sales & Payment Collections (Last 7 Days - ₹)
           </h2>
@@ -363,22 +363,22 @@ export function AdminDashboardPage() {
 
       {/* Bottom Operational Lists */}
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 space-y-3 min-w-0">
+          <div className="flex items-center justify-between gap-2">
             <h3 className="font-display font-bold text-[#143D18]">Recent Orders</h3>
-            <Link to="/admin/orders" className="text-xs font-bold text-[#1B5E20]">View all</Link>
+            <Link to="/admin/orders" className="text-xs font-bold text-[#1B5E20] shrink-0">View all</Link>
           </div>
           {recentOrders.length === 0 ? (
             <p className="text-xs text-[#5A645A]">No orders placed yet.</p>
           ) : (
             <div className="space-y-2.5">
               {recentOrders.map((ord) => (
-                <div key={ord.id} className="flex items-center justify-between text-xs border-b border-gray-100 pb-2">
-                  <div>
-                    <p className="font-bold text-[#143D18]">{ord.customer_name}</p>
-                    <p className="text-[#5A645A] font-mono">{ord.order_number}</p>
+                <div key={ord.id} className="flex items-center justify-between gap-2 text-xs border-b border-gray-100 pb-2">
+                  <div className="min-w-0">
+                    <p className="font-bold text-[#143D18] truncate">{ord.customer_name}</p>
+                    <p className="text-[#5A645A] font-mono truncate">{ord.order_number}</p>
                   </div>
-                  <div className="text-right space-y-1">
+                  <div className="text-right space-y-1 shrink-0">
                     <p className="font-bold text-[#1B5E20]">{formatCurrency(ord.total_amount)}</p>
                     <StatusBadge status={ord.order_status} />
                   </div>
@@ -388,53 +388,55 @@ export function AdminDashboardPage() {
           )}
         </div>
 
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 space-y-3 min-w-0">
+          <div className="flex items-center justify-between gap-2">
             <h3 className="font-display font-bold text-[#143D18]">Pending Deliveries Today</h3>
-            <Link to="/admin/deliveries" className="text-xs font-bold text-[#1B5E20]">Route sheet</Link>
+            <Link to="/admin/deliveries" className="text-xs font-bold text-[#1B5E20] shrink-0">Route sheet</Link>
           </div>
           {upcomingDeliveries.length === 0 ? (
             <p className="text-xs text-[#5A645A]">No pending deliveries for today.</p>
           ) : (
             <div className="space-y-2.5">
               {upcomingDeliveries.map((del) => (
-                <div key={del.id} className="flex items-center justify-between text-xs border-b border-gray-100 pb-2">
-                  <div>
-                    <p className="font-bold text-[#143D18]">{del.customer_name}</p>
-                    <p className="text-[#5A645A] capitalize">
+                <div key={del.id} className="flex items-center justify-between gap-2 text-xs border-b border-gray-100 pb-2">
+                  <div className="min-w-0">
+                    <p className="font-bold text-[#143D18] truncate">{del.customer_name}</p>
+                    <p className="text-[#5A645A] capitalize truncate">
                       {del.shift} · {del.milk_type} ({formatDeliveryQuantity(del)})
                     </p>
                   </div>
-                  <StatusBadge status={del.delivery_status} />
+                  <div className="shrink-0">
+                    <StatusBadge status={del.delivery_status} />
+                  </div>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 space-y-3 min-w-0">
+          <div className="flex items-center justify-between gap-2">
             <h3 className="font-display font-bold text-[#143D18]">Recent Payments</h3>
-            <Link to="/admin/payments" className="text-xs font-bold text-[#1B5E20]">View all</Link>
+            <Link to="/admin/payments" className="text-xs font-bold text-[#1B5E20] shrink-0">View all</Link>
           </div>
           {recentPayments.length === 0 ? (
             <p className="text-xs text-[#5A645A]">No recorded payments yet.</p>
           ) : (
             <div className="space-y-2.5">
               {recentPayments.map((p) => (
-                <div key={p.id} className="flex items-center justify-between text-xs border-b border-gray-100 pb-2">
-                  <div>
-                    <p className="font-bold text-[#143D18]">{p.profiles?.full_name || 'Customer'}</p>
+                <div key={p.id} className="flex items-center justify-between gap-2 text-xs border-b border-gray-100 pb-2">
+                  <div className="min-w-0">
+                    <p className="font-bold text-[#143D18] truncate">{p.profiles?.full_name || 'Customer'}</p>
                     <p className="text-[#5A645A]">{formatDate(p.payment_date)} · {p.payment_method?.toUpperCase()}</p>
                   </div>
-                  <span className="font-bold text-[#1B5E20]">{formatCurrency(p.amount)}</span>
+                  <span className="font-bold text-[#1B5E20] shrink-0">{formatCurrency(p.amount)}</span>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 space-y-3">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-5 space-y-3 min-w-0">
           <div className="flex items-center justify-between">
             <h3 className="font-display font-bold text-[#143D18]">Product Sales Breakdown</h3>
             <Link to="/admin/reports" className="text-xs font-bold text-[#1B5E20]">Reports</Link>

@@ -44,7 +44,7 @@ export function LocationMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t('nav.ourLocations')}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-[#E6F3E6]/75 hover:bg-[#E6F3E6] px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-[#143D18] transition cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/20 bg-[#E6F3E6]/75 hover:bg-[#E6F3E6] px-2.5 sm:px-3 min-h-9 py-1.5 text-xs sm:text-sm font-semibold text-[#143D18] transition cursor-pointer shrink-0"
       >
         <MapPin className="h-4 w-4 text-[#1B5E20] shrink-0" />
         <span className="hidden sm:inline">{t('nav.ourLocations')}</span>
@@ -56,7 +56,7 @@ export function LocationMenu() {
         <div
           role="menu"
           aria-label={t('nav.ourLocations')}
-          className="absolute right-0 z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#1B5E20]/15 bg-[#FFFDF8] p-2 shadow-xl"
+          className="fixed inset-x-3 top-[4.25rem] sm:inset-x-auto sm:top-full sm:absolute sm:right-0 z-50 sm:mt-2 sm:w-72 rounded-2xl border border-[#1B5E20]/15 bg-[#FFFDF8] p-2 shadow-xl"
         >
           <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#5A645A]">
             {t('nav.ourLocations')}

@@ -85,7 +85,7 @@ export function CustomerLayout() {
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6EE] pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#FAF6EE] pb-24 md:pb-0">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 rounded-xl bg-[#143D18] px-4 py-2 text-xs font-bold text-white"
@@ -104,8 +104,8 @@ export function CustomerLayout() {
 
       {/* Desktop & Mobile Top Header */}
       <header className="sticky top-0 z-40 border-b border-[#1B5E20]/10 bg-[#FFFDF8]/95 backdrop-blur-md no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="shrink-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <Link to="/" className="min-w-0 flex-1 md:flex-initial">
             <BrandLogo size="sm" />
           </Link>
 
@@ -129,7 +129,7 @@ export function CustomerLayout() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {installPrompt && (
               <button
                 type="button"
@@ -199,7 +199,7 @@ export function CustomerLayout() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="md:hidden p-2 rounded-xl border border-[#1B5E20]/15 bg-white text-[#143D18]"
+              className="md:hidden min-h-9 min-w-9 p-2 rounded-xl border border-[#1B5E20]/15 bg-white text-[#143D18] flex items-center justify-center cursor-pointer"
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -387,72 +387,72 @@ export function CustomerLayout() {
       </footer>
 
       {/* Mobile Bottom Navigation (Part 19: Home, Products, Cart, My Orders, Profile) */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFDF8] border-t border-[#1B5E20]/15 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.06)] no-print">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFDF8]/95 backdrop-blur-md border-t border-[#1B5E20]/15 px-1.5 py-1.5 flex items-center justify-around gap-0.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] no-print">
         <NavLink
           to="/"
           end
           className={({ isActive }) =>
-            `flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px] font-semibold ${
+            `flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
               isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
             }`
           }
         >
-          <Home className="h-5 w-5" />
-          <span>{t('nav.home')}</span>
+          <Home className="h-5 w-5 shrink-0" />
+          <span className="truncate max-w-full">{t('nav.home')}</span>
         </NavLink>
 
         <NavLink
           to="/products"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px] font-semibold ${
+            `flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
               isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
             }`
           }
         >
-          <ShoppingBag className="h-5 w-5" />
-          <span>{t('nav.products')}</span>
+          <ShoppingBag className="h-5 w-5 shrink-0" />
+          <span className="truncate max-w-full">{t('nav.products')}</span>
         </NavLink>
 
         <NavLink
           to="/cart"
           className={({ isActive }) =>
-            `relative flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px] font-semibold ${
+            `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
               isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
             }`
           }
         >
-          <ShoppingCart className="h-5 w-5" />
+          <ShoppingCart className="h-5 w-5 shrink-0" />
           {itemCount > 0 && (
-            <span className="absolute top-0 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1B5E20] px-1 text-[10px] font-bold text-white">
+            <span className="absolute top-0 right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1B5E20] px-1 text-[10px] font-bold text-white">
               {itemCount}
             </span>
           )}
-          <span>{t('nav.cart')}</span>
+          <span className="truncate max-w-full">{t('nav.cart')}</span>
         </NavLink>
 
         <NavLink
           to={user ? '/account/orders' : '/track-order'}
           className={({ isActive }) =>
-            `flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px] font-semibold ${
+            `flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
               isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
             }`
           }
         >
-          <PackageCheck className="h-5 w-5" />
-          <span>{t('nav.myOrders')}</span>
+          <PackageCheck className="h-5 w-5 shrink-0" />
+          <span className="truncate max-w-full">{t('nav.myOrders')}</span>
         </NavLink>
 
         <NavLink
           to={user ? '/account' : '/login'}
           end
           className={({ isActive }) =>
-            `flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px] font-semibold ${
+            `flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold leading-tight text-center ${
               isActive ? 'text-[#1B5E20]' : 'text-[#5A645A]'
             }`
           }
         >
-          <User className="h-5 w-5" />
-          <span>{t('nav.profile')}</span>
+          <User className="h-5 w-5 shrink-0" />
+          <span className="truncate max-w-full">{t('nav.profile')}</span>
         </NavLink>
       </nav>
     </div>

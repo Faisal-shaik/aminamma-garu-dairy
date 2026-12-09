@@ -98,13 +98,13 @@ export function AdminBillingPage() {
       {/* Generate Invoice Form */}
       <form
         onSubmit={handleGenerate}
-        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4 shadow-xs"
+        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4 shadow-xs"
       >
         <h2 className="font-display text-lg font-bold text-[#143D18] flex items-center gap-2">
           <PlusCircle className="h-5 w-5 text-[#1B5E20]" />
           Generate Customer Bill
         </h2>
-        <div className="grid sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="sm:col-span-2">
             <CustomerSearchSelect
               label="Customer *"
@@ -285,10 +285,10 @@ export function AdminBillingPage() {
           aria-modal="true"
           className="fixed inset-0 z-50 bg-black/55 flex items-start sm:items-center justify-center p-4 overflow-y-auto print:static print:inset-auto print:bg-white print:p-0"
         >
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 shadow-2xl print:shadow-none print:rounded-none">
-            <div className="flex items-start justify-between border-b border-gray-200 pb-4">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-8 space-y-5 shadow-2xl print:shadow-none print:rounded-none">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-gray-200 pb-4">
               <BrandLogo size="sm" showTagline />
-              <div className="flex items-center gap-2 no-print">
+              <div className="flex items-center gap-2 no-print shrink-0">
                 <button
                   type="button"
                   onClick={() => window.print()}

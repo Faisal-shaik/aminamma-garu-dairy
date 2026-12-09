@@ -255,8 +255,8 @@ export function AdminProductsPage() {
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Product Image Upload</label>
-              <div className="flex items-center gap-2">
-                <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B5E20]/25 bg-white px-3 py-2 text-xs font-bold text-[#143D18] cursor-pointer">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                <label className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#1B5E20]/25 bg-white px-3 py-2 text-xs font-bold text-[#143D18] cursor-pointer shrink-0">
                   <Upload className="h-3.5 w-3.5" />
                   {uploading ? 'Uploading...' : 'Upload Image'}
                   <input
@@ -271,7 +271,7 @@ export function AdminProductsPage() {
                   value={form.image_url}
                   onChange={(e) => setForm((f) => ({ ...f, image_url: e.target.value }))}
                   placeholder="or paste image URL"
-                  className="flex-1 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs"
+                  className="w-full min-w-0 sm:flex-1 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs"
                 />
               </div>
             </div>
@@ -355,8 +355,8 @@ export function AdminProductsPage() {
               <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                 <div>
                   <div className="flex justify-between items-start gap-2">
-                    <h3 className="font-display font-bold text-[#143D18]">{p.name}</h3>
-                    <span className="font-bold text-[#1B5E20]">{formatCurrency(p.price_per_unit)}/{p.unit_type}</span>
+                    <h3 className="font-display font-bold text-[#143D18] min-w-0 break-words">{p.name}</h3>
+                    <span className="font-bold text-[#1B5E20] shrink-0 whitespace-nowrap">{formatCurrency(p.price_per_unit)}/{p.unit_type}</span>
                   </div>
                   <p className="text-xs text-[#5A645A] mt-1">
                     {p.categories?.name} · Stock: {formatQuantity(p.available_stock, p.unit_type)}

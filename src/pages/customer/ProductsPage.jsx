@@ -41,18 +41,19 @@ export function ProductsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-3xl font-bold text-[#143D18]">{t('home.ourProducts')}</h1>
+        <div className="min-w-0">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">{t('home.ourProducts')}</h1>
           <p className="text-sm text-[#5A645A] mt-1">{t('home.ourProductsSub')}</p>
         </div>
         <div className="relative w-full md:w-72">
-          <Search className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-3" />
+          <Search className="h-4 w-4 text-[#5A645A] absolute left-3.5 top-3.5 sm:top-3" />
           <input
-            type="text"
+            type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('common.search')}
-            className="w-full rounded-2xl border border-[#1B5E20]/15 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+            aria-label={t('common.search')}
+            className="w-full rounded-2xl border border-[#1B5E20]/15 bg-white pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
           />
         </div>
       </div>
@@ -62,9 +63,9 @@ export function ProductsPage() {
         <button
           type="button"
           onClick={() => setSelectedCategory('all')}
-          className={`rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer ${
+          className={`rounded-full px-4 min-h-9 py-1.5 text-xs font-bold transition cursor-pointer ${
             selectedCategory === 'all'
-              ? 'bg-[#1B5E20] text-white'
+              ? 'bg-[#1B5E20] text-white shadow-xs'
               : 'bg-white text-[#143D18] border border-[#1B5E20]/15 hover:bg-[#E6F3E6]'
           }`}
         >
@@ -75,9 +76,9 @@ export function ProductsPage() {
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategory(cat.id)}
-            className={`rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer ${
+            className={`rounded-full px-4 min-h-9 py-1.5 text-xs font-bold transition cursor-pointer ${
               selectedCategory === cat.id
-                ? 'bg-[#1B5E20] text-white'
+                ? 'bg-[#1B5E20] text-white shadow-xs'
                 : 'bg-white text-[#143D18] border border-[#1B5E20]/15 hover:bg-[#E6F3E6]'
             }`}
           >
@@ -88,7 +89,8 @@ export function ProductsPage() {
         <select
           value={selectedMilkType}
           onChange={(e) => setSelectedMilkType(e.target.value)}
-          className="ml-auto rounded-xl border border-[#1B5E20]/15 bg-white px-3 py-2 text-xs font-semibold text-[#143D18]"
+          aria-label="Filter by milk type"
+          className="w-full sm:w-auto sm:ml-auto rounded-xl border border-[#1B5E20]/15 bg-white px-3.5 min-h-10 py-2 text-sm sm:text-xs font-semibold text-[#143D18]"
         >
           <option value="all">All Milk Types</option>
           <option value="buffalo">{t('product.buffalo')}</option>

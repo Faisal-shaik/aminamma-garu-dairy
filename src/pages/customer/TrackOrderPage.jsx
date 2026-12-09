@@ -57,12 +57,12 @@ export function TrackOrderPage() {
   }, [searchParams]);
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
       <div className="text-center space-y-2">
         <div className="mx-auto h-12 w-12 rounded-2xl bg-[#E6F3E6] text-[#1B5E20] flex items-center justify-center">
           <PackageSearch className="h-6 w-6" />
         </div>
-        <h1 className="font-display text-3xl font-bold text-[#143D18]">Track Your Milk Order</h1>
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#143D18]">Track Your Milk Order</h1>
         <p className="text-sm text-[#5A645A]">
           Enter your Order ID and private verification token from your confirmation screen.
         </p>
@@ -70,7 +70,7 @@ export function TrackOrderPage() {
 
       <form
         onSubmit={handleLookup}
-        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 grid sm:grid-cols-3 gap-3 shadow-xs"
+        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 grid sm:grid-cols-3 gap-3 shadow-xs"
       >
         <input
           type="text"
@@ -78,7 +78,7 @@ export function TrackOrderPage() {
           value={orderNumber}
           onChange={(e) => setOrderNumber(e.target.value)}
           placeholder="Order ID (e.g. ORD-...)"
-          className="rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+          className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
         />
         <input
           type="text"
@@ -86,7 +86,7 @@ export function TrackOrderPage() {
           value={lookupToken}
           onChange={(e) => setLookupToken(e.target.value)}
           placeholder="Tracking Token"
-          className="rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+          className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
         />
         <button
           type="submit"
@@ -99,11 +99,11 @@ export function TrackOrderPage() {
       </form>
 
       {order && (
-        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-5 sm:p-8 space-y-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs text-[#5A645A]">Order Number</p>
-              <h2 className="font-display text-xl font-bold text-[#143D18]">{order.order_number}</h2>
+              <h2 className="font-display text-lg sm:text-xl font-bold text-[#143D18] break-all">{order.order_number}</h2>
             </div>
             <div className="flex items-center gap-2">
               <StatusBadge status={order.order_status} />
@@ -129,11 +129,11 @@ export function TrackOrderPage() {
           <div className="space-y-2">
             <h3 className="font-display font-bold text-sm text-[#143D18]">Order Items</h3>
             {(order.items || []).map((item) => (
-              <div key={item.id} className="flex justify-between text-sm py-1.5 border-b border-gray-100">
-                <span>
+              <div key={item.id} className="flex items-start justify-between gap-3 text-sm py-1.5 border-b border-gray-100">
+                <span className="min-w-0 break-words">
                   {item.product_name} ({formatQuantity(item.quantity, item.unit_type)})
                 </span>
-                <span className="font-bold text-[#143D18]">{formatCurrency(item.line_total)}</span>
+                <span className="font-bold text-[#143D18] shrink-0">{formatCurrency(item.line_total)}</span>
               </div>
             ))}
             <div className="flex justify-between text-base font-bold text-[#1B5E20] pt-2">

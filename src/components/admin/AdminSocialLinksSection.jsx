@@ -153,7 +153,7 @@ export function AdminSocialLinksSection() {
   const inputCls = 'w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-sm';
 
   return (
-    <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-5">
+    <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-5">
       <div>
         <h2 className="font-display text-lg font-bold text-[#143D18] flex items-center gap-2">
           <Link2 className="h-5 w-5 text-[#1B5E20]" />

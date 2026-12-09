@@ -17,8 +17,8 @@ export function ProtectedRoute({ children, requireAdmin = false }) {
 
   if (!isActive) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center p-6">
-        <div className="max-w-md rounded-2xl border border-red-200 bg-white p-8 text-center shadow-sm">
+      <div className="min-h-[60vh] flex items-center justify-center p-4 sm:p-6">
+        <div className="w-full max-w-md rounded-2xl border border-red-200 bg-white p-5 sm:p-8 text-center shadow-sm">
           <h2 className="font-display text-xl font-bold text-red-800">Account Deactivated</h2>
           <p className="mt-2 text-sm text-[#5A645A]">
             Your Aminamma Gari Dairy account is currently inactive. Please contact the dairy administrator for assistance.
@@ -45,8 +45,8 @@ export function ProtectedRoute({ children, requireAdmin = false }) {
 
   if (requireAdmin && !isAdmin) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center p-6">
-        <div className="max-w-md rounded-2xl border border-red-200 bg-white p-8 text-center shadow-sm">
+      <div className="min-h-[60vh] flex items-center justify-center p-4 sm:p-6">
+        <div className="w-full max-w-md rounded-2xl border border-red-200 bg-white p-5 sm:p-8 text-center shadow-sm">
           <h2 className="font-display text-xl font-bold text-red-800">Admin Access Required</h2>
           <p className="mt-2 text-sm text-[#5A645A]">
             Your account does not have administrator permissions for the Aminamma Gari Dairy Admin Portal.

@@ -50,8 +50,8 @@ export function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#143D18] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl bg-[#FFFDF8] p-6 sm:p-8 shadow-2xl border border-[#F6C945]/30">
+    <div className="min-h-screen bg-[#143D18] flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-md rounded-3xl bg-[#FFFDF8] p-5 sm:p-8 shadow-2xl border border-[#F6C945]/30">
         <div className="text-center mb-6">
           <div className="flex justify-center mb-3">
             <BrandLogo size="md" />
@@ -88,7 +88,7 @@ export function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@yourdomain.com"
-                className="w-full rounded-xl border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
               />
             </div>
           </div>
@@ -103,7 +103,7 @@ export function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
               />
             </div>
           </div>

@@ -60,8 +60,8 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl bg-white border border-[#1B5E20]/10 p-6 sm:p-8 shadow-sm">
+    <div className="min-h-[80vh] flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-md rounded-3xl bg-white border border-[#1B5E20]/10 p-5 sm:p-8 shadow-sm">
         <div className="text-center mb-6">
           <div className="flex justify-center mb-3">
             <BrandLogo size="md" />
@@ -81,7 +81,7 @@ export function LoginPage() {
                 type="email"
                 {...register('email')}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 pl-10 pr-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
               />
             </div>
             {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>}
@@ -100,7 +100,7 @@ export function LoginPage() {
                 type="password"
                 {...register('password')}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 pl-10 pr-4 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 bg-[#FAF6EE]/50 pl-10 pr-4 py-2.5 text-base sm:text-sm focus:border-[#1B5E20] focus:outline-none"
               />
             </div>
             {errors.password && <p className="text-xs text-red-600 mt-1">{errors.password.message}</p>}

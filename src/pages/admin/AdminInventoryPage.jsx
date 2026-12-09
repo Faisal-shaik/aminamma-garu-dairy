@@ -152,17 +152,18 @@ export function AdminInventoryPage() {
       {/* Record Wastage / Adjustment */}
       <form
         onSubmit={handleAdjustment}
-        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6 space-y-4"
+        className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6 space-y-4"
       >
         <h2 className="font-display text-lg font-bold text-[#143D18] flex items-center gap-2">
           <PlusCircle className="h-5 w-5 text-[#1B5E20]" />
           Record Milk Wastage or Stock Adjustment
         </h2>
-        <div className="grid sm:grid-cols-3 lg:grid-cols-7 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
           <select
+            aria-label="Milk type"
             value={adjForm.milk_type}
             onChange={(e) => setAdjForm((f) => ({ ...f, milk_type: e.target.value, product_id: '' }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           >
             <option value="buffalo">Buffalo Milk</option>
             <option value="cow">Cow Milk</option>
@@ -173,7 +174,7 @@ export function AdminInventoryPage() {
             required={filteredProducts.length !== 1}
             aria-label="Select product for stock adjustment"
             onChange={(e) => setAdjForm((f) => ({ ...f, product_id: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           >
             {filteredProducts.length !== 1 && (
               <option value="">
@@ -185,18 +186,20 @@ export function AdminInventoryPage() {
             ))}
           </select>
           <select
+            aria-label="Shift"
             value={adjForm.shift}
             onChange={(e) => setAdjForm((f) => ({ ...f, shift: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           >
             <option value="morning">Morning Shift</option>
             <option value="evening">Evening Shift</option>
             <option value="all">All Shifts</option>
           </select>
           <select
+            aria-label="Movement type"
             value={adjForm.movement_type}
             onChange={(e) => setAdjForm((f) => ({ ...f, movement_type: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           >
             <option value="wastage">Wastage / Spoilage (-)</option>
             <option value="adjustment">Manual Adjustment (+/-)</option>
@@ -205,23 +208,26 @@ export function AdminInventoryPage() {
             type="number"
             step="0.01"
             required
+            aria-label="Quantity change"
             placeholder="Quantity (+/-)"
             value={adjForm.quantity}
             onChange={(e) => setAdjForm((f) => ({ ...f, quantity: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           />
           <input
             type="date"
+            aria-label="Movement date"
             value={adjForm.movement_date}
             onChange={(e) => setAdjForm((f) => ({ ...f, movement_date: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           />
           <input
             type="text"
+            aria-label="Reason or notes"
             placeholder="Reason / Notes"
             value={adjForm.notes}
             onChange={(e) => setAdjForm((f) => ({ ...f, notes: e.target.value }))}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+            className="w-full min-w-0 sm:col-span-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
           />
         </div>
         <button
@@ -234,7 +240,7 @@ export function AdminInventoryPage() {
       </form>
 
       {/* Movement Log */}
-      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-6">
+      <div className="rounded-3xl bg-[#FFFDF8] border border-[#1B5E20]/10 p-4 sm:p-6">
         <h2 className="font-display text-lg font-bold text-[#143D18] mb-4">Inventory Audit Movements</h2>
         {loading ? (
           <LoadingSpinner />
