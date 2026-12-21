@@ -15,7 +15,7 @@ function flattenKeys(obj, prefix = '') {
 }
 
 describe('End-to-End Integration & Security Static Audit', () => {
-  it('verifies all 15 SQL migrations exist and cover all 22 tables with RLS enabled', () => {
+  it('verifies all 16 SQL migrations exist and cover all 33 tables with RLS enabled', () => {
     const migDir = path.join(ROOT, 'supabase/migrations');
     const files = fs.readdirSync(migDir).sort();
     expect(files).toEqual([
@@ -34,6 +34,7 @@ describe('End-to-End Integration & Security Static Audit', () => {
       '013_fix_public_products_policy_anon.sql',
       '014_fix_profile_update_rls_recursion.sql',
       '015_account_deletion.sql',
+      '016_milk_inventory_module.sql',
     ]);
 
     const allSql = files.map((f) => fs.readFileSync(path.join(migDir, f), 'utf8')).join('\n');
@@ -60,6 +61,17 @@ describe('End-to-End Integration & Security Static Audit', () => {
       'milk_quality_records',
       'subscription_history',
       'audit_logs',
+      'buffaloes',
+      'buffalo_batches',
+      'buffalo_batch_members',
+      'buffalo_health_records',
+      'buffalo_vaccinations',
+      'buffalo_milk_collections',
+      'milk_collection_edits_audit',
+      'milk_distribution_destinations',
+      'milk_distribution',
+      'milk_distribution_audit',
+      'milk_shift_locks',
     ];
 
     for (const tbl of requiredTables) {

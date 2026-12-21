@@ -54,6 +54,7 @@ export function AdminLayout() {
       key: 'milk',
       label: 'Milk & Quality',
       items: [
+        { to: '/admin/milk-inventory', label: t('admin.farmMilkInventory'), icon: Milk },
         { to: '/admin/collections', label: t('admin.milkCollection'), icon: Milk },
         { to: '/admin/inventory', label: t('admin.milkInventory'), icon: Warehouse },
         { to: '/admin/rates', label: t('admin.rateManagement'), icon: Gauge },
