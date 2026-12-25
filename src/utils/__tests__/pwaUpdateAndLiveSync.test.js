@@ -4,12 +4,14 @@ import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
+  AUTO_RELOAD_GUARD_KEY,
   CHUNK_RECOVERY_STORAGE_KEY,
   attemptChunkRecovery,
   clearChunkRecoveryFlag,
   createPwaUpdateManager,
   isChunkLoadError,
   isSensitiveTransactionRoute,
+  registerCustomServiceWorker,
 } from '../pwaUpdate';
 import {
   PUBLIC_REALTIME_TABLES,
@@ -124,16 +126,18 @@ describe('Controlled PWA Update System & Stale Chunk Recovery', () => {
     await expect(manager.checkForUpdates({ force: true })).resolves.toBe(false);
     navigatorObj.onLine = true;
 
-    // Multiple onNeedRefresh emissions only notify banner once
+    // Multiple onNeedRefresh emissions only notify banner once and automatically activate on safe routes without user click
     callbacks.onNeedRefresh();
     callbacks.onNeedRefresh();
     expect(needRefreshSpy).toHaveBeenCalledTimes(1);
-
-    // applyUpdate ("Update Now") calls updateSWFn(true) and reloads cleanly once when controllerchange fires
-    const ok = await manager.applyUpdate();
-    expect(ok).toBe(true);
+    await Promise.resolve();
+    expect(updateSWMock).toHaveBeenCalledTimes(1);
     expect(updateSWMock).toHaveBeenCalledWith(true);
+    expect(manager.getState().applying).toBe(true);
     expect(reloadSpy).not.toHaveBeenCalled();
+
+    // Duplicate applyUpdate while activation is already in progress is safely ignored
+    await expect(manager.applyUpdate()).resolves.toBe(false);
 
     swContainer.emit('controllerchange');
     swContainer.emit('controllerchange');
@@ -205,17 +209,422 @@ describe('Controlled PWA Update System & Stale Chunk Recovery', () => {
     expect(attemptChunkRecovery({ storage, navigatorObj: { onLine: true }, reloadFn })).toBe(false);
     expect(reloadFn).toHaveBeenCalledTimes(1);
 
-    // Clearing flag on next healthy route allows future deployments to recover
+    // Clear flag on next healthy route allows future deployments to recover
     clearChunkRecoveryFlag(storage);
     expect(storage.getItem(CHUNK_RECOVERY_STORAGE_KEY)).toBeNull();
   });
 
-  it('configures VitePWA prompt mode, Workbox cleanup/runtime image cache, Vercel SW headers, and bilingual banner', () => {
+  it('awaits waiting-worker promotion before lazy-chunk reload and falls back after bounded timeout', async () => {
+    const store = new Map();
+    const storage = {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k),
+    };
+
+    // Case 1: waiting SW is promoted and controllerchange fires before timeout -> reload runs after controllerchange
+    const callOrder = [];
+    const swContainer = createMockEventTarget({
+      getRegistration: vi.fn().mockResolvedValue({
+        waiting: {
+          postMessage: (msg) => {
+            callOrder.push(`post:${msg?.type}`);
+          },
+        },
+      }),
+    });
+    const reloadFn = vi.fn(() => callOrder.push('reload'));
+
+    const recoveryPromise = attemptChunkRecovery({
+      storage,
+      navigatorObj: { onLine: true, serviceWorker: swContainer },
+      reloadFn,
+      maxWaitMs: 500,
+    });
+
+    await vi.waitFor(() => {
+      expect(callOrder).toEqual(['post:SKIP_WAITING']);
+    });
+    expect(reloadFn).not.toHaveBeenCalled();
+
+    swContainer.emit('controllerchange');
+    await expect(recoveryPromise).resolves.toBe(true);
+    expect(callOrder).toEqual(['post:SKIP_WAITING', 'reload']);
+
+    // Case 2: hanging getRegistration / delayed controllerchange obeys bounded timeout instead of hanging
+    clearChunkRecoveryFlag(storage);
+    const hangingSw = createMockEventTarget({
+      getRegistration: vi.fn(() => new Promise(() => {})),
+    });
+    const timeoutReload = vi.fn();
+    const boundedPromise = attemptChunkRecovery({
+      storage,
+      navigatorObj: { onLine: true, serviceWorker: hangingSw },
+      reloadFn: timeoutReload,
+      maxWaitMs: 400,
+    });
+
+    expect(timeoutReload).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(450);
+    await expect(boundedPromise).resolves.toBe(true);
+    expect(timeoutReload).toHaveBeenCalledTimes(1);
+  });
+
+  it('skips reload on first-ever SW install, auto-reloads on version upgrades, promotes waiting SW, protects sensitive routes, and guards against reload loops', async () => {
+    const store = new Map();
+    const storage = {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: (k) => store.delete(k),
+    };
+
+    // 1) First-ever SW installation (controller starts null) must NOT reload
+    const swFirst = createMockEventTarget({ controller: null });
+    const reloadFirst = vi.fn();
+    let cbFirst;
+    const mgrFirst = createPwaUpdateManager({
+      registerSWImpl: (opts) => {
+        cbFirst = opts;
+        return vi.fn();
+      },
+      windowObj: createMockEventTarget({ location: { pathname: '/', reload: reloadFirst } }),
+      documentObj: createMockEventTarget({ visibilityState: 'visible' }),
+      navigatorObj: { onLine: true, serviceWorker: swFirst },
+      storage,
+      periodicIntervalMs: 0,
+    });
+    await mgrFirst.start();
+    cbFirst.onRegisteredSW('/sw.js', { update: vi.fn().mockResolvedValue(undefined) });
+    swFirst.controller = { scriptURL: '/sw.js' };
+    swFirst.emit('controllerchange');
+    expect(reloadFirst).not.toHaveBeenCalled();
+
+    // Subsequent upgrade on the same session DOES auto-reload once
+    swFirst.emit('controllerchange');
+    expect(reloadFirst).toHaveBeenCalledTimes(1);
+    expect(storage.getItem(AUTO_RELOAD_GUARD_KEY)).toBeTruthy();
+    mgrFirst.destroy();
+
+    // 2) Reload-loop guard suppresses auto-reload AND preserves pendingDeferredUpdate until cooldown expires
+    const swLoop = createMockEventTarget({ controller: { scriptURL: '/sw.js' } });
+    const reloadLoop = vi.fn();
+    const applyLoopMock = vi.fn().mockResolvedValue(undefined);
+    const loopStatuses = [];
+    let cbLoop;
+    const mgrLoop = createPwaUpdateManager({
+      registerSWImpl: (opts) => {
+        cbLoop = opts;
+        return applyLoopMock;
+      },
+      windowObj: createMockEventTarget({ location: { pathname: '/', reload: reloadLoop } }),
+      documentObj: createMockEventTarget({ visibilityState: 'visible' }),
+      navigatorObj: { onLine: true, serviceWorker: swLoop },
+      storage,
+      onUpdateStateChange: (s) => loopStatuses.push(s.status),
+      autoReloadCooldownMs: 15000,
+      periodicIntervalMs: 0,
+    });
+    await mgrLoop.start();
+    cbLoop.onNeedRefresh();
+    expect(applyLoopMock).not.toHaveBeenCalled();
+    expect(reloadLoop).not.toHaveBeenCalled();
+    expect(mgrLoop.getState().pendingDeferredUpdate).toBe(true);
+    expect(loopStatuses[loopStatuses.length - 1]).toBe('deferred');
+    // Still inside cooldown on route change -> stays deferred
+    expect(mgrLoop.notifyRouteChange('/products')).toBe(false);
+    expect(mgrLoop.getState().pendingDeferredUpdate).toBe(true);
+    swLoop.emit('controllerchange');
+    expect(reloadLoop).not.toHaveBeenCalled();
+    // Advance past reload cooldown -> deferred update is now eligible and activates on route change
+    vi.advanceTimersByTime(20000);
+    expect(mgrLoop.notifyRouteChange('/account')).toBe(true);
+    expect(applyLoopMock).toHaveBeenCalledWith(true);
+    swLoop.emit('controllerchange');
+    expect(reloadLoop).toHaveBeenCalledTimes(1);
+    mgrLoop.destroy();
+
+    // Advance past reload cooldown and test sensitive-route deferral + waiting worker promotion
+    vi.advanceTimersByTime(20000);
+    let activePath = '/checkout';
+    const stateChanges = [];
+    const reloadCheckout = vi.fn();
+    const postMessageSpy = vi.fn();
+    const swCheckout = createMockEventTarget({ controller: { scriptURL: '/sw.js' } });
+    let cbCheckout;
+    const mgrCheckout = createPwaUpdateManager({
+      registerSWImpl: (opts) => {
+        cbCheckout = opts;
+        return vi.fn().mockResolvedValue(undefined);
+      },
+      windowObj: createMockEventTarget({ location: { reload: reloadCheckout } }),
+      documentObj: createMockEventTarget({ visibilityState: 'visible' }),
+      navigatorObj: { onLine: true, serviceWorker: swCheckout },
+      storage,
+      getPathname: () => activePath,
+      onUpdateStateChange: (s) => stateChanges.push(s.status),
+      periodicIntervalMs: 0,
+    });
+    await mgrCheckout.start();
+    const regCheckout = {
+      waiting: { postMessage: postMessageSpy },
+      update: vi.fn().mockResolvedValue(undefined),
+    };
+    cbCheckout.onRegisteredSW('/sw.js', regCheckout);
+
+    // Waiting SW on /checkout defers without posting SKIP_WAITING prematurely
+    expect(postMessageSpy).not.toHaveBeenCalled();
+    expect(stateChanges).toContain('deferred');
+    expect(mgrCheckout.getState().pendingDeferredUpdate).toBe(true);
+
+    // Also if controllerchange fires while on /checkout, reload stays deferred until route exit
+    swCheckout.emit('controllerchange');
+    expect(reloadCheckout).not.toHaveBeenCalled();
+
+    // Still stays deferred when moving to /reset-password
+    activePath = '/reset-password';
+    expect(mgrCheckout.notifyRouteChange('/reset-password')).toBe(false);
+    expect(reloadCheckout).not.toHaveBeenCalled();
+
+    // Navigating away to a safe route completes deferred reload automatically
+    activePath = '/products';
+    expect(mgrCheckout.notifyRouteChange('/products')).toBe(true);
+    expect(reloadCheckout).toHaveBeenCalledTimes(1);
+    mgrCheckout.destroy();
+
+    // 2b) Waiting SW deferred on /checkout WITHOUT prior controllerchange promotes on route exit
+    vi.advanceTimersByTime(20000);
+    let pathDeferredWait = '/checkout';
+    const reloadDeferredWait = vi.fn();
+    const applyDeferredWait = vi.fn().mockResolvedValue(undefined);
+    const swDeferredWait = createMockEventTarget({ controller: { scriptURL: '/sw.js' } });
+    let cbDeferredWait;
+    const mgrDeferredWait = createPwaUpdateManager({
+      registerSWImpl: (opts) => {
+        cbDeferredWait = opts;
+        return applyDeferredWait;
+      },
+      windowObj: createMockEventTarget({ location: { reload: reloadDeferredWait } }),
+      documentObj: createMockEventTarget({ visibilityState: 'visible' }),
+      navigatorObj: { onLine: true, serviceWorker: swDeferredWait },
+      storage,
+      getPathname: () => pathDeferredWait,
+      periodicIntervalMs: 0,
+    });
+    await mgrDeferredWait.start();
+    cbDeferredWait.onRegisteredSW('/sw.js', {
+      waiting: { postMessage: vi.fn() },
+      update: vi.fn().mockResolvedValue(undefined),
+    });
+    expect(applyDeferredWait).not.toHaveBeenCalled();
+    pathDeferredWait = '/account';
+    expect(mgrDeferredWait.notifyRouteChange('/account')).toBe(true);
+    expect(applyDeferredWait).toHaveBeenCalledWith(true);
+    swDeferredWait.emit('controllerchange');
+    expect(reloadDeferredWait).toHaveBeenCalledTimes(1);
+    mgrDeferredWait.destroy();
+
+    // 3) Waiting worker on a safe route triggers automatic promotion + BFCache pageshow check
+    vi.advanceTimersByTime(20000);
+    const updateWaitingMock = vi.fn().mockResolvedValue(undefined);
+    const swWaiting = createMockEventTarget({ controller: { scriptURL: '/sw.js' } });
+    const winWaiting = createMockEventTarget({ location: { pathname: '/', reload: vi.fn() } });
+    const applyWaitingFn = vi.fn().mockResolvedValue(undefined);
+    let cbWaiting;
+    const mgrWaiting = createPwaUpdateManager({
+      registerSWImpl: (opts) => {
+        cbWaiting = opts;
+        return applyWaitingFn;
+      },
+      windowObj: winWaiting,
+      documentObj: createMockEventTarget({ visibilityState: 'visible' }),
+      navigatorObj: { onLine: true, serviceWorker: swWaiting },
+      storage,
+      periodicIntervalMs: 0,
+    });
+    await mgrWaiting.start();
+    cbWaiting.onRegisteredSW('/sw.js', {
+      waiting: { postMessage: vi.fn() },
+      update: updateWaitingMock,
+    });
+    expect(applyWaitingFn).toHaveBeenCalledWith(true);
+
+    // iOS BFCache pageshow (persisted: true) forces immediate check even within cooldown
+    winWaiting.emit('pageshow', { persisted: true });
+    await Promise.resolve();
+    expect(updateWaitingMock).toHaveBeenCalledTimes(2);
+    mgrWaiting.destroy();
+  });
+
+  it('prevents cross-tab reload on /checkout when a safe-route tab activates a waiting worker via custom SW registration', async () => {
+    const createTabStorage = () => {
+      const m = new Map();
+      return {
+        getItem: (k) => (m.has(k) ? m.get(k) : null),
+        setItem: (k, v) => m.set(k, String(v)),
+        removeItem: (k) => m.delete(k),
+      };
+    };
+
+    // Shared browser SW backend across two open tabs of the same origin
+    const containers = [];
+    const registrations = [];
+    let activeController = { scriptURL: '/sw.js', version: 1 };
+    let nextWorker = null;
+
+    const createTabSwContainer = () => {
+      const container = createMockEventTarget({
+        get controller() {
+          return activeController;
+        },
+        register: vi.fn(async () => {
+          const reg = createMockEventTarget({
+            installing: null,
+            waiting: nextWorker,
+            active: activeController,
+            update: vi.fn().mockResolvedValue(undefined),
+          });
+          registrations.push(reg);
+          return reg;
+        }),
+      });
+      containers.push(container);
+      return container;
+    };
+
+    const swTabA = createTabSwContainer();
+    const swTabB = createTabSwContainer();
+    const reloadTabA = vi.fn();
+    const reloadTabB = vi.fn();
+    let pathTabA = '/products';
+    let pathTabB = '/checkout';
+    const tabBStatuses = [];
+
+    const mgrTabA = createPwaUpdateManager({
+      registerSWImpl: registerCustomServiceWorker({
+        navigatorObj: { onLine: true, serviceWorker: swTabA },
+        isDev: false,
+      }),
+      windowObj: createMockEventTarget({ location: { reload: reloadTabA } }),
+      documentObj: createMockEventTarget({ visibilityState: 'visible' }),
+      navigatorObj: { onLine: true, serviceWorker: swTabA },
+      storage: createTabStorage(),
+      getPathname: () => pathTabA,
+      periodicIntervalMs: 0,
+    });
+
+    const mgrTabB = createPwaUpdateManager({
+      registerSWImpl: registerCustomServiceWorker({
+        navigatorObj: { onLine: true, serviceWorker: swTabB },
+        isDev: false,
+      }),
+      windowObj: createMockEventTarget({ location: { reload: reloadTabB } }),
+      documentObj: createMockEventTarget({ visibilityState: 'visible' }),
+      navigatorObj: { onLine: true, serviceWorker: swTabB },
+      storage: createTabStorage(),
+      getPathname: () => pathTabB,
+      onUpdateStateChange: (s) => tabBStatuses.push(s.status),
+      periodicIntervalMs: 0,
+    });
+
+    await mgrTabA.start();
+    await mgrTabB.start();
+    await Promise.resolve();
+    expect(swTabA.register).toHaveBeenCalledWith('/sw.js', { scope: '/' });
+    expect(swTabB.register).toHaveBeenCalledWith('/sw.js', { scope: '/' });
+
+    // Deploy new SW v2 -> reaches waiting in both tabs; Tab A promotes it via SKIP_WAITING
+    const promotedByPostMessage = vi.fn((msg) => {
+      if (msg?.type === 'SKIP_WAITING') {
+        activeController = { scriptURL: '/sw.js', version: 2 };
+        registrations.forEach((r) => {
+          r.waiting = null;
+          r.active = activeController;
+        });
+        // Real browser broadcasts controllerchange to ALL open tabs of this origin
+        containers.forEach((c) => c.emit('controllerchange'));
+      }
+    });
+
+    const workerA = createMockEventTarget({ state: 'installing', postMessage: promotedByPostMessage });
+    const workerB = createMockEventTarget({ state: 'installing', postMessage: promotedByPostMessage });
+    nextWorker = workerA;
+
+    registrations[0].installing = workerA;
+    registrations[1].installing = workerB;
+    registrations[0].emit('updatefound');
+    registrations[1].emit('updatefound');
+
+    // v2 finishes installing while Tab B is on /checkout and Tab A is on /products
+    workerB.state = 'installed';
+    registrations[1].waiting = workerB;
+    workerB.emit('statechange');
+
+    // Tab B stays quiet/deferred without calling SKIP_WAITING or reloading
+    expect(promotedByPostMessage).not.toHaveBeenCalled();
+    expect(reloadTabB).not.toHaveBeenCalled();
+    expect(mgrTabB.getState().pendingDeferredUpdate).toBe(true);
+    expect(tabBStatuses[tabBStatuses.length - 1]).toBe('deferred');
+
+    // Now Tab A (/products) receives installed update -> automatically calls SKIP_WAITING -> controllerchange hits BOTH tabs
+    workerA.state = 'installed';
+    registrations[0].waiting = workerA;
+    workerA.emit('statechange');
+    await vi.waitFor(() => {
+      expect(promotedByPostMessage).toHaveBeenCalledWith({ type: 'SKIP_WAITING' });
+      expect(reloadTabA).toHaveBeenCalledTimes(1);
+    });
+
+    // CRITICAL: Tab B on /checkout MUST NOT reload from Tab A's activation
+    expect(reloadTabB).not.toHaveBeenCalled();
+    expect(mgrTabB.getState().pendingDeferredUpdate).toBe(true);
+
+    // Moving to /reset-password continues to protect Tab B from reloading
+    pathTabB = '/reset-password';
+    expect(mgrTabB.notifyRouteChange('/reset-password')).toBe(false);
+    expect(reloadTabB).not.toHaveBeenCalled();
+
+    // Once user leaves sensitive checkout/reset-password flow, Tab B completes its deferred reload once
+    pathTabB = '/orders';
+    expect(mgrTabB.notifyRouteChange('/orders')).toBe(true);
+    expect(reloadTabB).toHaveBeenCalledTimes(1);
+
+    mgrTabA.destroy();
+    mgrTabB.destroy();
+
+    // Also verify first-ever SW install notifies onOfflineReady only (no needRefresh, no reload)
+    let firstCtrl = null;
+    const swFirstOnly = createMockEventTarget({
+      get controller() {
+        return firstCtrl;
+      },
+      register: vi.fn(async () => firstReg),
+    });
+    const firstWorker = createMockEventTarget({ state: 'installing', postMessage: vi.fn() });
+    const firstReg = createMockEventTarget({ installing: firstWorker, waiting: null, update: vi.fn() });
+    const needRefreshFirst = vi.fn();
+    const offlineReadyFirst = vi.fn();
+    const regFn = registerCustomServiceWorker({
+      navigatorObj: { onLine: true, serviceWorker: swFirstOnly },
+      isDev: false,
+    });
+    regFn({ immediate: true, onNeedRefresh: needRefreshFirst, onOfflineReady: offlineReadyFirst });
+    await Promise.resolve();
+    firstWorker.state = 'installed';
+    firstWorker.emit('statechange');
+    expect(offlineReadyFirst).toHaveBeenCalledTimes(1);
+    expect(needRefreshFirst).not.toHaveBeenCalled();
+  });
+
+  it('configures VitePWA injectRegister:false with custom SW manager, keeps Vercel no-cache headers, and renders bilingual banner', () => {
     const viteCfg = read('vite.config.js');
     const vercelCfg = read('vercel.json');
     const banner = read('src/components/common/PwaUpdateBanner.jsx');
 
     expect(viteCfg).toContain("registerType: 'prompt'");
+    expect(viteCfg).toContain('injectRegister: false');
+    expect(viteCfg).not.toContain("registerType: 'autoUpdate'");
+    expect(viteCfg).not.toContain('skipWaiting: true');
+    expect(viteCfg).not.toContain('clientsClaim: true');
     expect(viteCfg).toContain('cleanupOutdatedCaches: true');
     expect(viteCfg).toContain("globIgnores: ['images/**']");
     expect(viteCfg).toContain("handler: 'StaleWhileRevalidate'");
@@ -223,12 +632,18 @@ describe('Controlled PWA Update System & Stale Chunk Recovery', () => {
     expect(viteCfg).toContain('google');
 
     expect(vercelCfg).toContain('"/sw.js"');
+    expect(vercelCfg).toContain('"/index.html"');
+    expect(vercelCfg).toContain('"/"');
     expect(vercelCfg).toContain('no-cache, no-store, must-revalidate');
 
+    expect(banner).not.toContain('virtual:pwa-register');
+    expect(banner).toContain('registerCustomServiceWorker');
     expect(banner).toContain("t('pwa.updateTitle')");
     expect(banner).toContain("t('pwa.updateNow')");
     expect(banner).toContain("t('pwa.later')");
+    expect(banner).toContain("t('pwa.updating')");
     expect(banner).toContain("t('pwa.checkoutSafeNote')");
+    expect(banner).toContain('notifyRouteChange');
 
     expect(en.pwa.updateTitle).toBe('A new version of Aminamma Gari Dairy is available.');
     expect(te.pwa.updateTitle.length).toBeGreaterThan(10);
