@@ -188,29 +188,240 @@ export async function generatePaymentReceiptPdf(payment, settings) {
   doc.save(`${payment.receipt_number}.pdf`);
 }
 
-export async function generateTableReportPdf(title, subtitle, headers, rows, filename) {
+function triggerPdfBlobDownload(blob, filename) {
+  if (!blob || Number(blob.size || 0) <= 0) {
+    throw new Error('Cannot download an empty PDF file.');
+  }
+  const safeFilename = String(filename || 'report.pdf').trim() || 'report.pdf';
+  if (typeof navigator !== 'undefined' && typeof navigator.msSaveOrOpenBlob === 'function') {
+    navigator.msSaveOrOpenBlob(blob, safeFilename);
+    return { filename: safeFilename, size: blob.size, mimeType: blob.type };
+  }
+  if (typeof document === 'undefined' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') {
+    throw new Error('File download is not supported in this browser environment.');
+  }
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', safeFilename);
+  link.setAttribute('rel', 'noopener');
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  try {
+    link.click();
+  } finally {
+    if (link.parentNode) link.parentNode.removeChild(link);
+    if (typeof URL.revokeObjectURL === 'function') {
+      setTimeout(() => {
+        try {
+          URL.revokeObjectURL(url);
+        } catch {
+          // Ignore revocation errors
+        }
+      }, 4000);
+    }
+  }
+  return { filename: safeFilename, size: blob.size, mimeType: blob.type };
+}
+
+function normalizeTableReportArgs(titleOrOptions, subtitle, headers, rows, filename) {
+  if (titleOrOptions && typeof titleOrOptions === 'object' && !Array.isArray(titleOrOptions)) {
+    return {
+      title: titleOrOptions.title || 'Inventory Report',
+      subtitle: titleOrOptions.subtitle || '',
+      businessName: titleOrOptions.businessName || 'Aminamma Gari Dairy',
+      reportDate: titleOrOptions.reportDate || formatDate(new Date()),
+      dateRange: titleOrOptions.dateRange || '',
+      totalsSummary: Array.isArray(titleOrOptions.totalsSummary) ? titleOrOptions.totalsSummary : [],
+      headers: titleOrOptions.headers,
+      rows: titleOrOptions.rows,
+      filename: titleOrOptions.filename,
+    };
+  }
+  return {
+    title: titleOrOptions || 'Inventory Report',
+    subtitle: subtitle || '',
+    businessName: 'Aminamma Gari Dairy',
+    reportDate: formatDate(new Date()),
+    dateRange: '',
+    totalsSummary: [],
+    headers,
+    rows,
+    filename,
+  };
+}
+
+export async function buildTableReportPdfBlob(titleOrOptions, subtitle, headers, rows, filename) {
+  const opts = normalizeTableReportArgs(titleOrOptions, subtitle, headers, rows, filename);
+  if (!Array.isArray(opts.headers) || opts.headers.length === 0) {
+    throw new Error('Cannot generate PDF: report headers are missing.');
+  }
+  if (!Array.isArray(opts.rows)) {
+    throw new Error('Cannot generate PDF: report rows must be an array.');
+  }
+
   const { jsPDF, autoTable } = await loadPdfModules();
-  const doc = new jsPDF({ orientation: headers.length > 6 ? 'landscape' : 'portrait' });
+  const doc = new jsPDF({ orientation: opts.headers.length > 6 ? 'landscape' : 'portrait' });
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+
   doc.setFillColor(27, 94, 32);
-  doc.rect(0, 0, doc.internal.pageSize.getWidth(), 24, 'F');
+  doc.rect(0, 0, pageWidth, 28, 'F');
   doc.setTextColor(255, 255, 255);
-  doc.setFontSize(14);
+  doc.setFontSize(13);
   doc.setFont('helvetica', 'bold');
-  doc.text(`Aminamma Gari Dairy — ${title}`, 14, 12);
-  doc.setFontSize(9);
+  const titleText = doc.splitTextToSize(`${opts.businessName} — ${opts.title}`, pageWidth - 28)[0];
+  doc.text(titleText, 14, 11);
+  doc.setFontSize(8.5);
   doc.setFont('helvetica', 'normal');
-  doc.text(subtitle || `Generated on ${formatDate(new Date())}`, 14, 19);
+  const metaParts = [
+    opts.dateRange ? `Range: ${opts.dateRange}` : opts.subtitle,
+    `Report Date: ${opts.reportDate}`,
+  ].filter(Boolean);
+  const subtitleText = doc.splitTextToSize(metaParts.join('  |  '), pageWidth - 28)[0];
+  doc.text(subtitleText, 14, 19);
+
+  const normalizedRows = opts.rows.map((row) =>
+    Array.isArray(row)
+      ? row.map((cell) => (cell === null || cell === undefined ? '' : String(cell)))
+      : row && typeof row === 'object'
+      ? opts.headers.map((h) => (row[h] === null || row[h] === undefined ? '' : String(row[h])))
+      : []
+  );
 
   autoTable(doc, {
-    startY: 30,
-    head: [headers],
-    body: rows,
+    startY: 34,
+    margin: { bottom: 18 },
+    head: [opts.headers.map((h) => String(h))],
+    body: normalizedRows,
     headStyles: { fillColor: [27, 94, 32], textColor: [255, 255, 255] },
     alternateRowStyles: { fillColor: [250, 246, 238] },
     styles: { fontSize: 8 },
   });
 
-  const baseName = String(filename || 'dairy-report').trim() || 'dairy-report';
+  if (opts.totalsSummary.length > 0) {
+    let summaryY = (doc.lastAutoTable?.finalY || 42) + 8;
+    const neededHeight = opts.totalsSummary.length * 5.5 + 14;
+    if (summaryY + neededHeight > pageHeight - 16) {
+      doc.addPage();
+      summaryY = 20;
+    }
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(16, 43, 36);
+    doc.text('Report Summary & Totals:', 14, summaryY);
+    summaryY += 6;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    for (const line of opts.totalsSummary) {
+      const wrapped = doc.splitTextToSize(String(line), pageWidth - 28);
+      doc.text(wrapped, 14, summaryY);
+      summaryY += wrapped.length * 4.8 + 1;
+    }
+  }
+
+  const totalPages = typeof doc.getNumberOfPages === 'function' ? doc.getNumberOfPages() : 1;
+  for (let p = 1; p <= totalPages; p += 1) {
+    doc.setPage(p);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(90, 100, 90);
+    doc.text(`${opts.businessName} • Report Date: ${opts.reportDate}`, 14, pageHeight - 8);
+    doc.text(`Page ${p} of ${totalPages}`, pageWidth - 14, pageHeight - 8, { align: 'right' });
+  }
+
+  const baseName = String(opts.filename || 'dairy-report').trim() || 'dairy-report';
   const safeFilename = baseName.toLowerCase().endsWith('.pdf') ? baseName : `${baseName}.pdf`;
-  doc.save(safeFilename);
+  const arrayBuffer = doc.output('arraybuffer');
+  const bytes = new Uint8Array(arrayBuffer);
+  if (bytes.byteLength === 0) {
+    throw new Error('Generated PDF document is empty.');
+  }
+  const pdfSignature = String.fromCharCode(...bytes.slice(0, 5));
+  if (pdfSignature !== '%PDF-') {
+    throw new Error('Generated file is not a valid PDF document.');
+  }
+  const blob = typeof Blob !== 'undefined' ? new Blob([bytes], { type: 'application/pdf' }) : null;
+  return { filename: safeFilename, bytes, blob, size: bytes.byteLength, mimeType: 'application/pdf' };
+}
+
+export async function generateTableReportPdf(titleOrOptions, subtitle, headers, rows, filename) {
+  const result = await buildTableReportPdfBlob(titleOrOptions, subtitle, headers, rows, filename);
+  if (!result.blob) {
+    throw new Error('Browser Blob API is unavailable for PDF download.');
+  }
+  return triggerPdfBlobDownload(result.blob, result.filename);
+}
+
+export async function buildLabourPaymentReceiptPdfBlob(payment, labourer, settings, labels = {}) {
+  if (!payment || (!payment.id && !payment.receipt_number)) {
+    throw new Error('Cannot generate receipt PDF: payment record is missing.');
+  }
+  const asciiOrFallback = (val, fallback) => {
+    const str = String(val || '').trim();
+    return str && /^[\x20-\x7E]+$/.test(str) ? str : fallback;
+  };
+  const { jsPDF } = await loadPdfModules();
+  const doc = new jsPDF();
+  const businessName = asciiOrFallback(settings?.business_name, 'Aminamma Gari Dairy');
+
+  doc.setFillColor(23, 61, 50);
+  doc.rect(0, 0, 210, 32, 'F');
+  doc.setTextColor(255, 253, 248);
+  doc.setFontSize(16);
+  doc.setFont('helvetica', 'bold');
+  doc.text(doc.splitTextToSize(businessName, 182)[0], 14, 14);
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.text(asciiOrFallback(labels.title, 'LABOUR WAGE / SALARY PAYMENT RECEIPT').toUpperCase(), 14, 23);
+
+  doc.setTextColor(20, 43, 36);
+  doc.setFontSize(11);
+  let y = 46;
+  const rows = [
+    `${asciiOrFallback(labels.receiptNumber, 'Receipt Number')}: ${payment.receipt_number || '—'}`,
+    `${asciiOrFallback(labels.paymentDate, 'Payment Date')}: ${payment.payment_date ? formatDate(payment.payment_date) : '—'}`,
+    `${asciiOrFallback(labels.salaryMonth, 'Salary Month')}: ${payment.period_month || '—'}`,
+    `${asciiOrFallback(labels.labourer, 'Labourer')}: ${payment.labourer_name_snapshot || labourer?.full_name || 'Labourer'}${labourer?.labour_code ? ` (${labourer.labour_code})` : ''}`,
+    `${asciiOrFallback(labels.jobRole, 'Job Role')}: ${labourer?.job_role || 'Farm Staff'} | ${asciiOrFallback(labels.mobile, 'Mobile')}: ${labourer?.mobile || '—'}`,
+    `${asciiOrFallback(labels.paymentMethod, 'Payment Method')}: ${String(payment.payment_method || '').replace(/_/g, ' ').toUpperCase() || '—'}`,
+    `${asciiOrFallback(labels.referenceNo, 'Reference #')}: ${payment.reference_number || 'N/A'}`,
+    `${asciiOrFallback(labels.amountPaid, 'Amount Paid')}: ${inr(payment.amount)}`,
+    `${asciiOrFallback(labels.status, 'Status')}: ${payment.is_reversed ? 'REVERSED' : 'PAID'}`,
+  ];
+  for (const entry of rows) {
+    const wrapped = doc.splitTextToSize(entry, 182);
+    doc.text(wrapped, 14, y);
+    y += wrapped.length * 6 + 2;
+  }
+  if (payment.remarks) {
+    const wrappedRemarks = doc.splitTextToSize(`${asciiOrFallback(labels.remarks, 'Remarks')}: ${payment.remarks}`, 182);
+    doc.text(wrappedRemarks, 14, y);
+  }
+
+  doc.setFontSize(8.5);
+  doc.setTextColor(90, 100, 90);
+  doc.text('Generated by Aminamma Gari Dairy Admin Portal — Official Staff Wage Receipt.', 14, 280);
+
+  const safeReceipt = String(payment.receipt_number || payment.id || 'labour-receipt')
+    .trim()
+    .replace(/[^A-Za-z0-9_-]/g, '-');
+  const safeFilename = `${safeReceipt || 'labour-receipt'}.pdf`;
+  const bytes = new Uint8Array(doc.output('arraybuffer'));
+  if (bytes.byteLength === 0) {
+    throw new Error('Generated PDF receipt is empty.');
+  }
+  if (String.fromCharCode(...bytes.slice(0, 5)) !== '%PDF-') {
+    throw new Error('Generated file is not a valid PDF document.');
+  }
+  const blob = typeof Blob !== 'undefined' ? new Blob([bytes], { type: 'application/pdf' }) : null;
+  return { filename: safeFilename, bytes, blob, size: bytes.byteLength, mimeType: 'application/pdf' };
+}
+
+export async function generateLabourPaymentReceiptPdf(payment, labourer, settings, labels = {}) {
+  const result = await buildLabourPaymentReceiptPdfBlob(payment, labourer, settings, labels);
+  if (!result.blob) {
+    throw new Error('Browser Blob API is unavailable for PDF download.');
+  }
+  return triggerPdfBlobDownload(result.blob, result.filename);
 }

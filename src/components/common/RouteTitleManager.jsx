@@ -16,6 +16,8 @@ const ROUTE_TITLES = [
   { prefix: '/reset-password', title: 'Set New Password — Aminamma Gari Dairy' },
   { prefix: '/admin/login', title: 'Admin Sign In — Aminamma Gari Dairy' },
   { prefix: '/admin/milk-inventory', title: 'Milk Inventory & Herd Management — Aminamma Gari Dairy' },
+  { prefix: '/admin/stock-inventory', title: 'Stock Inventory Management — Aminamma Gari Dairy' },
+  { prefix: '/admin/labour', title: 'Labour Management & Payroll — Aminamma Gari Dairy' },
   { prefix: '/admin', title: 'Admin Portal — Aminamma Gari Dairy' },
 ];
 

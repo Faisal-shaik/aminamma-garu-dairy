@@ -39,6 +39,8 @@ const CustomerAccountPage = lazyPage(() => import('./pages/customer/CustomerAcco
 const AdminDashboardPage = lazyPage(() => import('./pages/admin/AdminDashboardPage'), 'AdminDashboardPage');
 const AdminCollectionsPage = lazyPage(() => import('./pages/admin/AdminCollectionsPage'), 'AdminCollectionsPage');
 const AdminMilkInventoryPage = lazyPage(() => import('./pages/admin/AdminMilkInventoryPage'), 'AdminMilkInventoryPage');
+const AdminStockInventoryPage = lazyPage(() => import('./pages/admin/AdminStockInventoryPage'), 'AdminStockInventoryPage');
+const AdminLabourPage = lazyPage(() => import('./pages/admin/AdminLabourPage'), 'AdminLabourPage');
 const AdminInventoryPage = lazyPage(() => import('./pages/admin/AdminInventoryPage'), 'AdminInventoryPage');
 const AdminProductsPage = lazyPage(() => import('./pages/admin/AdminProductsPage'), 'AdminProductsPage');
 const AdminCategoriesPage = lazyPage(() => import('./pages/admin/AdminCategoriesPage'), 'AdminCategoriesPage');
@@ -111,6 +113,8 @@ export function App() {
                         <Route index element={<AdminDashboardPage />} />
                         <Route path="collections" element={<AdminCollectionsPage />} />
                         <Route path="milk-inventory" element={<AdminMilkInventoryPage />} />
+                        <Route path="stock-inventory" element={<AdminStockInventoryPage />} />
+                        <Route path="labour" element={<AdminLabourPage />} />
                         <Route path="inventory" element={<AdminInventoryPage />} />
                         <Route path="products" element={<AdminProductsPage />} />
                         <Route path="categories" element={<AdminCategoriesPage />} />

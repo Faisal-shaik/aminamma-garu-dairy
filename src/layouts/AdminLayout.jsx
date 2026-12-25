@@ -4,9 +4,11 @@ import {
   LayoutDashboard,
   Milk,
   Warehouse,
+  Boxes,
   Package,
   FolderTree,
   Users,
+  UserCheck,
   CalendarSync,
   Truck,
   ShoppingCart,
@@ -39,6 +41,8 @@ export function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState({
     milk: true,
+    stock: true,
+    labour: true,
     catalog: true,
     operations: true,
     finance: true,
@@ -58,6 +62,20 @@ export function AdminLayout() {
         { to: '/admin/collections', label: t('admin.milkCollection'), icon: Milk },
         { to: '/admin/inventory', label: t('admin.milkInventory'), icon: Warehouse },
         { to: '/admin/rates', label: t('admin.rateManagement'), icon: Gauge },
+      ],
+    },
+    {
+      key: 'stock',
+      label: 'Stock & Supplies',
+      items: [
+        { to: '/admin/stock-inventory', label: t('admin.stockInventory'), icon: Boxes },
+      ],
+    },
+    {
+      key: 'labour',
+      label: 'Workforce & Payroll',
+      items: [
+        { to: '/admin/labour', label: t('admin.labourManagement'), icon: UserCheck },
       ],
     },
     {

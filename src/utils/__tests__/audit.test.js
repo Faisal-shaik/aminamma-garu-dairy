@@ -35,6 +35,10 @@ describe('End-to-End Integration & Security Static Audit', () => {
       '014_fix_profile_update_rls_recursion.sql',
       '015_account_deletion.sql',
       '016_milk_inventory_module.sql',
+      '017_stock_inventory_module.sql',
+      '018_stock_privilege_hardening.sql',
+      '020_stock_service_role_privilege_hardening.sql',
+      '021_labour_management_module.sql',
     ]);
 
     const allSql = files.map((f) => fs.readFileSync(path.join(migDir, f), 'utf8')).join('\n');
@@ -72,6 +76,20 @@ describe('End-to-End Integration & Security Static Audit', () => {
       'milk_distribution',
       'milk_distribution_audit',
       'milk_shift_locks',
+      'stock_categories',
+      'stock_units',
+      'stock_items',
+      'stock_unit_conversions',
+      'stock_purchases',
+      'stock_daily_usage',
+      'stock_wastage_adjustments',
+      'stock_transaction_audit',
+      'stock_item_locks',
+      'labourers',
+      'labour_attendance',
+      'labour_adjustments',
+      'labour_payments',
+      'labour_audit_log',
     ];
 
     for (const tbl of requiredTables) {
@@ -128,6 +146,8 @@ describe('End-to-End Integration & Security Static Audit', () => {
       'AdminQrCodePage.jsx',
       'AdminDairyInfoPage.jsx',
       'AdminSettingsPage.jsx',
+      'AdminStockInventoryPage.jsx',
+      'AdminLabourPage.jsx',
     ];
     for (const page of adminPages) {
       expect(fs.existsSync(path.join(ROOT, 'src/pages/admin', page))).toBe(true);
